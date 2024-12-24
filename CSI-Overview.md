@@ -30,4 +30,4 @@ Each Surface within your Page is represented by 2 major pieces:
 * [[Zone files|Defining Control Surface Behavior]]
   * Dictate how the Control Surface is expected to map to Reaper elements and/or FX/Instrument plugins
   * [[Controlling Reaper|Zones]] - how the Surface elements defined in the mst/ost file are mapped to Actions
-  * [[Controlling Plugins|FX-Mapping:-Automapping,-Learn-Mode,-and-Remap-Window]] - how the Surface elements defined in the mst/ost file will map to parameters in your FX plugins (VST, VST3, AU, CLAP, JSFX to some extent)
+  * [[Controlling Plugins|FX-Learn-Mode]] - how the Surface elements defined in the mst/ost file will map to parameters in your FX plugins (VST, VST3, AU, CLAP, JSFX to some extent)
