@@ -1,5 +1,3 @@
-# Automation Actions
-
 * [[TrackAutoMode|Automation-Actions#trackautomode-trackautomodedisplay]]
 * [[TrackAutoModeDisplay|Automation-Actions#trackautomode-trackautomodedisplay]]
 * [[GlobalAutoMode|Automation-Actions#globalautomode-globalautomodedisplay]]
