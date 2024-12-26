@@ -16,7 +16,7 @@ PC (64 bit) and Mac systems(Catalina or later, including Apple Silicon) are supp
   * [[Updating CSI|02-‐-Installation-and-Folder Structure#installing-csi-updates]]
 * [[03 - Setting Up Your Control Surfaces|03-‐-Setting-Up-Your-Control-Surfaces]]
   * [[Pages|03-‐-Setting-Up-Your-Control-Surfaces#pages]] 
-* [[04 - Zones|04-‐-Zones]]
+* [[04 - Zones: Defining Control Surface Behavior|04-‐-Zones]]
   * [[Home Zones]]
   * [[Button Zones]]
   * [[Track Zones]]
