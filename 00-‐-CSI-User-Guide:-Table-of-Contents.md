@@ -13,7 +13,7 @@ PC (64 bit) and Mac systems(Catalina or later, including Apple Silicon) are supp
 
 * [[01 - CSI Overview|01-‐-CSI-Overview]]
 * [[02 - Installation and Folder Structure|02-‐-Installation-and-Folder Structure]]
-  * [[Updating CSI|02-‐-Installation-and-Setup#installing-csi-updates]]
+  * [[Updating CSI|02-‐-Installation-and-Folder Structure#installing-csi-updates]]
 * [[03 - Setting Up Your Control Surfaces|03-‐-Setting-Up-Your-Control-Surfaces]]
 * [[Defining Control Surface Capabilities]]
   * [[Message Generators]]
