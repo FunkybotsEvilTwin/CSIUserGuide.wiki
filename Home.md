@@ -17,6 +17,7 @@ PC (64 bit) and Mac systems(Catalina or later, including Apple Silicon) are supp
 * [[03 - Setting Up Your Control Surfaces|03-‐-Setting-Up-Your-Control-Surfaces]]
   * [[Pages|03-‐-Setting-Up-Your-Control-Surfaces#pages]] 
 * [[04 - Zones|04-‐-Zones]]
+  * [[Track Zones]]
   * [[Send Zones]]
   * [[Receive Zones|Receive-Zones]]
   * [[FX Zone Activation Methods|FX-Zone-Activation-(FocusedFX,-TrackFXMenu,-SelectedTrackFXMenu,-SelectedTrackFX)]]
