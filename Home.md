@@ -12,10 +12,9 @@ PC (64 bit) and Mac systems(Catalina or later, including Apple Silicon) are supp
 
 
 * [[01 - CSI Overview|01-‐-CSI-Overview]]
-* [[Installation and Setup|02-‐-Installation-and-Setup]]
+* [[02 - Installation and Setup|02-‐-Installation-and-Setup]]
   * [[Updating CSI|02-‐-Installation-and-Setup#installing-csi-updates]]
 * [[Control Surface Settings|Control-Surface-Settings]]
-* [[Change Log]]
 * [[Defining Control Surface Capabilities]]
   * [[Message Generators]]
   * [[Feedback Processors]]
@@ -36,3 +35,4 @@ PC (64 bit) and Mac systems(Catalina or later, including Apple Silicon) are supp
 * Step By Step Guides
   * [[Setting Up Your Phone or Tablet as an OSC Device in CSI ]]
   * [[How To: Creating a Touch OSC Template, .ost File, and Zone for Use in CSI]]
+* [[Change Log]]
