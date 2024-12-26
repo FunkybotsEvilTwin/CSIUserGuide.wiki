@@ -33,7 +33,7 @@ PC (64 bit) and Mac systems(Catalina or later, including Apple Silicon) are supp
   * [[Message Generators]]
   * [[Feedback Processors]]
   * [[Virtual Widgets]]
-* [[07 ‐ Appendix:-CSI-Action-List|07-‐-Appendix:-CSI-Action-List]]
+* [[07 ‐ Appendix: CSI Action List|07-‐-Appendix:-CSI-Action-List]]
 * [[08 - Troubleshooting|08-‐-Troubleshooting]]
 * [[09 - Tips and Tricks|09-‐-Tips-and-Tricks]]
 * [[10 - Change Log|10-‐-Change-Log]]
