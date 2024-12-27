@@ -91,7 +91,7 @@ Below is an excerpt from a surface.txt for an Open Sound Control (OSC) device.
 
 ```
 Widget MainDisplay1
-    FB_Processor /MainDisplay1
+     FB_Processor /MainDisplay1
 WidgetEnd
 
 Widget RotaryA1
