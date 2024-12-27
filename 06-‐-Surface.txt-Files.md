@@ -69,8 +69,8 @@ The above says this Widget is a combination of a...
 * Press MIDI Generator, which means when pressed it will send the MIDI Message 90 20 7f 
 
 - **Feedback Processor**:  
-* and a FB_TwoState Feedback Processor, which will:
-  * receive a MIDI Message of either 90 20 7f or 90 20 00 and display that to the user. In my case, this is displayed as an LED, where 90 20 7f represents the On state and 90 20 00 represents the Off state. 
+* FB_TwoState Feedback Processor, which will:
+  * Receive a MIDI Message of either 90 20 7f or 90 20 00 and display that to the user. In this case, this is displayed as an LED Button, where 90 20 7f represents the On state (the LED is on) and 90 20 00 represents the Off state (the LED is off). 
 
 ---
 
