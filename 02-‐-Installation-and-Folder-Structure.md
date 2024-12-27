@@ -19,9 +19,9 @@ CSI version 7.0 requires Reaper version 6.79 or later.
 
 # Download CSI
 
-The latest version of CSI can be downloaded from [GitHub](https://github.com/GeoffAWaddington/CSI_Install).
+The latest version of CSI can be downloaded from [download CSI v7 Exp](https://stash.reaper.fm/v/42044/CSI%20Exp.zip). Note: this is an experimental build.
 
-The `.zip` file includes all necessary support files and surface configurations.
+The support files can be downloaded [[here| https://github.com/GeoffAWaddington/CSI_Install]]. Note: these are CSI V3 support files and will be updated for V7.
 
 ---
 
