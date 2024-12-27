@@ -1,13 +1,12 @@
-If we want to use one or more Control Surfaces with CSI, we need to define what capabilities they have. ie. what controls they have (eg. buttons, faders, encoders, etc), what  feedback mechanisms they have (displays, lights, etc), etc. 
+# Defining Control Surface Capabilities in CSI
 
-.mst files are for midi devices and are used in the following examples -- similarly, .ost files are for OSC devices -- see the CSI/Surfaces/OSC folder for OSC examples.
+When using one or more control surfaces with CSI, it's necessary to define their capabilities. This includes specifying:  
+- **Controls**: Buttons, faders, encoders, etc.  
+- **Feedback Mechanisms**: Displays, lights, LEDs, etc.  
 
-Note, this is nothing yet to do with what should happen when those buttons, etc are clicked, we're just defining the capabilities. 
+The **surface.txt** files are configuration files used to describe these capabilities. They define what the surface can do—whether it's MIDI, MCU, or OSC-based. **These files do not determine the behavior of the controls (e.g., what happens when a button is pressed); they only describe the surface's capabilities.**
 
-
-We define these capabilities in a file with a .mst extension. Beyond the .mst extension, the rest of the filename is up to you, but it makes sense for it to reflect the model of controller. So for a BCF2000 control surface, I'd have a BCF2000.mst file, for a Launchpad Mini, I'd probably have a LaunchpadMini.mst. 
-
-Here's a snippet from one of my .mst files:
+Each file must be named `surface.txt` and live inside the root of the Surface folder for your device.
 
 ```     
 Widget Rotary8
@@ -32,33 +31,127 @@ Widget Fader1
 WidgetEnd   
 ```    
 
-A few things to note:
-* We're defining named Widgets. A Widget very often maps to a single physical control on a Surface, however it's important to realise it doesn't have to. For example a Widget may be a combination of a button and separate LED.
-* Within each Widget, we define the capabilities of that widget. These could be one or more of either:
-  * [[Message Generators]] - things that will result in a message being sent to CSI. eg. Press, Fader14Bit, etc
-  * [[Feedback Processors]] - things that will receive a message back from CSI to display feedback on the surface. eg. FB_TwoState, FB_Fader14Bit, etc where the FB represents FeedBack. 
-* Each of the Message Generators and Feedback Processors may have a varying number of parameters that follow them that define the MIDI Message details sent/received and other behavior. Look at the specific [[Message Generators]]/[[Feedback Processors]] you are using to see what parameters it supports. 
+## Key Concepts
 
-So for example, my UpperButton1 Widget is defined as:
+### Widgets
+Widgets are named components that typically map to a physical control on a surface (e.g., a button or fader). However, a Widget can also represent a combination of controls, like a button and an LED.
+
+### Capabilities of Widgets
+Each Widget defines its capabilities using one or more of the following:
+- **Message Generators**: These send messages to CSI, such as `Press`, `Fader14Bit`, etc.  
+- **Feedback Processors**: These receive messages from CSI to provide feedback on the surface, such as `FB_TwoState`, `FB_Fader14Bit`, etc. The `FB` prefix stands for "FeedBack."
+
+### Parameters
+Both Message Generators and Feedback Processors may include parameters to specify details like MIDI message type, behavior, and additional configurations. Refer to the documentation for the specific Message Generators or Feedback Processors you're using to understand their parameters.
+
+---
+
+## Example Breakdown
+
+### UpperButton1 Widget
+
 ```
 Widget UpperButton1 
     Press 90 20 7f
     FB_TwoState 90 20 7f  90 20 00
 WidgetEnd 
 ```
-Which says this Widget is a combination of a:
+
+The above says this Widget is a combination of a...
+
+- **Message Generator**:  
 * Press MIDI Generator, which means when pressed it will send the MIDI Message 90 20 7f 
+
+- **Feedback Processor**:  
 * and a FB_TwoState Feedback Processor, which will:
   * receive a MIDI Message of either 90 20 7f or 90 20 00 and display that to the user. In my case, this is displayed as an LED, where 90 20 7f represents the On state and 90 20 00 represents the Off state. 
 
-Whereas my RotaryPush8 widget is much simpler, using a Press Message Generator that sends only the MIDI Message 90 20 7f when it is pressed. Nothing on release, and no feedback.  
+---
+
+### RotaryPush8 Widget
 ```
 Widget RotaryPush8 
     Press 90 1f 7f
 WidgetEnd
 ```
+- **Message Generator**:  
+* Press Message Generator that sends only the MIDI Message 90 20 7f when it is pressed. This Widget does not process feedback or send messages on release.
 
+---
 
-### Additional Notes:
-* Because the .mst file doesn't specify anything about behavior, just surface capabilities, in theory anyone with the same model surface should be able to reuse the same .mst file, even if they want to assign different behaviors to those controls. eg. If I have a BCF2000, and so do you, in theory we can use the same .mst file. However, be careful here as if you have changed the configuration of your surface, it may be sending different MIDI messages, in which case someone else's .mst file may not work for you. 
-* It's easy to forget that you're not controlling what the surface does in your MST. It is more accurate to say you are reflecting what it does. For example, if my surface isn't currently sending a message on button release, then defining it as a [[Press|Message-Generators#press]] control  with a Release message in your .mst won't magically make it start. Either edit the surface (if possible) to make it do that, or define it in the .mst as a [[Press|Message-Generators#press]] with a single message.
+## OSC Example
+
+Below is an excerpt from a surface.txt for an Open Sound Control (OSC) device. 
+
+```
+Widget MainDisplay1
+FB_Processor /MainDisplay1
+WidgetEnd
+
+Widget RotaryA1
+Control /RotaryA1
+FB_Processor /RotaryA1
+WidgetEnd
+
+Widget DisplayUpperA1
+FB_Processor /DisplayUpperA1
+WidgetEnd
+
+Widget DisplayLowerA1
+FB_Processor /DisplayLowerA1
+WidgetEnd
+
+Widget RotaryPushA1
+Control /RotaryPushA1
+FB_Processor /RotaryPushA1
+WidgetEnd
+
+Widget RotaryPushA1
+Control /RotaryPushA1
+FB_Processor /RotaryPushA1
+WidgetEnd
+
+Widget RotaryPushA2
+Control /RotaryPushA2
+FB_Processor /RotaryPushA2
+WidgetEnd
+```
+
+### OSC Display Breakdown
+
+```
+Widget MainDisplay1
+FB_Processor /MainDisplay1
+WidgetEnd
+```
+
+- **Message Generator**:  
+* The widget is named MainDisplay1. Since it is only a display, there is no Message Generator. It's only a feedback processor.
+- **Feedback Processor**:  
+* The OSC address for this feedback processor is `/MainDisplay1`. This will be defined in the .osc file itself.
+
+### OSC Control Breakdown
+
+```
+Widget RotaryA1
+Control /RotaryA1
+FB_Processor /RotaryA1
+WidgetEnd
+```
+- **Message Generator**:  
+* In this case, the Message Generator is defined as a "Control" followed by the OSC address. `Control /RotaryA1`
+- **Feedback Processor**:  
+* The OSC address for this feedback processor is `/MainDisplay1`. This will be defined in the .osc file itself. 
+* This will work the same for all OSC controls. CSI does not define different types of OSC controls differently like it does for MIDI/MCU Message Generators.
+
+---
+
+## Additional Notes
+
+- The `surface.txt` file does not specify the behavior of the surface, only its capabilities. This means anyone with the same model of control surface can, in theory, reuse the same `surface.txt` file, even if they assign different behaviors to the controls. For example:  
+  - If you and someone else both own a BCF2000, you can share the same `surface.txt` file.  
+  - However, if you have modified your control surface to send different MIDI messages, someone else’s `surface.txt` file might not work for you.
+
+- It’s important to remember that the `surface.txt` file reflects what the surface does. It does not control the behavior of the surface. For example:  
+  - If your surface does not send a message on button release, defining a `Release` message in the `surface.txt` file will not make it do so.  
+  - Either modify your surface to send the required messages or reflect its current behavior accurately in the `surface.txt` file.
