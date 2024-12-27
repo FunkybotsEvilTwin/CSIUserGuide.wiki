@@ -1,6 +1,8 @@
 # CSI Support Files and Surface Definitions
 
-The `CSI Support Files` include `surface.txt` and `Zone files` for many common surfaces. If your surface already exists in the CSI Support Files, you typically will not need to edit or modify the `surface.txt` file. However, if you need to create a new `surface.txt` file for your device, this page, along with the Message Generators and Feedback Generators pages, will provide instructions on how to do so.
+The `CSI Support Files` include `surface.txt` and `Zone files` for many common surfaces. If your surface already exists in the CSI Support Files, you typically will not need to edit or modify the `surface.txt` file. However, if you need to create a new `surface.txt` file for your device, this page, along with the [[Message Generators|Message-Generators]] and [[Feedback Processors|Feedback-Processors]] pages, will provide instructions on how to do so.
+
+The surface.txt file defines what the surface **can** do. The [[Zones|04-‐-Zones]] define what the surface **will** do in Reaper.
 
 # Defining Control Surface Capabilities in CSI
 
