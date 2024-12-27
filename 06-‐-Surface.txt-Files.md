@@ -16,9 +16,9 @@ Each file must be named `surface.txt` and live inside the root of the Surface fo
 
 ```     
 Widget Rotary8
-	Fader7Bit b0 20 7f
-	FB_Fader7Bit b0 20 00
-        Toggle 90 1f 7f
+    Fader7Bit b0 20 7f
+    FB_Fader7Bit b0 20 00
+    Toggle 90 1f 7f
 WidgetEnd
 
 Widget RotaryPush8 
@@ -40,7 +40,7 @@ WidgetEnd
 ## Key Concepts
 
 ### Widgets
-Widgets are named components that typically map to a physical control on a surface (e.g., a button or fader). However, a Widget can also represent a combination of controls, like a button and an LED.
+Widgets are named components that typically map to a physical control on a surface (e.g., a button or fader). However, a Widget can also represent a combination of controls, like a button and an LED. A Widget may also simply be a Feedback Processor with no control, as in the case of displays.
 
 ### Capabilities of Widgets
 Each Widget defines its capabilities using one or more of the following:
@@ -91,43 +91,34 @@ Below is an excerpt from a surface.txt for an Open Sound Control (OSC) device.
 
 ```
 Widget MainDisplay1
-FB_Processor /MainDisplay1
+    FB_Processor /MainDisplay1
 WidgetEnd
 
 Widget RotaryA1
-Control /RotaryA1
-FB_Processor /RotaryA1
+     Control /RotaryA1
+     FB_Processor /RotaryA1
 WidgetEnd
 
 Widget DisplayUpperA1
-FB_Processor /DisplayUpperA1
+     FB_Processor /DisplayUpperA1
 WidgetEnd
 
 Widget DisplayLowerA1
-FB_Processor /DisplayLowerA1
+     FB_Processor /DisplayLowerA1
 WidgetEnd
 
 Widget RotaryPushA1
-Control /RotaryPushA1
-FB_Processor /RotaryPushA1
+     Control /RotaryPushA1
+     FB_Processor /RotaryPushA1
 WidgetEnd
 
-Widget RotaryPushA1
-Control /RotaryPushA1
-FB_Processor /RotaryPushA1
-WidgetEnd
-
-Widget RotaryPushA2
-Control /RotaryPushA2
-FB_Processor /RotaryPushA2
-WidgetEnd
 ```
 
 ### OSC Display Breakdown
 
 ```
 Widget MainDisplay1
-FB_Processor /MainDisplay1
+     FB_Processor /MainDisplay1
 WidgetEnd
 ```
 
@@ -140,15 +131,15 @@ WidgetEnd
 
 ```
 Widget RotaryA1
-Control /RotaryA1
-FB_Processor /RotaryA1
+     Control /RotaryA1
+     FB_Processor /RotaryA1
 WidgetEnd
 ```
 - **Message Generator**:  
 * In this case, the Message Generator is defined as a "Control" followed by the OSC address. `Control /RotaryA1`
+* This will work the same for all OSC controls. CSI does not define different types of OSC controls differently like it does for MIDI/MCU Message Generators.
 - **Feedback Processor**:  
 * The OSC address for this feedback processor is `/MainDisplay1`. This will be defined in the .osc file itself. 
-* This will work the same for all OSC controls. CSI does not define different types of OSC controls differently like it does for MIDI/MCU Message Generators.
 
 ---
 
