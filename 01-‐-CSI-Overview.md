@@ -1,33 +1,47 @@
-The Control Surface Integrator (CSI) is a Reaper plugin that aims to let you integrate your hardware control surfaces into Reaper with a much higher level of control than is possible out of the box. If you're prepared to put in the effort to customize your configuration, you will be able to integrate one or more MIDI, MCU, or OSC, control surfaces into a single virtual surface.
+# Control Surface Integrator (CSI)
 
-Note: CSI requires access to the MIDI Devices and needs them disabled in Reaper's Preferences>Audio>MIDI Devices. For this reason, CSI may not be ideal for use with MIDI Controller Keyboards that will require notes to be passed along to Reaper in addition to the control functions. However, users have successfully implemented work arounds by using BOME MIDI Translator to split out note versus control data and creating a virtual MIDI port for use with CSI and the control data.
+The **Control Surface Integrator (CSI)** is a Reaper plugin that enables deeper integration of your hardware control surfaces with Reaper. CSI offers a much higher level of control compared to Reaper's built-in capabilities. By investing effort into customizing your configuration, you can integrate one or more MIDI, MCU, or OSC control surfaces into a single virtual surface.
+
+> **Note:**  
+> CSI requires access to the MIDI Devices, which must be disabled in **Reaper's Preferences > Audio > MIDI Devices**. For this reason, CSI may not be ideal for use with MIDI controller keyboards that need to pass note data to Reaper alongside control functions. However, users have successfully implemented workarounds by using **BOME MIDI Translator** to split note and control data, then routing the control data to CSI via a virtual MIDI port.
+
+---
 
 ## Benefits of CSI
 
-* Works with any MIDI, MCU or OSC device
-* Allows multiple surfaces to work as an integrated system
-* Control Reaper and plugins
-* Support files include starting points for many common surfaces and example FX mappings
-* Highly customizable (text-based surface files have a relatively small learning curve)
-* Includes color support on X-Touch, FaderPort8/16, MIDI Fighter Twister, and OSC surfaces
-* Can create custom encoder response curves
-* Mac and PC support (no Linux)
-* Open-source project (contributions accepted)
+- Works with any MIDI, MCU, or OSC device
+- Supports multiple surfaces working together as an integrated system
+- Provides control over Reaper and plugins
+- Includes starting configuration files for many common surfaces and example FX mappings
+- Highly customizable (text-based surface files are easy to learn and modify)
+- Offers color support on devices such as X-Touch, FaderPort8/16, MIDI Fighter Twister, and OSC surfaces
+- Allows creation of custom encoder response curves
+- Supports both Mac and PC (no Linux support)
+- Open-source project (contributions welcomed)
 
-## High-level Concepts
+---
+
+## High-Level Concepts
 
 ### Pages
-Within CSI you can define one or more [[Pages|Control-Surface-Settings#pages]], with each Page containing the configuration information for whatever Surfaces and Actions you want CSI to recognise. Only one Page can be active in Reaper at any time, but you can switch between [[Pages|Navigation-Actions#gopage-nextpage-pagenamedisplay]] easily. So for example, you might have a Recording Page and a Mixing Page, with the physical elements on your Surfaces (eg. buttons, faders, etc) mapped to different actions in each. You can have surfaces included, left out, or even defined completely differently on each different Page.
+In CSI, you can define one or more **[[Pages|01-‐-CSI-Overview#pages]]**, each containing the configuration for specific surfaces and actions.  
+- Only one Page is active in Reaper at a time, but switching between Pages is simple using **[[Navigation Actions|Navigation-Actions#gopage-nextpage-pagenamedisplay]]**.  
+- For example, you could create a "Recording Page" and a "Mixing Page," with the physical controls (buttons, faders, etc.) mapped to different actions on each.  
+- Pages allow you to completely reconfigure surface behavior, as well as include or exclude surfaces as needed
 
 ### Surfaces
-Each Surface within your Page is represented by 2 major pieces:
+Each surface within a Page is defined by two key components:
 
-* The Surface Template file: [[mst/ost file|Defining Control Surface Capabilities]]
-  * The MIDI Surface Template (.mst) and OSC Surface Template (.ost) files define the control surface capabilities
-  * Each control (a.k.a. [[Message Generators]]) and/or Display on the surface is represented as a "Widget"
-  * Each Widget defines what messages CSI expects to receive from the surface and
-  * [[Feedback Processors]] in the Widget tell CSI which messages to send to the surface
-* [[Zone files|Defining Control Surface Behavior]]
-  * Dictate how the Control Surface is expected to map to Reaper elements and/or FX/Instrument plugins
-  * [[Controlling Reaper|Zones]] - how the Surface elements defined in the mst/ost file are mapped to Actions
-  * [[Controlling Plugins|FX-Learn-Mode]] - how the Surface elements defined in the mst/ost file will map to parameters in your FX plugins (VST, VST3, AU, CLAP, JSFX to some extent)
+#### 1. Surface Configuration File: **[[surface.txt|06-‐-Surface.txt-Files]]**
+- Describes the capabilities of the control surface.
+- Each control or display (referred to as a **[[Widget|Message-Generators]]**) is defined in this file.
+- Widgets specify:
+  - **Messages CSI expects to receive** (e.g., button presses or fader movements).
+  - **[[Feedback Processors]]** to define messages CSI sends to the surface (e.g., lighting up a button or updating a display).
+
+#### 2. Zone Files: **[[Zones|04-‐-Zones]]**
+- Dictate how the control surface maps to Reaper elements and/or plugins.
+- [[Controlling Reaper|04-‐-Zones]]: Maps surface elements (defined in `surface.txt`) to Reaper actions.
+- [[Controlling Plugins|FX-Learn-Mode]]: Maps surface elements to parameters in FX plugins (e.g., VST, VST3, AU, CLAP, JSFX to some extent).
+
+---
