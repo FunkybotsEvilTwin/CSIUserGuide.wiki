@@ -113,7 +113,7 @@ CSI needs to be able to access the MIDI Ports so they must be disabled in Reaper
    - Assign control surfaces to the page.
    - Configure settings such as channel count, start position, `.mst` file, and zone folder.
 
-![CSI Folder Structure](https://i.imgur.com/4lyVisr.png)
+![CSI Preferences Screen Print](https://i.imgur.com/axvvJML.png)
 
 ---
 
