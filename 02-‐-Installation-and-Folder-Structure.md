@@ -1,6 +1,6 @@
 # Minimum System Requirements
 
-CSI version 3.0 requires Reaper version 6.79 or later. 
+CSI version 7.0 requires Reaper version 6.79 or later. 
 
 > **Note:** The minimum Reaper version for CSI may change due to updates in Reaper, your operating system, or CSI itself. If you’ve followed the installation instructions but CSI doesn’t appear in the "Add surface" dropdown in Reaper’s Control/OSC/Web preferences, try upgrading Reaper to the latest version and retry.
 
