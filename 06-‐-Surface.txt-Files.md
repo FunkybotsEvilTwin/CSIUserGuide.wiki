@@ -10,7 +10,7 @@ When using one or more control surfaces with CSI, it is necessary to define thei
 - **Controls**: Buttons, faders, encoders, etc.  
 - **Feedback Mechanisms**: Displays, lights, LEDs, etc.  
 
-The **surface.txt** files are configuration files used to describe these capabilities. They define what the surface can do—whether it's MIDI, MCU, or OSC-based. **These files do not determine the behavior of the controls (e.g., what happens when a button is pressed); they only describe the surface's capabilities.**
+The **surface.txt** files are configuration files used to describe these capabilities. They define what the surface can do—whether it's MIDI, MCU, or OSC-based. **Just to reiterate, these files do not determine the behavior of the controls (e.g., what happens when a button is pressed); they only describe the surface's capabilities.**
 
 Each file must be named `surface.txt` and live inside the root of the Surface folder for your device.
 
