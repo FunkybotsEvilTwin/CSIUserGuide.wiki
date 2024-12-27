@@ -46,7 +46,7 @@ Both Message Generators and Feedback Processors may include parameters to specif
 
 ---
 
-## Example Breakdown
+## MIDI Surface Example Breakdown
 
 ### UpperButton1 Widget
 
@@ -79,7 +79,7 @@ WidgetEnd
 
 ---
 
-## OSC Example
+## OSC Example Breakdown
 
 Below is an excerpt from a surface.txt for an Open Sound Control (OSC) device. 
 
