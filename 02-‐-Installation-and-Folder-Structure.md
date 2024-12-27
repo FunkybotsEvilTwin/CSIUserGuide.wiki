@@ -10,10 +10,10 @@ CSI version 7.0 requires Reaper version 6.79 or later.
 
 ### Mac
 - **Operating System:** macOS 10.15 (Catalina) or later
-- **Support:** Native Apple Silicon support
+- **Support:** IntelMac and Native Apple Silicon support
 
 ### Linux
-- Not officially supported. CSI is open-source, so a Linux port is possible for those with the required expertise.
+- Not officially supported at this time.
 
 ---
 
@@ -87,7 +87,8 @@ CSI/
 
 # Setting Up CSI for the First Time
 
-1. **Disable MIDI Ports**:
+1. **Disable MIDI Ports**: 
+CSI needs to be able to access the MIDI Ports so they must be disabled in Reaper.
    - Go to **Options > Preferences > Audio > MIDI Devices**.
    - Set the "Mode" of all MIDI ports used by CSI devices to "Disabled" (for both Inputs and Outputs). 
    - Skipping this step is a common cause of first-time setup issues.
