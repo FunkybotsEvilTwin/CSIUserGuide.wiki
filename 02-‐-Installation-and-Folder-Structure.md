@@ -115,6 +115,8 @@ CSI needs to be able to access the MIDI Ports so they must be disabled in Reaper
 
 ![CSI Preferences Screen Print](https://i.imgur.com/axvvJML.png)
 
+See the [Setting Up Your Surfaces](03-‐-Setting-Up-Your-Control-Surfaces) chapter for additional information. 
+
 ---
 
 # Updating CSI
