@@ -131,10 +131,10 @@ To update CSI:
 
 # Troubleshooting Tips
 
-- If CSI doesn’t appear in the "Add surface" dropdown:
+If CSI doesn’t appear in the "Add surface" dropdown:
   1. Verify your Reaper version meets the minimum requirements.
   2. Check that the plugin file is in the correct `UserPlugins` folder.
   3. Ensure Microsoft Visual C++ runtime is installed (Windows).
   4. On Mac, confirm that security permissions for the `.dylib` file are properly configured.
 
-- Double-check your Reaper resource path for correct folder structure and file placement.
+Double-check your Reaper resource path for correct folder structure and file placement.
