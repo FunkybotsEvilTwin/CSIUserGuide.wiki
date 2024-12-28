@@ -27,7 +27,7 @@ The support files can be downloaded [[here| https://github.com/GeoffAWaddington/
 
 # CSI Installation
 
-1. **Locate the Reaper Resource Path**: Run the Reaper action `Show REAPER resource path in finder` (or Windows equivalent).
+1. **Locate the Reaper Resource Path**: Run the Reaper action `Show REAPER resource path in finder` (Mac) or `Show REAPER resource path in explorer` (Windows).
 2. **Close Reaper**.
 3. **Extract CSI Files**: Open the downloaded CSI `.zip` file.
 4. **Install the Plugin**:
