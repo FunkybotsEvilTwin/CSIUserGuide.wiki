@@ -6,7 +6,8 @@ CSI version 7.0 requires Reaper version 6.79 or later.
 
 ### Windows
 - **Operating System:** 64-bit Windows
-- **Additional Requirement:** [Microsoft Visual C++ 2019 runtime](https://aka.ms/vs/16/release/VC_redist.x64.exe). If CSI does not appear in Reaper’s preferences after installation, ensure this runtime is installed.
+- **Additional Requirement:** CSI requires the Microsoft Visual C++ 2005 Redistributable Package. You likely already have it, but if not, can download it from the official Microsoft site: [Microsoft Visual C++ 2005 Redistributable Package](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170#2005-version).
+
 
 ### Mac
 - **Operating System:** macOS 10.15 (Catalina) or later
