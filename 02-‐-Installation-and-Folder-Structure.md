@@ -111,7 +111,7 @@ CSI needs to be able to access the MIDI Ports so they must be disabled in Reaper
 4. **Set Up Pages and Assignments**:
    - Define a default page (e.g., "HomePage").
    - Assign control surfaces to the page.
-   - Configure settings such as channel count, start position, `.mst` file, and zone folder.
+   - Configure settings such as channel count, start position, and surface folder.
 
 ![CSI Preferences Screen Print](https://i.imgur.com/axvvJML.png)
 
