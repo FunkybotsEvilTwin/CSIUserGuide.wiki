@@ -169,7 +169,7 @@ ZoneEnd
 
 ---
 
-### SelectedTrackFX: Automatically Mapping FX on Track Selection
+## SelectedTrackFX: Automatically Mapping FX on Track Selection
 
 `SelectedTrackFX` is designed to automatically call up any `fx.zon` files simply by selecting a track in Reaper. This approach is particularly useful for surfaces like Softube's Console One or any other surface where you always want one or more track FX mapped to specific widgets on your hardware.
 
