@@ -23,6 +23,7 @@ PC (64 bit) and Mac systems(Catalina or later, including Apple Silicon) are supp
   * [[Receive Zones|Receive-Zones]]
   * [[FXMenu Zones|FX-Zone-Activation-(FocusedFX,-TrackFXMenu,-SelectedTrackFXMenu,-SelectedTrackFX)]]
   * [[Modifiers]]
+  * [[Virtual Widgets]]
   * [[Stepped Parameters and Toggles|Stepped Parameters and Toggles]]
 * [[05 - FX Zones|05-‐-FX Zones]]
   * [[FX Zone Activation Methods|FX-Zone-Activation-(FocusedFX,-TrackFXMenu,-SelectedTrackFXMenu,-SelectedTrackFX)]]
