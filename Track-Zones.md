@@ -172,7 +172,6 @@ ZoneEnd
 # Track Actions
 The following CSI actions are available for controlling Reaper's track controls. They will receive their context from the Zone Type, whether a "Track" zone (used for controlling multiple channels) or "SelectedTrack" zone.
 
-### Tracks
 * [[TrackVolume|Track-Actions#trackvolume-trackvolumedisplay]]
 * [[SoftTakeover7BitTrackVolume|Track-Actions#softtakeover7bittrackvolume]]
 * [[SoftTakeover14BitTrackVolume|Track-Actions#softtakeover14bittrackvolume]]
