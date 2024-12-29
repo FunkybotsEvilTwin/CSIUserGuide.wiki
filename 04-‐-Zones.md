@@ -3,22 +3,6 @@ Zones are where we perform two primary tasks:
 - Mapping widgets defined in `surface.txt` files to specific actions when invoked (pressed, rotated, etc.).
 - Grouping multiple action/widget mappings into related groups for easier organization.
 
-## Mapping an Action to A Control (Widget)
-
-Widgets and their associated actions are defined within zones. A zone serves as a container for related widget-action mappings, allowing a structured approach to assigning functions to your control surface.
-
-Here I'm assigning a widget named "PlayButton" to the CSI "Play" action.
-````
-    PlayButton     Play
-````
-
-However, we can't just have that anywhere. We need to put that mapping in a zone. Example: the Home zone.
-````
-Zone Home
-    PlayButton     Play
-ZoneEnd
-````
-
 ## One Zone Per File
 
 Each `.zon` file must contain only one zone. This approach simplifies management and allows for easier sharing or modification of individual zones without impacting others. 
@@ -43,6 +27,22 @@ Zone Home
 
 ZoneEnd
 ```
+
+## Mapping an Action to A Control (Widget)
+
+Widgets and their associated actions are defined within zones. A zone serves as a container for related widget-action mappings, allowing a structured approach to assigning functions to your control surface.
+
+Here I'm assigning a widget named "PlayButton" to the CSI "Play" action.
+````
+    PlayButton     Play
+````
+
+However, we can't just have that anywhere. We need to put that mapping in a zone. Example: the Home zone.
+````
+Zone Home
+    PlayButton     Play
+ZoneEnd
+````
 
 ## Zone Types
 
