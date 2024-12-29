@@ -254,11 +254,11 @@ ZoneEnd
 ````
 
 Note the | character after the name of the widgets. These will get replaced with the actual number derived from the number of channels you entered during setup. It is simply a shorthand way of reducing typing. So for example if you specified 8 channels this line:
-
+```
 Fader|  TrackVolume
-
+```
 will cause this to be generated automatically by CSI...
-
+```
 Fader1  TrackVolume
 
 Fader2  TrackVolume
@@ -274,7 +274,7 @@ Fader6  TrackVolume
 Fader7  TrackVolume
 
 Fader8  TrackVolume
-
+```
 
 ## Adding Comments to Zones
 When triggering custom actions or using actions whose meanings may otherwise not be obvious, it's a good idea to add comments to your in your .zon files. CSI allows for two types of comments:
