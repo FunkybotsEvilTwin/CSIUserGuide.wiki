@@ -2,8 +2,8 @@
 
 Zones are where we perform two primary tasks:
 
-- Map widgets defined in MST files to specific actions when invoked (pressed, rotated, etc.).
-- Group multiple action/widget mappings into related groups for easier organization.
+- Mapping widgets defined in `surface.txt` files to specific actions when invoked (pressed, rotated, etc.).
+- Grouping multiple action/widget mappings into related groups for easier organization.
 
 ## Mapping an Action to A Control (Widget)
 
@@ -46,9 +46,7 @@ Zone Home
 ZoneEnd
 ```
 
-## GoZones
-
-GoZones are predefined zones with specific purposes, such as controlling track sends, receives, or FX menus. 
+## Zone Types
 
 * **Home**- This zone is required and is the 'starting state' for CSI
 * **Buttons**- This zone is generally used for assigning buttons to CSI and Reaper actions
@@ -66,10 +64,9 @@ GoZones are predefined zones with specific purposes, such as controlling track s
 * **LearnFXParams**- Used to enter the Learn Mode for FX
 * **SelectedTrackFX**- This AssociatedZone does not need to be defined in the AssociatedZone list in the Home zone. It works to enable any FX on the selected track you have a mapping for and relies on the fx.zon.
 
-
 ## Home Zone, IncludedZones
 
-Every surface requires a Home zone as the default state. This zone initializes the surface by including other zones and defining GoZones for additional functionality. 
+Every surface requires a Home zone as the default state. This zone initializes the surface by including other zones and defining GoZones for additional functionality. Place all of the .zon files that will be included in your Home zone within the CSI\HomeZones\ folder.
 
 Below is an example of a typical MCU-style home.zon. The "Track" zone will use the displays and widgets when the Home zone is active, but if you want to call up an FX menu, Sends, or Receives to then takeover over some of the widgets, they need to be listed as AssociatedZones as shown below. When configured like this, the AssociatedZones function as "radio-button" style zones, where only one can be active at a given time (example: SelectedTrackSends or SelectedTrackReceives - not both simultaneously).
 ```
@@ -104,6 +101,27 @@ Zone Home
        MasterTrack
     IncludedZonesEnd
 
+```
+
+## GoZones
+
+GoZones are predefined zones with specific purposes, such as controlling track sends, receives, or FX menus. Place all of your GoZones that are **not** part of your HomeZones within the CSI\GoZone folder.
+
+Any GoZones must be defined within a GoZones.zon file, that exists in your GoZones folder.
+```
+Zone GoZones
+    SelectedTracks
+    SelectedTrackSend
+    SelectedTrackReceive
+    SelectedTrackFXMenu
+    MasterTrackFXMen
+    TrackSend
+    TrackReceive
+    TrackFXMenu
+    VCA
+    Folder
+    SelectedTrackTCPFX
+ZoneEnd
 ```
 
 ## Activating Zones
@@ -279,7 +297,7 @@ Fader8  TrackVolume
 ## Adding Comments to Zones
 When triggering custom actions or using actions whose meanings may otherwise not be obvious, it's a good idea to add comments to your in your .zon files. CSI allows for two types of comments:
 
-1. / Lines that begin with a forward slash are completely ignored by CSI and are good for commenting sections of code. **Hint:** these also work in .mst files.
+1. / Lines that begin with a forward slash are completely ignored by CSI and are good for commenting sections of code. **Hint:** these also work in `surface.txt` files.
 2. // Trailing comments are preceeded by two forward slashes and can be used after an action in a .zon file
 
 Here is an example from a .zon file that uses both types of comments.
