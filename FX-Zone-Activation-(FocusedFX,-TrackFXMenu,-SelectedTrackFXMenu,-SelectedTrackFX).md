@@ -1,6 +1,6 @@
 ## Overview: Four Different Activation Methods 
 
-Once you’ve created some `fx.zon` files, the next step is determining how you want that `fx.zon` to be activated. CSI offers four methods for activating FX zones:
+In order to map instruments and effects in CSI, you, as the end-user, must create some [[FX Zones|FX-Mapping-(Learn-Mode)]]. Once you’ve created some `FX zone` files, the next step is determining how to activate those FX zones. CSI offers four methods for activating FX zones:
 
 - **FocusedFX**: Opening the GUI in Reaper causes the plugin to map on your surface. This mode is enabled by default.  
   **Mapping action**: `ToggleEnableFocusedFXMapping`
@@ -11,7 +11,7 @@ Once you’ve created some `fx.zon` files, the next step is determining how you 
 - **SelectedTrackFXMenu**: Like TrackFXMenu, but displays the FX slots of the selected track horizontally. For example, an 8-fader surface shows FX Slot 1 through Slot 8 on the selected track. Use horizontal banking to navigate slots.  
   **Mapping actions**: `GoZone SelectedTrackFXMenu` to activate the zone, `GoFXSlot` to activate the FX mapping.
 
-- **SelectedTrackFX**: Automatically activates any `fx.zon` on the selected track, allowing multiple FX to be mapped simultaneously. Useful for pre-defined layouts or workflows replicating hardware setups.  
+- **SelectedTrackFX**: Automatically activates any `FX zone` on the selected track, allowing multiple FX to be mapped simultaneously. Useful for pre-defined layouts or workflows replicating hardware setups.  
   **Mapping action**: `GoSelectedTrackFX`
   **Unmapping action**: `ClearSelectedTrackFX`
 
@@ -21,7 +21,7 @@ Once you’ve created some `fx.zon` files, the next step is determining how you 
 
 ## FocusedFXMapping
 
-FocusedFXMapping is enabled by default. If you have a `fx.zon` file for a plugin, opening its GUI in Reaper activates its mapping on your surface. To toggle this behavior, assign a button to the `ToggleEnableFocusedFXMapping` action:  
+FocusedFXMapping is enabled by default. If you have a `FX zone` file for a plugin, opening its GUI in Reaper activates its mapping on your surface. To toggle this behavior, assign a button to the `ToggleEnableFocusedFXMapping` action:  
 
 ```
     F2    ToggleEnableFocusedFXMapping
@@ -171,7 +171,7 @@ ZoneEnd
 
 ## SelectedTrackFX: Automatically Mapping FX on Track Selection
 
-`SelectedTrackFX` is designed to automatically call up any `fx.zon` files simply by selecting a track in Reaper. This approach is particularly useful for surfaces like Softube's Console One or any other surface where you always want one or more track FX mapped to specific widgets on your hardware.
+`SelectedTrackFX` is designed to automatically call up any `FX zone` files simply by selecting a track in Reaper. This approach is particularly useful for surfaces like Softube's Console One or any other surface where you always want one or more track FX mapped to specific widgets on your hardware.
 
 The key to making this approach work is pre-planning to avoid conflicts. Conflicts can occur if two or more FX on the selected track are mapped to the same widget on your control surface. However, if you’re using a channel strip plugin across all your tracks and want specific EQ or compressor settings to automatically map to your control surface, this method could be ideal.
 
@@ -287,7 +287,7 @@ By using `SelectedTrackFX` in this way, you ensure that your control surface alw
 
 ## Unmapping FX Zones
 
-Now that you've got your `fx.zon` activated, what is the right way to unmap or deactivate that `fx.zon`?
+Now that you've got your `FX zone` activated, what is the right way to unmap or deactivate that `FX zone`?
 
 * **FocusedFX**: Simply unfocus the FX in question in Reaper. If you'd like to turn off the `FocusedFXMapping`, use `ToggleEnableFocusedFXMapping` or `DisableFocusedFXMapping`.
 
