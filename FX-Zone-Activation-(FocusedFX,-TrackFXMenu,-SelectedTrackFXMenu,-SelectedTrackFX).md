@@ -12,7 +12,8 @@ Once you’ve created some `fx.zon` files, the next step is determining how you 
   **Mapping actions**: `GoZone SelectedTrackFXMenu` to activate the zone, `GoFXSlot` to activate the FX mapping.
 
 - **SelectedTrackFX**: Automatically activates any `fx.zon` on the selected track, allowing multiple FX to be mapped simultaneously. Useful for pre-defined layouts or workflows replicating hardware setups.  
-  **Mapping action**: `GoZone SelectedTrackFX`
+  **Mapping action**: `GoSelectedTrackFX`
+  **Unmapping action**: `ClearSelectedTrackFX`
 
 **Tip**: You can combine activation methods on the same surface, using various mapping actions to switch between them. For example, you could toggle between TrackFXMenu and SelectedTrackFXMenu with one button and enable FocusedFXMapping with another.
 
@@ -23,14 +24,14 @@ Once you’ve created some `fx.zon` files, the next step is determining how you 
 FocusedFXMapping is enabled by default. If you have a `fx.zon` file for a plugin, opening its GUI in Reaper activates its mapping on your surface. To toggle this behavior, assign a button to the `ToggleEnableFocusedFXMapping` action:  
 
 ```
-   SomeButton     ToggleEnableFocusedFXMapping
+    F2    ToggleEnableFocusedFXMapping
 ```
 
 To disable FocusedFXMapping by default, add `OnInitialization DisableFocusedFXMapping` to your `Home.zon` file:  
 
 ```
 Zone Home
-OnInitialization DisableFocusedFXMapping
+    OnInitialization     DisableFocusedFXMapping
 ```
 ---
 
@@ -81,7 +82,7 @@ ZoneEnd
 Include the `GoZone TrackFXMenu` action in your `Home.zon` file to toggle the menu:  
 ```
 Zone "Home"
-    Busses    GoZone TrackFXMenu
+    Global+Plugin     GoZone TrackFXMenu
 ZoneEnd
 ```
 
@@ -150,7 +151,7 @@ Include the `GoZone SelectedTrackFXMenu` action in your `Home.zon` file:
 
 ```
 Zone Home
-    Plugin        	GoZone SelectedTrackFXMenu
+    Plugin    GoZone SelectedTrackFXMenu
 ```
 
 ### SelectedTrackFXMenu as Part of Your Home.zon
@@ -186,7 +187,7 @@ Below are examples of both methods.
 Mapping `SelectedTrackFX` to a button is straightforward. Here’s how you can assign it:
 ```
 Zone "Home"
-     F1     GoZone SelectedTrackFX
+    F5    GoSelectedTrackFX
 ZoneEnd
 ```
 
