@@ -1,3 +1,5 @@
+## Introduction
+
 `Zones` are easily modifiable text files where the control surface behavior within Reaper is defined. They perform two primary tasks:
 
 - Mapping widgets defined in `surface.txt` files to specific Reaper actions
