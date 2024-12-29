@@ -1,6 +1,6 @@
-Zones are where we perform two primary tasks:
+`Zones` are easily modifiable text files where the control surface behavior within Reaper is defined. They perform two primary tasks:
 
-- Mapping widgets defined in `surface.txt` files to specific actions when invoked (pressed, rotated, etc.).
+- Mapping widgets defined in `surface.txt` files to specific Reaper actions
 - Grouping multiple action/widget mappings into related groups for easier organization.
 
 ## One Zone Per File
