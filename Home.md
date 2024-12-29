@@ -21,7 +21,7 @@ PC (64 bit) and Mac systems(Catalina or later, including Apple Silicon) are supp
   * [[Track Zones]]
   * [[Send Zones]]
   * [[Receive Zones|Receive-Zones]]
-  * [[FXMenu Zones]]
+  * [[FXMenu Zones|FX-Zone-Activation-(FocusedFX,-TrackFXMenu,-SelectedTrackFXMenu,-SelectedTrackFX)]]
   * [[Modifiers]]
   * [[Stepped Parameters and Toggles|Stepped Parameters and Toggles]]
 * [[05 - FX Mapping|05-‐-FX Mapping]]
