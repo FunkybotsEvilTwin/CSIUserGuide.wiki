@@ -5,7 +5,7 @@ Zones are where we perform two primary tasks:
 - Map widgets defined in MST files to specific actions when invoked (pressed, rotated, etc.).
 - Group multiple action/widget mappings into related groups for easier organization.
 
-## A Simple Example
+## Mapping an Action to A Control (Widget)
 
 Widgets and their associated actions are defined within zones. A zone serves as a container for related widget-action mappings, allowing a structured approach to assigning functions to your control surface.
 
