@@ -284,3 +284,19 @@ This approach offers a powerful way to integrate multiple plugins and track cont
 By using `SelectedTrackFX` in this way, you ensure that your control surface always reflects the settings for the selected track in Reaper, making it a versatile solution for consistent and intuitive hardware integration.
 
 ---
+
+## Unmapping FX Zones
+
+Now that you've got your `fx.zon` activated, what is the right way to unmap or deactivate that `fx.zon`?
+
+* **FocusedFX**: Simply unfocus the FX in question in Reaper. If you'd like to turn off the `FocusedFXMapping`, use `ToggleEnableFocusedFXMapping` or `DisableFocusedFXMapping`.
+
+* **TrackFXMenu**: Unmapping actions are either `GoAssociatedZone TrackFXMenu` [to toggle] or `GoHome` depending on whether you are trying to return to the FX menu or trying to return to the Home zone.
+
+* **SelectedTrackFXMenu**: Unmapping actions are either `GoAssociatedZone SelectedTrackFXMenu` [to toggle] or `GoHome` depending on whether you are trying to return to the FX menu or trying to return to the Home zone.
+
+* **SelectedTrackFX**: Select another track or use `ClearSelectedTrackFX`.
+
+---
+
+This section outlines the basic methods to unmap or deactivate your FX zones once you've finished working with them. Use the appropriate method based on the context of what you want to return to (FX menu, Home zone, or another track selection).
