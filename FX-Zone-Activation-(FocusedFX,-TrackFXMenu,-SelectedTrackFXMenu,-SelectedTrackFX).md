@@ -1,6 +1,6 @@
 ## Overview: Four Different Activation Methods 
 
-In order to map instruments and effects in CSI, you, as the end-user, must create some [[FX Zones|FX-Mapping-(Learn-Mode)]]. Once you’ve created some `FX zone` files, the next step is determining how to activate those FX zones. CSI offers four methods for activating FX zones:
+In order to map instruments and effects in CSI, you, as the end-user, must create some [[FX Zones|05-‐-FX-Zones]]. Once you’ve created some `FX zone` files, the next step is determining how to activate those FX zones. CSI offers four methods for activating FX zones:
 
 - **FocusedFX**: Opening the GUI in Reaper causes the plugin to map on your surface. This mode is enabled by default.  
   **Mapping action**: `ToggleEnableFocusedFXMapping`
