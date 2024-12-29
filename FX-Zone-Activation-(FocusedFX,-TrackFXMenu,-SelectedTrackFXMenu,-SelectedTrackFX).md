@@ -1,38 +1,44 @@
-## Overview: Four Different Activation Methods:
-Once you’ve created some fx.zon files, the next step is determining how you want that fx.zon to be activated. CSI offers 4 methods for activating fx zones:
+## Overview: Four Different Activation Methods 
 
-* **FocusedFX:** Opening the GUI in Reaper will cause the plugin to map on your surface. This mode is enabled by default. **Mapping action: ToggleEnableFocusedFXMapping**
+Once you’ve created some `fx.zon` files, the next step is determining how you want that `fx.zon` to be activated. CSI offers four methods for activating FX zones:
 
-* **TrackFXMenu:** You select the plugin you want to activate from a menu on your control surface. TrackFXMenu splays the FX slots out vertically, so imagine an 8-fader surface with displays showing FX Slot 1 on Track 1, FX Slot 1 on Track 2, FX Slot 1 on Track 3, etc. You change FX slots by banking vertically. **Mapping action: GoZone TrackFXMenu** to activate the zone, **GoFXSlot** to activate the FX mapping.
+- **FocusedFX**: Opening the GUI in Reaper causes the plugin to map on your surface. This mode is enabled by default.  
+  **Mapping action**: `ToggleEnableFocusedFXMapping`
 
-* **SelectedTrackFXMenu:** Like TrackFXMenu, you select the plugin you want to activate from a menu on your control surface. SelectedTrackFXMenu splays the FX slots of the selected track horizontally. Here, imagine an 8-fader surface with displays. You've got track 3 selected in Reaper. SelectedTrackFXMenu will show FX Slot 1 on Track 3, FX Slot 2 on Track 3, FX Slot 3 on Track 3, etc. spread out across the 8 channels on your surface. If you have more FX on the selected track than you have control surface channels for, you can change FX slots by banking horizontally. **Mapping action: GoZone SelectedTrackFXMenu** to activate the zone, **GoFXSlot** to activate the FX mapping.
+- **TrackFXMenu**: Select the plugin you want to activate from a menu on your control surface. TrackFXMenu displays the FX slots vertically. For example, an 8-fader surface will show FX Slot 1 on Track 1, FX Slot 1 on Track 2, and so on. Use vertical banking to navigate slots.  
+  **Mapping actions**: `GoZone TrackFXMenu` to activate the zone, `GoFXSlot` to activate the FX mapping.
 
-* **SelectedTrackFX:** When this mode is enabled, any fx.zon's on the selected track will become active. This means multiple FX can be mapped at the same time. This is particularly handy for control surfaces with pre-defined layouts like the Softube Console One - or someone seeking to replicate a similar workflow. With this mode, because multiple FX can be activated at once (example: an EQ and a compressor), users would have to be careful when mapping their fx.zon files as to avoid conflicts. **Mapping action: GoZone SelectedTrackFX**
+- **SelectedTrackFXMenu**: Like TrackFXMenu, but displays the FX slots of the selected track horizontally. For example, an 8-fader surface shows FX Slot 1 through Slot 8 on the selected track. Use horizontal banking to navigate slots.  
+  **Mapping actions**: `GoZone SelectedTrackFXMenu` to activate the zone, `GoFXSlot` to activate the FX mapping.
 
-**Tip:** You can use different FX activation methods on the same surface and use the various mapping actions to dictate which method is activate at any given time. Example: you can have a TrackFXMenu and a SelectedTrackFXMenu that you use a button to switch between, while also having another button toggling FocusedFXMapping as needed.
+- **SelectedTrackFX**: Automatically activates any `fx.zon` on the selected track, allowing multiple FX to be mapped simultaneously. Useful for pre-defined layouts or workflows replicating hardware setups.  
+  **Mapping action**: `GoZone SelectedTrackFX`
+
+**Tip**: You can combine activation methods on the same surface, using various mapping actions to switch between them. For example, you could toggle between TrackFXMenu and SelectedTrackFXMenu with one button and enable FocusedFXMapping with another.
+
+---
 
 ## FocusedFXMapping
-CSI version 2 has FocusedFX mapping enabled by default. This means if you have a fx.zon file for a particular FX/instrument plugin, and open the GUI in Reaper, that mapping will become activated on your surface by default. You can toggle this behavior off and on by assigning a button to the ToggleEnableFocusedFXMapping action as shown below:
+
+FocusedFXMapping is enabled by default. If you have a `fx.zon` file for a plugin, opening its GUI in Reaper activates its mapping on your surface. To toggle this behavior, assign a button to the `ToggleEnableFocusedFXMapping` action:  
+
 ```
    SomeButton     ToggleEnableFocusedFXMapping
 ```
 
-But what if you don't want FocusedFXMapping on by default?  Since the default toggle state is "on", you can add "OnInitialization DisableFocusedFXMapping" to your Home.zon to toggle the state to off when CSI starts up as shown in the example below:
+To disable FocusedFXMapping by default, add `OnInitialization DisableFocusedFXMapping` to your `Home.zon` file:  
+
 ```
 Zone Home
 OnInitialization DisableFocusedFXMapping
-    IncludedZones
-        "Buttons"
-        "Track"
-        "MasterTrack"
-    IncludedZonesEnd
-ZoneEnd
 ```
+---
 
 ## TrackFXMenu
-TrackFXMenu is is best used when you have a multi-channel control surface and want to see the one FX Slot at a time for each different channel of the surface. Example: you have an 8 channel MCU type device. Using the TrackFXMenu will show you FXMenu Slot #1 for channels 1-8. If you want to see the FX loaded in FXMenu Slot #2, you will use TrackFXMenuBank action to navigate to the next slot, at which point, you'll be looking at FXMenu Slot #2 for channels 1-8. 
 
-For TrackFXMenu to work, you first need a dedicated TrackFXMenu.zon in your Surface folder. The zone name must be TrackFXMenu and cannot be customized. Here is a typical TrackFXMenu you might use on a MCU-style device.
+TrackFXMenu is best for multi-channel control surfaces, allowing you to view one FX slot per channel. For example, on an 8-channel device, TrackFXMenu shows FX Slot 1 for channels 1–8. Use `TrackFXMenuBank` to navigate FX slots.
+
+Create a dedicated `TrackFXMenu.zon` in your surface folder. The zone name must be named `TrackFXMenu`:  
 ```
 Zone "TrackFXMenu"
     DisplayLower|         FXMenuNameDisplay
@@ -47,34 +53,42 @@ Zone "TrackFXMenu"
     Select|               NoAction
 ZoneEnd
 ```
-The key things to call out here is that we are using the **FXMenuNameDisplay** action to show the name of the plugin (or the alias if one exists) on the control surface and the **GoFXSlot** action is assigned to the corresponding RotaryPush to actually activate the FX. The **TrackFXMenuBank** actions are used to bank between the different FX slots.
 
-## How to activate the TrackFXMenu.zon
-Next you need to decide if you want the TrackFXMenu to be called up as needed, and therefore as part of an Associated Zone, or if you want to include it directly in your Home.zon. If you're using a MCU-style device, the most common usage will be to call it up as-needed as part of an AssociatedZone. If you're using more of a Mackie C4-style device, you may want to include the FXMenu in your Home zone. I will show how to setup both options below.
+### How to Activate TrackFXMenu.zon
 
-### TrackFXMenu as an AssociatedZone
-If you want to use a button to call up the TrackFXMenu as-needed, you need to first define that TrackFXMenu zone as an AssociatedZone in your Home.zon file. Here's an example of what that might look like.
+You can activate TrackFXMenu as-needed using a GoZone or include it directly in your `Home.zon` file.
+
+### TrackFXMenu as a GoZone
+
+Define TrackFXMenu as a GoZone in your `GoZone.zon` file:  
+
 ```
-Zone Home
-    IncludedZones
-        "Track"
-        "MasterTrack"
-    IncludedZonesEnd
-    AssociatedZones
-       "TrackFXMenu"
-    AssociatedZonesEnd
+Zone GoZones
+    SelectedTracks
+    SelectedTrackSend
+    SelectedTrackReceive
+    SelectedTrackFXMenu
+    MasterTrackFXMen
+    TrackSend
+    TrackReceive
+    TrackFXMenu
+    VCA
+    Folder
+    SelectedTrackTCPFX
 ZoneEnd
 ```
 
-Next, you would need to include the GoZone TrackFXMenu action in your Buttons.zon as shown below. GoZone TrackFXMenu acts as a toggle, so pressing it once will activate the TrackFXMenu zone and a second press will exit that zone. Additionally, if you're using a surface+widget that supports feedback, a light will appear when this zone is active.
+Include the `GoZone TrackFXMenu` action in your `Home.zon` file to toggle the menu:  
 ```
 Zone "Home"
-    Busses                      GoZone TrackFXMenu
+    Busses    GoZone TrackFXMenu
 ZoneEnd
 ```
 
-### TrackFXMenu as part of your Home.zon
-If you prefer to have TrackFXmenu on whenever you're in your Home Zone, no additional button will be required to activate the TrackFXMenu zone. You just need to be sure TrackFXMenu exists as an IncludedZone in your Home.zon as shown below.
+### TrackFXMenu as Part of Your Home.zon
+
+Include TrackFXMenu directly in your `Home.zon` file if you want it always active:  
+
 ```
 Zone Home
     IncludedZones
@@ -84,11 +98,13 @@ Zone Home
     IncludedZonesEnd
 ZoneEnd
 ```
+---
 
 ## SelectedTrackFXMenu
-SelectedTrackFXMenu is is best used when you have a multi-channel control surface and want to see the FX of the selected channel splayed out horizontally on your surface. Example: you have an 8-channel MCU type device. Using a SelectedTrackFXMenu zone will allow you to control up to 8 FXMenus from the selected channel on each of the surface's channels. 
 
-For SelectedTrackFXMenu to work, you first need a dedicated SelectedTrackFXMenu.zon in your Surface folder. The zone name must be SelectedTrackFXMenu and cannot be customized. Here is a typical SelectedTrackFXMenu you might use on a MCU-style device.
+SelectedTrackFXMenu is ideal for multi-channel control surfaces, displaying FX slots from the selected track horizontally. For example, on an 8-channel device, it shows FX Slots 1–8 for the selected track.
+
+Create a dedicated `SelectedTrackFXMenu.zon` in your surface folder. The zone name must be `SelectedTrackFXMenu`:  
 ```
 Zone "SelectedTrackFXMenu"
      DisplayUpper|    FXMenuNameDisplay
@@ -105,34 +121,41 @@ Zone "SelectedTrackFXMenu"
      Select|          NoAction
 ZoneEnd
 ```
-The key things to call out here is that we are using the **FXMenuNameDisplay** action to show the name of the plugin (or the alias if one exists) on the control surface and the **GoFXSlot** action is assigned to the corresponding RotaryPush to actually activate the FX. The **SelectedTrackFXMenuBank** actions are used to bank between the different FX slots. Additionally, I've added an SWS extension action to actually open the plugin GUI when the FX is activated. If you don't want this behvaior, you can remove that line. Note: that action only works on a SelectedTrackFXMenu zone and not on TrackFXMenu.
 
-## How to activate the SelectedTrackFXMenu.zon
-Next you need to decide if you want the SelectedTrackFXMenu to be called up as needed, and therefore as part of an Associated Zone, or if you want to include it directly in your Home.zon. If you're using a MCU-style device, the most common usage will be to call it up as-needed as part of an AssociatedZone. If you're using more of a Mackie C4-style device, you may want to include the FXMenu in your Home zone. I will show how to setup both options below.
+### How to Activate SelectedTrackFXMenu.zon
 
-### SelectedTrackFXMenu as an AssociatedZone
-If you want to use a button to call up the SelectedTrackFXMenu as-needed, you need to first define that SelectedTrackFXMenu zone as an AssociatedZone in your Home.zon file. Here's an example of what that might look like.
+You can activate SelectedTrackFXMenu as-needed or include it in your `Home.zon` file.
+
+### SelectedTrackFXMenu as a GoZone
+
+Define SelectedTrackFXMenu as a GoZone in your `GoZone.zon` file:  
+
+```
+Zone GoZones
+    SelectedTracks
+    SelectedTrackSend
+    SelectedTrackReceive
+    SelectedTrackFXMenu
+    MasterTrackFXMen
+    TrackSend
+    TrackReceive
+    TrackFXMenu
+    VCA
+    Folder
+    SelectedTrackTCPFX
+ZoneEnd
+```
+
+Include the `GoZone SelectedTrackFXMenu` action in your `Home.zon` file:  
+
 ```
 Zone Home
-    IncludedZones
-        "Track"
-        "MasterTrack"
-    IncludedZonesEnd
-    AssociatedZones
-       "SelectedTrackFXMenu"
-    AssociatedZonesEnd
-ZoneEnd
+    Plugin        	GoZone SelectedTrackFXMenu
 ```
 
-Next, you would need to include the GoZone SelectedTrackFXMenu action in your Buttons.zon as shown below. GoZone SelectedTrackFXMenu acts as a toggle, so pressing it once will activate the SelectedTrackFXMenu zone and a second press will exit that zone. Additionally, if you're using a surface+widget that supports feedback, a light will appear when this zone is active.
-```
-Zone "Home"
-    AudioTracks                 GoZone SelectedTrackFXMenu
-ZoneEnd
-```
+### SelectedTrackFXMenu as Part of Your Home.zon
 
-### SelectedTrackFXMenu as part of your Home.zon
-If you prefer to have SelectedTrackFXmenu on whenever you're in your Home Zone, no additional button will be required to activate the SelectedTrackFXMenu zone. You just need to be sure SelectedTrackFXMenu exists as an IncludedZone in your Home.zon as shown below.
+Include SelectedTrackFXMenu in your `Home.zon` file if you want it always active:  
 ```
 Zone Home
     IncludedZones
@@ -143,31 +166,48 @@ Zone Home
 ZoneEnd
 ```
 
-## SelectedTrackFX
-SelectedTrackFX is designed to automatically call up any FX.zon's simply by selecting a track in Reaper. This is especially useful for surface's like Softube's Console One or any other surface where you always want one or more track FX mapped to specifics widgets on your hardware. The key to making this approach work is pre-planning because you want to avoid the types of conflicts that could occur if you have two or more FX on the selected channel mapped to the same widget on your control surface. But if you're using a Channel Strip plugin on every channel and want specific EQ or compressor settings to automatically map to your control surface, this may be the approach for you.
+---
 
-You have one of two options for activating SelectedTrackFX: 1) assigning GoZone SelectedTrackFX to a button, or 2) assigning GoZone SelectedTrackFX to automatically map on Track Selection. I'll show both methods below.
+### SelectedTrackFX: Automatically Mapping FX on Track Selection
 
-Mapping SelectedTrackFX to a button is as simple as:
+`SelectedTrackFX` is designed to automatically call up any `fx.zon` files simply by selecting a track in Reaper. This approach is particularly useful for surfaces like Softube's Console One or any other surface where you always want one or more track FX mapped to specific widgets on your hardware.
+
+The key to making this approach work is pre-planning to avoid conflicts. Conflicts can occur if two or more FX on the selected track are mapped to the same widget on your control surface. However, if you’re using a channel strip plugin across all your tracks and want specific EQ or compressor settings to automatically map to your control surface, this method could be ideal.
+
+You have two options for activating `SelectedTrackFX`:
+
+1. **Assigning `GoZone SelectedTrackFX` to a button**  
+2. **Assigning `GoZone SelectedTrackFX` to automatically map on track selection**  
+
+Below are examples of both methods.
+
+#### 1. Mapping `SelectedTrackFX` to a Button
+
+Mapping `SelectedTrackFX` to a button is straightforward. Here’s how you can assign it:
 ```
 Zone "Home"
      F1     GoZone SelectedTrackFX
 ZoneEnd
 ```
 
-If you'd prefer to have that automatically occur whenever you select a track in Reaper, add this action to your Home.zon like this:
+#### 2. Automatically Mapping `SelectedTrackFX` on Track Selection
+
+To have `SelectedTrackFX` automatically activate whenever you select a track in Reaper, add the following to your `Home.zon`:
+
 ```
 Zone "Home"
-OnInitialization        ToggleEnableFocusedFXMapping 
+OnInitialization    ToggleEnableFocusedFXMapping 
 OnTrackSelection    GoZone SelectedTrackFX
-        AssociatedZones
-           "SelectedTrack"
-        AssociatedZonesEnd
-ZoneEnd
 ```
-Note: in the above example how I'm using OnInitilization ToggleEnableFocusedFXMapping to turn off FcusedFXMapping by default. 
 
-Just to illustrate an example using Softube's Console One for instance, one could have a SelectedTrackFX zone assigning some of the widgets to your surface to the selected track's controls in Reaper...
+**Note**: In the example above, `OnInitialization ToggleEnableFocusedFXMapping` is used to disable `FocusedFXMapping` by default.
+
+---
+
+### Example: Using `SelectedTrackFX` with Softube's Console One
+
+For illustration, let’s consider using Softube's Console One. You can have a `SelectedTrackFX` zone that assigns widgets on your surface to various track controls in Reaper. Here’s an example configuration:
+
 ```
 Zone "SelectedTrackFX"
      InputMeterLeft          TrackOutputMeter "0"
@@ -183,7 +223,16 @@ Zone "SelectedTrackFX"
 ZoneEnd
 ```
 
-...while also having a "compressor" map active on different widgets...
+This zone maps the track’s meters, volume, pan, mute, and solo to the hardware, and works seamlessly with the selected track in Reaper.
+
+### Example: Mapping FX to Widgets
+
+In addition to controlling basic track parameters, you can map specific plugin controls to your surface’s widgets.
+
+#### Compressor Mapping
+
+For instance, if you want to map the controls of a **UAD Teletronix LA-2A Silver compressor** to your surface, you could create a zone like this:
+
 ```
 Zone "VST: UAD Teletronix LA-2A Silver (Universal Audio, Inc.)" "LA2ASlv"
      Threshold                FXParam "0"
@@ -195,8 +244,12 @@ Zone "VST: UAD Teletronix LA-2A Silver (Universal Audio, Inc.)" "LA2ASlv"
      WetDry                   FXParam "7"
 ZoneEnd
 ```
+This maps the compressor’s key parameters (threshold, output, attack, ratio, and bypass) to specific widgets on your surface.
 
-...at the same time as an EQ map on even different widgets...
+#### EQ Mapping
+
+Similarly, you can map an EQ like the **UAD Pultec EQP-1A** to your surface:
+
 ```
 Zone "VST: UAD Pultec EQP-1A (Universal Audio, Inc.)" "EQP1A"
      HiGain              FXParam "7" "HF Atten"
@@ -213,15 +266,20 @@ Zone "VST: UAD Pultec EQP-1A (Universal Audio, Inc.)" "EQP1A"
 ZoneEnd
 ```
 
-...and everything works in tandem as long as there are no conflicting widget assignments and there's one track selected in Reaper.
+This maps the EQ parameters (gain, frequency, and bypass) to different widgets on your control surface.
 
-## Unmapping FX zones
-Now that you've got your fx.zon activated, what is the right way unmap/deactivate that fx.zon?
+### How Everything Works Together
 
-* **FocusedFX:** Simply unfocus the FX in question in Reaper. Note: if you unfocus an FX then refocus the same FX, CSI may not pick it up the second time. You may need to focus another FX first.
+With the above mappings, you can have multiple FX mapped to different widgets at the same time. For example, you might have:
 
-* **TrackFXMenu:** Unmapping actions are either **GoZone TrackFXMenu** or **GoHome** depending on whether you are trying to return to the FX menu or trying to return to the Home zone.
+- **Track controls** (volume, pan, mute, etc.) mapped from the selected track.
+- **Compressor controls** from the LA-2A.
+- **EQ controls** from the Pultec EQP-1A.
 
-* **SelectedTrackFXMenu:** Unmapping actions are either **GoZone SelectedTrackFXMenu** or **GoHome** depending on whether you are trying to return to the FX menu or trying to return to the Home zone.
+All of these mappings can work in tandem as long as there are no conflicts (i.e., no widgets are assigned to more than one parameter) and only one track is selected in Reaper.
 
-* **SelectedTrackFX:** Select another track or deselect the track. 
+This approach offers a powerful way to integrate multiple plugins and track controls into a single, cohesive workflow on your control surface.
+
+By using `SelectedTrackFX` in this way, you ensure that your control surface always reflects the settings for the selected track in Reaper, making it a versatile solution for consistent and intuitive hardware integration.
+
+---
