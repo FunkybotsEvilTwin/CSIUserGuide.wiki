@@ -17,18 +17,18 @@ There are two types of Receive Zones in CSI:
 ## Receive Mapping and Unmapping Actions
 Depending on the type of Receive zone you are creating, you will need to create a CSI action to map the Receives. 
 
-**SelectedTrackReceive** uses the CSI action **GoAssociatedZone SelectedTrackReceive** for mapping. 
+**SelectedTrackReceive** uses the CSI action **GoZone SelectedTrackReceive** for mapping. 
 
-**TrackReceive** uses the CSI action **GoAssociatedZone TrackReceive** for mapping.
+**TrackReceive** uses the CSI action **GoZone TrackReceive** for mapping.
 
 Unmapping is a simple as triggering the action a second time or using the GoHome action (which is more of a brute force approach). 
 
 ## Activating a Receive Map
 You can activate the Receive map one of three ways. First, you can assign the mapping action above to a button like this...
 ```
-Zone "Buttons"
-      Instrument            GoAssociatedZone SelectedTrackReceive
-      Global+Instrument     GoAssociatedZone TrackReceive
+Zone "Home"
+      Instrument            GoZone SelectedTrackReceive
+      Global+Instrument     GoZone TrackReceive
 ZoneEnd
 ```
 
@@ -36,8 +36,7 @@ Or, if you can dedicate a portion of your surface to Receives and always want th
 ```
 Zone Home
      IncludedZones
-          "Buttons"
-          "Channel"
+          "Track"
           "SelectedTrackReceive"
      IncludedZoneReceive
 ZoneEnd
