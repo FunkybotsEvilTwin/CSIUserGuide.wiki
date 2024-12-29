@@ -297,6 +297,6 @@ Now that you've got your `fx.zon` activated, what is the right way to unmap or d
 
 * **SelectedTrackFX**: Select another track or use `ClearSelectedTrackFX`.
 
----
-
 This section outlines the basic methods to unmap or deactivate your FX zones once you've finished working with them. Use the appropriate method based on the context of what you want to return to (FX menu, Home zone, or another track selection).
+
+---
