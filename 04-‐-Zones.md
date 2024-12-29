@@ -49,7 +49,7 @@ Zone Home
 ZoneEnd
 ```
 
-## Mapping an Action to A Control (Widget)
+## Mapping an Action to a Control (Widget)
 
 Widgets and their associated actions are defined within zones. A zone serves as a container for related widget-action mappings, allowing a structured approach to assigning functions to your control surface.
 
