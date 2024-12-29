@@ -1,5 +1,3 @@
-# Zones
-
 Zones are where we perform two primary tasks:
 
 - Mapping widgets defined in `surface.txt` files to specific actions when invoked (pressed, rotated, etc.).
