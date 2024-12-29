@@ -67,20 +67,19 @@ ZoneEnd
 
 ## Zone Types
 
-* **Home**- This zone is required and is the 'starting state' for CSI
-* **Buttons**- This zone is generally used for assigning buttons to CSI and Reaper actions
-* **Track**- Used when you want to control multiple channels across multiple widgets (e.g. 8 faders assigned to 8 channels)
-* **SelectedTrack**- Used for controlling the selected track in Reaper (commonly used for 1 fader surfaces)
-* **MasterTrack**- This is for assigning the master track fader to your surface
+* **Home**- This zone is required and is the 'starting state' for CSI. It's also recommended that surface buttons get mapped in the home.zon.
+* **Track**- Used when you want to control multiple channels across multiple widgets (e.g. 8 faders assigned to 8 channels).
+* **SelectedTrack**- Used for controlling the selected track in Reaper (commonly used for 1 fader surfaces).
+* **MasterTrack**- This is for assigning the master track fader to your surface.
 * **MasterTrackFXMenu**- This is for assigning FX on the master track. Note: there is no Reaper API which would allow CSI to access Monitor FX so these cannot currently be mapped.
-* **SelectedTrackFXMenu**- Used for activating FX.zon files - shows the FX slots of the selected channel
-* **SelectedTrackSend**- Used for controlling the various sends on the selected channel
-* **SelectedTrackReceive**- Used for controlling the various Receives (if any) on the selected channel
-* **TrackFXMenu**- Used for activating FX.zon files - shows the same FX Slot across multiple channels
-* **TrackSend**- Used for controlling the same Send slot across multiple channels
-* **TrackReceive**- Used for controlling the same Receive slot across multiple channels  
+* **SelectedTrackFXMenu**- Used for activating FX.zon files - shows the FX slots of the selected channel.
+* **SelectedTrackSend**- Used for controlling the various sends on the selected channel.
+* **SelectedTrackReceive**- Used for controlling the various Receives (if any) on the selected channel.
+* **TrackFXMenu**- Used for activating FX.zon files - shows the same FX Slot across multiple channels.
+* **TrackSend**- Used for controlling the same Send slot across multiple channels.
+* **TrackReceive**- Used for controlling the same Receive slot across multiple channels.
 * **Custom** - This is a specialty AssociatedZone type allowing you to have a custom AssociatedZone. Its scope is limited to the SelectedTrack.
-* **LearnFXParams**- Used to enter the Learn Mode for FX
+* **LearnFXParams**- Used to enter the Learn Mode for FX.
 * **SelectedTrackFX**- This AssociatedZone does not need to be defined in the AssociatedZone list in the Home zone. It works to enable any FX on the selected track you have a mapping for and relies on the fx.zon.
 
 ## Home Zone, IncludedZones
