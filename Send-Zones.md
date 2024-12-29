@@ -14,18 +14,18 @@ There are two types of Send Zones in CSI:
 ## Send Mapping and Unmapping Actions
 Depending on the type of send zone you are creating, you will need to create a CSI action to map the sends. 
 
-**SelectedTrackSend** uses the CSI action **GoAssociatedZone SelectedTrackSend** for mapping. 
+**SelectedTrackSend** uses the CSI action **GoZone SelectedTrackSend** for mapping. 
 
-**TrackSend** uses the CSI action **GoAssociatedZone TrackSend** for mapping.
+**TrackSend** uses the CSI action **GoZone TrackSend** for mapping.
 
 Unmapping is a simple as triggering the action a second time or using the GoHome action (which is more of a brute force approach). 
 
 ## Activating a Send Zone
 You can activate the send map one of three ways. First, you can assign the mapping action above to a button like this...
 ```
-Zone "Buttons"
-      Send            GoAssociatedZone SelectedTrackSend
-      Global+Send     GoAssociatedZone TrackSend
+Zone Home
+      Send            GoZone SelectedTrackSend
+      Global+Send     GoZone TrackSend
 ZoneEnd
 ```
 
@@ -33,8 +33,7 @@ Or, if you can dedicate a portion of your surface to sends and always want them 
 ```
 Zone Home
      IncludedZones
-          "Buttons"
-          "Channel"
+          "Track"
           "SelectedTrackSend"
      IncludedZonesEnd
 ZoneEnd
@@ -50,7 +49,7 @@ Zone "SelectedTrackSend"
         DisplayLower|               TrackSendPanDisplay
         Control+DisplayLower|       TrackSendPrePostDisplay
         Control+RotaryPush|         TrackSendPrePost
-        Touch+DisplayLower|   TrackSendVolumeDisplay
+        Touch+DisplayLower|         TrackSendVolumeDisplay
         Mute|                       TrackSendMute
         Rotary|                     TrackSendPan        
         Fader|                      TrackSendVolume
@@ -98,7 +97,7 @@ The available send zone actions are shown below.
 Use the TrackSendNameDisplay action in a "TrackSend" or "SelectedTrackSend" zone to display the name of the send.
 ```
 Zone "TrackSend"
-	DisplayLower| 		    TrackSendNameDisplay
+	DisplayLower|     TrackSendNameDisplay
 ZoneEnd
 ```
 
@@ -107,7 +106,7 @@ Use the TrackSendVolume action in a "TrackSend" or "SelectedTrackSend" zone to c
 ```
 Zone "TrackSend"
     	Touch+DisplayLower|   TrackSendVolumeDisplay
-    	Fader|                      TrackSendVolume
+    	Fader|                TrackSendVolume
 ZoneEnd
 ```
 
