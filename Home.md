@@ -24,7 +24,7 @@ PC (64 bit) and Mac systems(Catalina or later, including Apple Silicon) are supp
   * [[FXMenu Zones|FX-Zone-Activation-(FocusedFX,-TrackFXMenu,-SelectedTrackFXMenu,-SelectedTrackFX)]]
   * [[Modifiers]]
   * [[Stepped Parameters and Toggles|Stepped Parameters and Toggles]]
-* [[05 - FX Mapping|05-‐-FX Mapping]]
+* [[05 - FX Zones|05-‐-FX Zones]]
   * [[FX Zone Activation Methods|FX-Zone-Activation-(FocusedFX,-TrackFXMenu,-SelectedTrackFXMenu,-SelectedTrackFX)]]
   * [[FX Mapping: Learn-Mode|FX-Mapping:-Learn-Mode]]
   * [[FX Mapping: Manual|FX-Mapping:-Manual]]
