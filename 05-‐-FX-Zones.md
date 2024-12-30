@@ -1,4 +1,4 @@
-# Custom FX and Instrument Mappings in CSI
+# Overview: Custom FX and Instrument Mappings
 
 CSI allows users to create custom FX and instrument mappings that work across one or more control surfaces. FX Zones function similarly to surface [[Zones|04-‐-Zones]], as both involve mapping Widgets defined in our surface.txt files to desired behaviors. However, the primary difference lies in the nature of those behaviors:  
 
