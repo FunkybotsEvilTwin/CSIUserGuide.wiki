@@ -1,7 +1,7 @@
 * [[Bank|Navigation Actions#bank]]
 * [[GoHome|Navigation Actions#gohome-allsurfacesgohome]]
 * [[AllSurfacesGoHome|Navigation Actions#gohome-allsurfacesgohome]]
-* [[GoAssociatedZone|Navigation Actions#goassociatedzone]]
+* [[GoZone|Navigation Actions#GoZone]]
 * [[GoSubZone|Navigation Actions#gosubzone-leavesubzone]]
 * [[LeaveSubZone|Navigation Actions#gosubzone-leavesubzone]]
 * [[GoPage|Navigation Actions#gopage-nextpage-pagenamedisplay]]
@@ -64,22 +64,24 @@ Zone "Buttons"
 ZoneEnd
 ```
 
-## GoAssociatedZone
-Use the GoAssociatedZone action to activate Associated Zones in CSI such as Sends, Receives, FX Menus, etc. The syntax for this action is GoAssociatedZone folowed by the Associated Zone name. Here is an example below for an MCU/X-Touch style Buttons zone. If your surface supports feedback, you will see a light engaged when the Associated Zone is active.
+## GoZone
+Use the GoZone action to activate Associated Zones in CSI such as Sends, Receives, FX Menus, etc. The syntax for this action is GoZone folowed by the Associated Zone name. Here is an example below for an MCU/X-Touch style Buttons zone. If your surface supports feedback, you will see a light engaged when the Associated Zone is active.
 ```
 Zone "Buttons"
 
     Track                       GoHome
-    Pan                         GoAssociatedZone VCA
-    EQ                          GoAssociatedZone Folder
-    Send                        GoAssociatedZone SelectedTrackSend
-    Global+Send                 GoAssociatedZone TrackSend
-    Plugin                      GoAssociatedZone SelectedTrackFXMenu
-    Global+Plugin               GoAssociatedZone TrackFXMenu
-    Instrument                  GoAssociatedZone SelectedTrackReceive
-    Global+Instrument           GoAssociatedZone TrackReceive
-    MidiTracks                  GoAssociatedZone SelectedTrackTCPFX
-    Inputs                      GoAssociatedZone MasterTrackFXMenu
+    Pan                         GoZone VCA
+    EQ                          GoZone Folder
+    Send                        GoZone SelectedTrackSend
+    Global+Send                 GoZone TrackSend
+    Plugin                      GoZone SelectedTrackFXMenu
+    Global+Plugin               GoZone TrackFXMenu
+    Instrument                  GoZone SelectedTrackReceive
+    Global+Instrument           GoZone TrackReceive
+    MidiTracks                  GoZone SelectedTrackTCPFX
+    Inputs                      GoZone MasterTrackFXMenu
+
+    F5                          GoSelectedTrackFX
 ```
 
 ## GoSubZone, LeaveSubZone
