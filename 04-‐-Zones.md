@@ -80,8 +80,8 @@ ZoneEnd
 * **TrackFXMenu**- Used for activating FX.zon files - shows the same FX Slot across multiple channels.
 * **TrackSend**- Used for controlling the same Send slot across multiple channels.
 * **TrackReceive**- Used for controlling the same Receive slot across multiple channels.
-* **LearnFXParams**- Used to enter the Learn Mode for FX.
 * **SelectedTrackFX**- This AssociatedZone does not need to be defined in the AssociatedZone list in the Home zone. It works to enable any FX on the selected track you have a mapping for and relies on the fx.zon.
+* **LearnFocusedFX**- Used to enter the Learn Mode for FX.
 * **Custom** - Users can create custom zones.
 
 ## Home Zone, IncludedZones
@@ -160,7 +160,7 @@ TrackSend                       GoZone TrackSend
 MasterTrackFXMenu               GoZone MasterTrackFXMenu
 SelectedTrackTCPFX              GoZone SelectedTrackTCPFX
 SelectedTrackFX                 GoZone SelectedTrackFX
-LearnFXParams                   GoZone LearnFXParams
+LearnFocusedFX                  LearnFocusedFX
 ```
 
 ## Custom Zones
