@@ -13,7 +13,7 @@ Each plugin requires its own unique `.zon` file, which should be placed inside y
 
 More details on using the Learn feature and activating FX Zones are provided in their respective sections.
 
-### An Example of an FX Zone
+## Breaking Down an FX Zone
 
 Let’s begin by reviewing a simple `fx.zon` file and breaking it down into its component parts, then working backwards to explain how we got there. In this example, I’m using the UAD Teletronix LA-2A Silver plugin, mapped to the widgets on an MCU/X-Touch Universal-style device. This example may look complex at first, but it’s straightforward when examined line by line.
 
@@ -136,12 +136,8 @@ The final thing I want to call out in this FX.zon is that I've used NoAction for
      DisplayLower6       NoAction
 ```
 
-### Save the .zon file
-The last step of course is to save the .zon file. Remember, these are just plain .txt files where you will rename the file extension .zon. In this example, I'd recommend a name like **VST2_UAD_LA2A_Silver.zon**. Do not use spaces in the file name. The files can be saved anywhere in your surface's zone folder, or in the shared FXZone folder.
+## FX SubZones
 
-Those are the basics to creating an fx.zon file. See the [FX Parameter Mapping Actions](https://github.com/GeoffAWaddington/CSI30Wiki/wiki/FX-Parameter-Mapping-Actions) page for details on all the pertinent mapping actions.
-
-### FX SubZones
 FX Sub Zones are useful when you are trying to map an FX that has more parameters than your surface has controls for, or maybe the plugin has multiple FX types or modes and you'd like to put them into different zones you can switch between. This could even be useful for mapping instruments if you wanted to have filter controls on one zone, oscillator controls in another, envelopes and LFO's in another, etc. The sky is the limit with FX sub zones.
 
 For FX Sub Zones to work you basically need a few key elements:
@@ -154,7 +150,7 @@ For FX Sub Zones to work you basically need a few key elements:
 
 4. GoSubZone actions in all of the .zon files so CSI knows how to move from zone to zone.
 
-#### FX SubZone Example
+### FX SubZone Example
 In this example, I've mapped Limiter 6 GE from Tokyo Dawn Labs across 3 different zones. The primary [plugin].zon has the Compressor controls, the first Sub Zone has the Peak Limiter controls, and the second Sub Zone has the High Frequency Limiter, Clip and Output controls.
 
 I have dedicated banking buttons on my surface (BankA, BankB, and BankC) that I will use to switch between each zone. You can see that each zone includes the GoSubZone  action to jump to the other Banks. You could of course assign different buttons to switch between zones.
