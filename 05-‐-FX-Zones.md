@@ -90,7 +90,7 @@ The first FX parameter that has been mapped to a widget in CSI, is FX Param 0 (w
      Rotary1             FXParam 0 
 ```
 
-See [[FX-Parameter-Mapping-Actions]] for the full list of available FX mapping actions.
+See [[FX Mapping Actions|FX-Mapping-Actions]] for the full list of available FX mapping actions.
 
 ### Adding some displays for parameter name and value
 We then see...
