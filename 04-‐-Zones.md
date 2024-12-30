@@ -164,7 +164,7 @@ LearnFXParams                   GoZone LearnFXParams
 ```
 
 ## FX Zones
-FX zone file names can be whatever you'd like them to, but the FX zone name in the .zon file itself must match the plugin name in Reaper exactly. See [Manual FX Mapping](https://github.com/GeoffAWaddington/CSI30Wiki/wiki/FX-Mapping:-Manual) for more information on how to create an FX.zon.
+FX Zones are covered extensively in the [[FX Zones|05-‐-FX-Zones]] portion of the documentation.
 
 ## SubZones
 SubZones are custom zones that can be called up from their parent zone. They have no fixed naming convention like the AssociatedZones. If your SubZone name includes a space, wrapping the name in quotes is required (e.g. if your zone name is "Mix Zone"), however, it's a common CSI practice to include quotes in all zone names, though technically not required. 
