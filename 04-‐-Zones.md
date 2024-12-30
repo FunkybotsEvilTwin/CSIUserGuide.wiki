@@ -92,7 +92,6 @@ Below is an example of a typical MCU-style home.zon. The "Track" zone will use t
 ```
 Zone Home
     IncludedZones
-       Buttons
        Track
        MasterTrack
     IncludedZonesEnd
@@ -103,7 +102,6 @@ On the other hand, here's an example of a home.zon where the Track zone, Selecte
 ```
 Zone "Home"
     IncludedZones
-        "Buttons"
         "Track"
         "SelectedTrackFXMenu"
         "SelectedTrackSend"
@@ -199,11 +197,15 @@ FX Zones are covered extensively in the [[FX Zones|05-‐-FX-Zones]] portion of 
 ## SubZones
 SubZones are custom zones that can be called up from their parent zone. They have no fixed naming convention like the AssociatedZones. If your SubZone name includes a space, wrapping the name in quotes is required (e.g. if your zone name is "Mix Zone"), however, it's a common CSI practice to include quotes in all zone names, though technically not required. 
 
-First, the SubZones need to be defined and within the parent zone (lines 2-4 below). You also need a way to activate the SubZone using the [[GoSubZone|Navigation-Actions#gosubzone-leavesubzone]] action (in this case, the Zoom button). Here is one example where a "Zoom" subzone is being called from the buttons.zon:
+First, the SubZones need to be defined and within the parent zone (lines 2-4 below). You also need a way to activate the SubZone using the [[GoSubZone|Navigation-Actions#gosubzone-leavesubzone]] action (in this case, the Zoom button). Here is one example where a "Zoom" subzone is being called from the Home.zon:
 ```
-Zone "Buttons"
+Zone "Home"
+    IncludedZones
+        Track
+       	MasterTrack
+    IncludedZonesEnd
     SubZones
-       "Zoom"
+        Zoom
     SubZonesEnd
 
     Zoom        GoSubZone "Zoom"
