@@ -1,55 +1,61 @@
-In CSI, Encoders can be customized at the surface-level within the surface.txt file; see [[Default Encoder Customization|Message-Generators#default-encoder-customization]] for more details. Additionally, individual encoders can be customized at the Zone/parameter level for a different response as will be outlined below.
+In CSI, encoders can be customized at the surface level within the `surface.txt` file; see [[Default Encoder Customization|Message-Generators#default-encoder-customization]] for more details. Additionally, individual encoders can be customized at the parameter/action level for specific responses. These customizations are defined within `.zon` files.
 
 ## Custom Encoder Customization
-The below types of customizations can be used where no default customization has been defined, or where you want to override default values.
+Customizations can override default encoder settings or define behavior where no default exists.
 
-### Default Range, Default Step Size, Default Acceleration
-If you would rather rely on CSI's default values for encoders, just map your FX Parameter or CSI action to your encoder widget exactly like you normally would any CSI action. The full 0.0 to 1.0 parameter range will be used, as will the default CSI delta, with absolutely no acceleration. 
+### Default Range, Step Size, and Acceleration
+By default, CSI uses the full 0.0 to 1.0 parameter range, standard delta values, and no acceleration. However, a typical surface.txt file can be setup to include default acceleration and custom tick sizes; see [[Default Encoder Customization|Message-Generators#default-encoder-customization]]. To use these defaults, simply map your FX parameter or CSI action to your encoder widget as you normally would. 
 
 ```
 Encoder1 FXParam 1 "Attack" 
 ```
 
 ### Custom Parameter Ranges
-Now, let's say you do not want to map your encoder to the full range of a particular plugin. Instead, you want to limit the range to only the first 66% of the parameter's full range. Example: you have a compressor with a very wide range of time for attack and release and you've determined only the first two-thirds of the range is usable. You can now limit the parameter ranges in CSI with the below syntax.
+You can limit an encoder's range to a specific portion of a parameter's range. For example, if only the first 66% of a compressor's attack/release range is useful, you can define this limitation in the `.zon` file.
 
 ```
 Encoder1 FXParam 1 "Attack" [ 0.0>0.66 ]
 ```
 
-
 ### Custom Encoder Tick Size (Custom Delta)
-Let's say you don't necessarily want acceleration for a particular parameter, but you do want to tweak how much each encoder tick changes the parameter value (i.e. the delta). You can define how fine or coarse you want each tick of the encoder to be. In this case, we've changed the step size to 0.003 (or .3%).
+You can adjust the encoder tick size to control how much each tick changes the parameter value. For instance, you might set the step size to 0.003 (0.3%) for finer control.
 
 ```
 Encoder1 FXParam 1 "Attack" [ (0.003) ]
 ```
 
 ### Custom Acceleration Curves
-In this example, we've added a custom acceleration curve. To begin to understand this, consider that all parameters in CSI have a range from 0.0 to 1.0 (except for DB based Actions, but forget those for now). So what we're seeing here is the range of change values (or "deltas") for the encoder acceleration you defined earlier in your widget. The slowest turn will result in a change of 0.001 (.1%) which is very fine, and the fastest turn you defined will result in a step change of 0.1 (or 10%). 
+Acceleration curves define how the parameter change rate varies with encoder speed. For example:
+- Slowest turn: 0.001 (0.1% change).
+- Fastest turn: 0.1 (10% change).
 
-What makes this so powerful is that you can completely adjust these values to fit your preference at a per-parameter basis. 
+This allows precise adjustment of acceleration values per parameter.
 
 ```
 Encoder1 FXParam 1 "Attack" [ (0.001,0.005,0.025,0.05,0.1) ]   
 ```
 
 ### Custom Parameter Range With Custom Step Size
-You can even combine the examples above. In this example, we're only using the first two-thirds of the parameter, but we're using our custom-defined step size of 0.003 (or .3%) per encoder tick.
+You can combine a limited parameter range with a custom step size. For example, you could restrict the parameter to the first two-thirds of its range and set a step size of 0.003 (0.3%).
 
 ```
 Encoder1 FXParam 1 "Attack" [ 0.0>0.66 (0.003) ]
 ```
 
 ### Custom Parameter Range With Acceleration
-Here's an example of how to limit the parameter range AND use a custom acceleration curve.
+Parameter range limitations can also be combined with custom acceleration curves for enhanced control.
 
 ```
 Encoder1 FXParam 1 "Attack" [ 0.0>0.66 (0.001,0.0025,0.033,0.05) ]
 ```
 
-### Mapping Stepped Parameters To Encoders
-In this FX zone, there are 3 Character modes, whose parameter values correspond to 0.0, 0.5, and 1.0, there are 10 Ensemble options (which are .1 step apart), and bypass is a simple on/off toggle (either 0.0 or 1.0). So to make this work with our Encoder widgets in an fx.zon file, they need to be mapped in our .zon file as such:
+### Mapping Stepped Parameters to Encoders
+Stepped parameters, such as mode selectors or toggles, can be mapped to encoders. For example:
+- Modes: 0.0, 0.5, 1.0.
+- Ensemble options: 0.0 to 1.0 in 0.1 steps.
+- Bypass: 0.0 or 1.0.
+
+Define these mappings in the `.zon` file for compatibility with encoder widgets.
 
 ```
 Zone "VST: Sonsig Rev-A (Relab Development)"
@@ -59,20 +65,23 @@ Encoder3 FXParam "0" "Bypass" [ 0.0 1.0 ]
 ZoneEnd
 ```
 
-### Overriding the Tick Count on Stepped Parameters
-When using stepped parameters, you may find that you want to specify more, or fewer, encoder "ticks" to move the parameter to the next defined step. This is great for decreasing (or increasing) the sensitivity of the encoder when combined with stepped parameters. For instance, let's say a very small turn of your encoder is moving your parameter from the minimum to maximum values far too quickly. You may want to slow that down.
-
-In this example, the "(12)" defines the number of encoder ticks (messages) that CSI must receive before it will move to the next parameter step. For example, if you're turning your encoder clockwise, CSI will need to count 12 consecutive increase values before the parameter moves from 0.0 to 0.1. Another 12 increase values will move it from 0.1 to 0.2, and 12 counter-clockwise messages will move it back down from 0.2 to 0.1.
+### Overriding Tick Count for Stepped Parameters
+You can adjust the number of encoder ticks needed to move a stepped parameter. For instance, `(12)` means CSI requires 12 ticks to move from 0.0 to 0.1. This controls sensitivity.
 
 ```
 Encoder2 FXParam 4 "Ensemble" [ (12) 0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 ]
 ```
 
 ### Using Acceleration With Stepped Parameters
-You can even create custom encoder acceleration values to work with stepped parameters. Looking at the below example, we see a list in parenthesis, followed by our traditional stepped parameters outside of the parenthesis. The values in the parenthesis relate to the encoder speed defined in your widget. So the slowest acceleration value will require 20 encoder ticks to move up or down to the next step, and fastest encoder acceleration will require 3 encoder ticks to move to the next parameter. 
+Custom acceleration can also be applied to stepped parameters. For example:
+- A list in parentheses specifies ticks per step based on encoder speed.
+- Slowest speed: 20 ticks per step.
+- Fastest speed: 3 ticks per step.
+
+Ensure the number of values in the list matches the number of acceleration levels supported by your hardware.
 
 ```
 Encoder1 FXParam  "4" "Ensemble" [ (20,15,12,6,3) 0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 ]
 ```
 
-Note: if your surface transmits 5 values for acceleration, the list in parenthesis must have the same number of values values as your hardware. So if your encoder transmits 11 acceleration values, the list in parenthesis should be 11 values long, etc. This way the acceleration speed always corresponds to a value produced by the hardware. Copy and paste is your friend.
+Note: The acceleration values must correspond to the hardware's transmitted values. Copying and pasting can simplify this process.
