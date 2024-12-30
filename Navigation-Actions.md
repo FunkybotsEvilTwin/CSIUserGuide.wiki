@@ -16,7 +16,7 @@
 
 
 ## Bank
-Use the Bank action followed by the zone name and the number of channels you'd like to bank the surface by to navigate your hardware. It's common to place the Bank action for a track.zon and selectedtrack.zon in your "Buttons" zone, then have the bank actions for FXMenus, Sends, and Receives in their respective zone files. 
+Use the Bank action followed by the zone name and the number of channels you'd like to bank the surface by to navigate your hardware. It's common to place the Bank action for a track.zon and selectedtrack.zon in your `Home` zone, then have the bank actions for FXMenus, Sends, and Receives in their respective zone files. 
 
 Here's the new syntax in a typical Track zone...
 ```
@@ -52,14 +52,14 @@ And here's the full list of supported Bank zones/types...
 ## GoHome, AllSurfacesGoHome
 Assign this action to a button to return to the Home Zone and effective reset your Control Surface. If your surface supports feedback, you will see a light engaged when the Home zone is active.
 ```
-Zone "Buttons"
+Zone "Home"
     GlobalView                  GoHome
 ZoneEnd
 ```
 
 If you would like all surfaces on your [[Page|Control-Surface-Settings#pages]] to return home with a single CSI action, you can use the AllSurfacesGoHome action to return all Home at once.
 ```
-Zone "Buttons"
+Zone "Home"
     F1                           AllSurfacesGoHome
 ZoneEnd
 ```
@@ -67,7 +67,7 @@ ZoneEnd
 ## GoZone
 Use the GoZone action to activate Associated Zones in CSI such as Sends, Receives, FX Menus, etc. The syntax for this action is GoZone folowed by the Associated Zone name. Here is an example below for an MCU/X-Touch style Buttons zone. If your surface supports feedback, you will see a light engaged when the Associated Zone is active.
 ```
-Zone "Buttons"
+Zone "Home"
 
     Track                       GoHome
     Pan                         GoZone VCA
@@ -87,7 +87,7 @@ Zone "Buttons"
 ## GoSubZone, LeaveSubZone
 Use the GoSubZone action when you want to create custom SubZones to be called up on-demand. The SubZones need to be listed as SubZones within the surface definition. In the below example, we've got two SubZones, one for a "Marker" zone and another for a "Zoom" SubZone. The syntax to flag the included SubZones and the buttons to activate them would look like this...
 ```
-Zone "Buttons"
+Zone "Home"
     SubZones
         "Marker"
         "Zoom"
@@ -116,24 +116,24 @@ Click here to learn about [[FX SubZones|FX-Mapping:-Manual#fx-subzones]].
 ## GoPage, NextPage, PageNameDisplay
 If using multiple [[Pages|Control-Surface-Settings#pages]], the buttons on surface can be assigned to switch between Pages. Use the CSI **GoPage** action to jump between Pages in CSI. Use **NextPage** to cycle between Pages. In the below example, I have a Page called Home and another called Mix. Those Pages will point to different zone folders that are configured to function differently based on the page. See [[Pages|Control-Surface-Settings#pages]] for more details about when and how to use Pages in CSI, for now we'll just focus on the actions to change pages.
 
-On my Home page, I may want to utilize the "Channel" button on my surface to enter the Mix Page. Note: this "Buttons.zon" exists on the "HomePage" Page, and is different than the "Buttons.zon" on the "Mix" Page.
+On my Home page, I may want to utilize the "Channel" button on my surface to enter the Mix Page. 
 
 ````
-Zone "Buttons"
+Zone "Home"
         Channel         GoPage "Mix"  // Activates the Mix page
 ZoneEnd
 ````
 
-But in order to get back to the HomePage, I probably want to make sure I have the opposite happening when the Mix page is active. Note: this "Buttons.zon" exists on the "Mix" Page, and is different than the "Buttons.zon" on the "HomePage".
+But in order to get back to the HomePage, I probably want to make sure I have the opposite happening when the Mix page is active. 
 ````
-Zone "Buttons"
+Zone "Home"
         Channel         GoPage "HomePage"  // Activates the Home page
 ZoneEnd
 ````
 
 You could also use the NextPage action to just cycle through the Pages in your CSI setup. In a two-page setup this would essentially be a toggle but if you had 3 or more pages it will cycle through them.
 ```
-Zone "Buttons"
+Zone "Home"
         Channel         NextPage  // Cycles through the list of pages
 ZoneEnd
 ```
@@ -146,7 +146,7 @@ MainDisplay     PageNameDisplay
 ## ToggleSynchPageBanking
 This action will toggle whether or not surface banking stays in sync when you change [[Pages|Control-Surface-Settings#pages]] in CSI. Example: if your surface is banked to show channels 25 to 32 on your HomePage, then you switch to a second page, do you want to maintain the banking position? This is enabled by default. This action will toggle the behavior.
 ```
-Zone "Buttons"
+Zone "Home"
      F8     ToggleSynchPageBanking
 ZoneEnd
 ```
@@ -154,7 +154,7 @@ ZoneEnd
 ## ToggleScrollLink
 This action toggles the behavior where Reaper's MCP will follow CSI's banking and scroll in sync with the surface. **Note:** as of the August 5, 2022 CSI release, this defaults to Off (previously defaulted to On). 
 ```
-Zone "Buttons"
+Zone "Home"
      F7     ToggleScrollLink
 ZoneEnd
 ```
@@ -164,7 +164,6 @@ if you want to have ToggleScrollLink default to "On", you could include it in yo
 Zone "Home"
 	OnInitialization ToggleScrollLink
      	IncludedZones
-     	   	"Buttons"
      	   	"Track"
      	   	"SelectedTrack"
 		"MasterTrack"
@@ -201,7 +200,7 @@ ZoneEnd
 ## ClearFocusedFX
 Use the ClearFocusedFX action if you're using FocusedFX and find that after unfocusing the FX, that your prior zone is not returning. Example: you're calling up FocusedFX from a Track zone, and after unfocusing the FX, you expect the track zone to return. You would use the ClearFocusedFX action to let CSI know that you're no longer in a FocusedFX state and restore the Track.zon.
 ```
-Zone "Buttons"
+Zone "Home"
      Alt+Plugin     ClearFocusedFX
 ZoneEnd
 ```
@@ -220,7 +219,7 @@ ZoneEnd
 ## ClearSelectedTrackFX
 If you're using a SelectedTrackFX setup, and need to clear that zone(s) and return to the prior setup, you would use the ClearSelectedTrackFX action.
 ```
-Zone "Buttons"
+Zone "Home"
      F8       ClearSelectedTrackFX
 ZoneEnd
 ```
