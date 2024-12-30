@@ -26,6 +26,7 @@ PC (64 bit) and Mac systems(Catalina or later, including Apple Silicon) are supp
   * [[Virtual Widgets]]
   * [[Widget Properties]]
   * [[Stepped Parameters and Toggles|Stepped Parameters and Toggles]]
+  * [[Encoder Customization]]
 * [[05 - FX Zones|05-‐-FX Zones]]
   * [[FX Mapping: Learn-Mode|FX-Mapping:-Learn-Mode]]
   * [[FX Mapping: Manual|FX-Mapping:-Manual]]
