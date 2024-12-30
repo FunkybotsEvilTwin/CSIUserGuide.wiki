@@ -11,12 +11,12 @@ Message Generators allow you to define what MIDI messages the surface sends to C
 * [[MotorizedFaderWithoutTouch|Message-Generators#motorizedfaderwithouttouch]] - added for the Behringer X32/xAir/MIDAS series consoles which have motirized faders with no touch sensitivity
 * [[FaderportClassicFader14Bit|Message-Generators#faderportclassicfader14bit]] - for use with the Faderport Classic by Presonus
 
-Additionally, the [[Default Encoder Customization|Message-Generators#default_encoder_customization]] and [[Custom Encoder Customization|Message-Generators#custom_encoder_customization]] sections of this page describe some additional features around how to set defaults and otherwise customize encoders.
+Additionally, the [[Default Encoder Customization|Message-Generators#default_encoder_customization]] and [[Custom Encoder Customization|Encoder-Customization]] sections of this page describe some additional features around how to set defaults and otherwise customize encoders.
 
 ## Widgets, What Are They, How To Create One
-A "widget" is the CSI catch-all term for a control. In CSI, we name the controls on the surface, define what they're capable of, what type of control they are, and what address they use. This bundle of information is a "widget" and what will be used in our [[Zones]] for defining the mapping. MIDI widgets go in an .mst file. OSC widgets would exist in an .ost file.
+A "widget" is the CSI catch-all term for a control. In CSI, we name the controls on the surface, define what they're capable of, what type of control they are, and what address they use. This bundle of information is a "widget" and what will be used in our [[Zones]] for defining the mapping. MIDI widgets go in an surface.txt file. OSC widgets would exist in an .ost file.
 
-If you need to define a new .mst file, because one does not exist for your surface, the general idea here is to use the Reaper action **CSI Toggle Show Raw Input from Surfaces** to observe what values are sent when each control is manipulated. So for example, when I press one of the buttons on my controller, I see this:
+If you need to define a new surface.txt file, because one does not exist for your surface, the general idea here is to use the Reaper action **CSI Toggle Show Raw Input from Surfaces** to observe what values are sent when each control is manipulated. So for example, when I press one of the buttons on my controller, I see this:
 
 ```
 IN <- XTouchOne 90  5b  7f 
@@ -29,7 +29,7 @@ The first line showed up when I pressed, the second one when I let go, so a reas
 Press 90 5b 7f 90 5b 00
 ```
 
-You would then define the syntax in the .mst file by using the following syntax
+You would then define the syntax in the surface.txt file by using the following syntax
 ```
 Widget [Name Of Control]
      [Message GeneratorType] [Message Generator Address]
@@ -55,7 +55,7 @@ where:
 * 90 5e 7f is the message sent when the widget is pressed
 * 90 5e 00 is the message sent when the widget is released (optional)
 
-However, we still need to name our widget. So lets presume this is a Play button. In our .mst file, that widget would look like this:
+However, we still need to name our widget. So lets presume this is a Play button. In our surface.txt file, that widget would look like this:
 ```
 Widget Play
 	Press 90 5e 7f
@@ -73,7 +73,7 @@ WidgetEnd
 
 The Shift Widget has been declared with a Release message -- good for Buttons you plan to use for Shift/Option/Control/Alt, etc. or if you wish to use the "Hold" modifier.
 
-**Tip:** if your surface creates release messages, include them in your .mst file. It's better to have release messages and not need them, then need them and not have them.
+**Tip:** if your surface creates release messages, include them in your surface.txt file. It's better to have release messages and not need them, then need them and not have them.
 
 For information on how to assign buttons using Press widgets to toggles and stepped parameters in a Zone file, see [Stepped Params and Toggles.](https://github.com/GeoffAWaddington/CSIWiki/wiki/Stepped-Parameters-and-Toggles)
 
@@ -194,7 +194,7 @@ Widget Rotary1
 WidgetEnd
 ```
 
-Note: see the section regarding [[Acceleration Values|Message-Generators#accelerationvalues]] section for instructions on how to cut down on the required syntax in your .mst files for the encoder acceleration steps.  
+Note: see the section regarding [[Acceleration Values|Message-Generators#accelerationvalues]] section for instructions on how to cut down on the required syntax in your surface.txt files for the encoder acceleration steps.  
 
 ### Non-MCU Encoders, no acceleration
 Use this syntax only if your hardware encoder transmits a single-value for clockwise and counter-clockwise turns. Because each surface may be different, replace the "41" and "01" messages with the correct values for your hardware.
@@ -207,7 +207,7 @@ Widget Rotary1
 WidgetEnd
 ```
 
-Note: see the section regarding [[Acceleration Values|Message-Generators#accelerationvalues]] section for instructions on how to cut down on the required syntax in your .mst files for the encoder acceleration steps.  
+Note: see the section regarding [[Acceleration Values|Message-Generators#accelerationvalues]] section for instructions on how to cut down on the required syntax in your surface.txt files for the encoder acceleration steps.  
 
 ### Encoders with discrete acceleration steps
 Use this syntax when surface transmits different acceleration values for increment (CW) and decrement (CCW) turns. However, your surface may skip values (notice 48 and 49 are missing as are 08 09).
@@ -218,7 +218,7 @@ Widget Rotary1
 WidgetEnd
 ```
 
-Note: see the section regarding [[Acceleration Values|Message-Generators#accelerationvalues]] section for instructions on how to cut down on the required syntax in your .mst files for the encoder acceleration steps.  
+Note: see the section regarding [[Acceleration Values|Message-Generators#accelerationvalues]] section for instructions on how to cut down on the required syntax in your surface.txt files for the encoder acceleration steps.  
 
 ### Encoders with a continuous acceleration range
 Use this syntax when your encoder transmits a continuous range of acceleration values between a defined start and end range with no breaks or jumps in the data. 
@@ -230,7 +230,7 @@ Widget Rotary1
 WidgetEnd
 ```
 
-Note: see the section regarding [[Acceleration Values|Message-Generators#accelerationvalues]] section for instructions on how to cut down on the required syntax in your .mst files for the encoder acceleration steps.  
+Note: see the section regarding [[Acceleration Values|Message-Generators#accelerationvalues]] section for instructions on how to cut down on the required syntax in your surface.txt files for the encoder acceleration steps.  
 
 ### MFTEncoder
 The MIDI Fighter Twister by DJ Tech Tools can be configured to work as an Encoder with **Velocity Acceleration**. However, because it uses a non-standard set of values when turning the knob clockwise and counter-clockwise, a special widget was developed for the MIDI Fighter Twister. The correct syntax for a MFTwister encoder is shown below, including the full set of acceleration steps when using the Velocity Sensitive encoder setting. As you can see, there are 11 acceleration levels in each direction.
@@ -242,7 +242,7 @@ Widget RotaryA1
 WidgetEnd
 ```
 
-Note: see the section regarding [[Acceleration Values|Message-Generators#accelerationvalues]] section for instructions on how to cut down on the required syntax in your .mst files for the encoder acceleration steps.  
+Note: see the section regarding [[Acceleration Values|Message-Generators#accelerationvalues]] section for instructions on how to cut down on the required syntax in your surface.txt files for the encoder acceleration steps.  
 
 ### Encoder7Bit
 Encoder7Bit exists because some encoders, like those in the X-Touch Compact and X-Touch Mini devices, can be configured as [absolute] rotary knobs that continue to send messages when turned beyond their maximum ranges. The encoders will continue to send 00 messages when at minimum and turned counter-clockwise, and 7f messages when at maximum and turned clockwise. In between, it sends standard absolute MIDI messages for the full 0-127 range. This effectively allows them to function as both traditional knobs and encoders. Use this widget type to enable that behavior.
@@ -282,12 +282,14 @@ WidgetEnd
 ```
 
 ## Default Encoder Customization
-CSI allows you to store default encoder customization curves, as well as default "tick" sizes (the step size for each encoder "tick") in your .mst file rather than being required to define this in each zone file. This approach is recommended to cut down on the complexity required for smooth acceleration curves in FX.zon files, which cuts down on the complexity and the amount of syntax required.
+CSI allows you to store default encoder customization curves, as well as default "tick" sizes (the step size for each encoder "tick") in your surface.txt file rather than being required to define this in each zone file. This approach is recommended to cut down on the complexity required for smooth acceleration curves in FX.zon files, which cuts down on the complexity and the amount of syntax required. 
+
+These settings are global. You can also further customize the encoder response for individual parameters/actions within your zone files as outlined in [[Encoder Customization|Encoder-Customization]].
 
 ### RotaryWidgetClass and JogWheelWidgetClass
-RotaryWidgetClass is designed to help streamline how encoders are defined in .mst files and tell CSI which widgets are encoders. There are multiple elements to how this is used in an .mst file. 
+RotaryWidgetClass is designed to help streamline how encoders are defined in surface.txt files and tell CSI which widgets are encoders. There are multiple elements to how this is used in an surface.txt file. 
 
-First, by putting the word RotaryWidgetClass after the widget name in the .mst file, you are telling CSI, "this widget belongs in the rotary widget class" (as shown below). In a moment, we'll show you what that allows for.
+First, by putting the word RotaryWidgetClass after the widget name in the surface.txt file, you are telling CSI, "this widget belongs in the rotary widget class" (as shown below). In a moment, we'll show you what that allows for.
 ```
 Widget RotaryA1 RotaryWidgetClass
     Encoder b0 00 7f
@@ -303,9 +305,9 @@ WidgetEnd
 ```
 
 ### Defining "StepSize" for All Encoders in the RotaryWidgetClass
-Now that the RotaryWidgetClass and/or JogWheelWidgetClass is defined for our encdoers, we can set the encoder StepSize globally by adding this to the top of the .mst file. This represents how fine the resolution will be for each encoder "tick". A value of 0.001 will be very fine and move parameters one-tenth of one-percent, which is very fine. If you find that resolution a little too fine, resulting in slow encoders, you may have better luck with a value of 0.003 or some other higher value. It will really depend on your hardware surfaces and preferences.
+Now that the RotaryWidgetClass and/or JogWheelWidgetClass is defined for our encdoers, we can set the encoder StepSize globally by adding this to the top of the surface.txt file. This represents how fine the resolution will be for each encoder "tick". A value of 0.001 will be very fine and move parameters one-tenth of one-percent, which is very fine. If you find that resolution a little too fine, resulting in slow encoders, you may have better luck with a value of 0.003 or some other higher value. It will really depend on your hardware surfaces and preferences.
 
-Here is an example from the X-Touch.mst showing both class types, each using a StepSize of 0.003.
+Here is an example from the X-Touchsurface.txt showing both class types, each using a StepSize of 0.003.
 ```
 StepSize
     RotaryWidgetClass   0.003
@@ -321,7 +323,7 @@ StepSizeEnd
 ```
 
 ### AccelerationValues
-Next, we can then remove the Encoder Acceleration step values from each individual widget and just create a global set of acceleration values at the top of the .mst file. The benefit of this approach is that rather than being required to define the Encoder Acceleration in each EZFXZone, CSI can now use a default for all encoders in the RotaryWidgetClass. 
+Next, we can then remove the Encoder Acceleration step values from each individual widget and just create a global set of acceleration values at the top of the surface.txt file. The benefit of this approach is that rather than being required to define the Encoder Acceleration in each EZFXZone, CSI can now use a default for all encoders in the RotaryWidgetClass. 
 
 Here we are defining the Decrease values ("Dec") from slowest encoder turns to fastest, and the same for the Increase ("Inc") values. Below that, you will find one encoder acceleration value ("Val") for each encoder acceleration step. The actual values used will depend on what your encoder transmits. The values below are from a MIDI Fighter Twister and my own personal acceleration curve.
 ```
@@ -339,7 +341,7 @@ Widget RotaryA1
 WidgetEnd
 ```
 
-Now we've got this text at the top of the .mst
+Now we've got this text at the top of the surface.txt
 ```
 StepSize
     RotaryWidgetClass 0.001
@@ -360,7 +362,7 @@ Widget RotaryA1 RotaryWidgetClass
 WidgetEnd
 ```
 
-Here is an example from the X-Touch.mst where the step size is 0.003 and the AccelerationValues line up with MCU-style devices.
+Here is an example from the X-Touchsurface.txt where the step size is 0.003 and the AccelerationValues line up with MCU-style devices.
 ```
 StepSize
     RotaryWidgetClass   0.003
