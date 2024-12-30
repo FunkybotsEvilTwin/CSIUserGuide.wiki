@@ -187,6 +187,7 @@ ZoneEnd
 
 In addition, Custom zones allow you to choose the "Navigator Type" you'd like to use for that zone. A Navigator defines the context (Track, SelectedTrack, SelectedTrackSends, etc.) that the Custom zone will operate in the context of. For instance, you could have an alternate Track zone that operates in the same "Track" context but has completely different assignments. 
 
+Don't forget to create GoZone assignments to activate these zones.
 ```
     F7    GoZone Custom_Metronome
     F8    GoZone Trackzone_Alternate
