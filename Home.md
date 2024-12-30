@@ -17,7 +17,7 @@ PC (64 bit) and Mac systems(Catalina or later, including Apple Silicon) are supp
 * [[03 - Setting Up Your Control Surfaces|03-‐-Setting-Up-Your-Control-Surfaces]]
   * [[Pages|03-‐-Setting-Up-Your-Control-Surfaces#pages]] 
 * [[04 - Zones: Defining Control Surface Behavior|04-‐-Zones]]
-  * [[Home Zones]]
+  * [[Home Zones|04-‐-Zones#home-zone-includedzones]]
   * [[Track Zones]]
   * [[Send Zones]]
   * [[Receive Zones|Receive-Zones]]
