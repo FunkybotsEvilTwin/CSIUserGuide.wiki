@@ -191,6 +191,15 @@ Don't forget to create GoZone assignments to activate these zones.
     F8    GoZone Trackzone_Alternate
 ```
 
+The available Navigator types for custom zones are:
+
+```
+TrackNavigator
+MasterTrackNavigator
+SelectedTrackNavigator
+FocusedFXNavigator
+```
+
 ## FX Zones
 FX Zones are covered extensively in the [[FX Zones|05-‐-FX-Zones]] portion of the documentation.
 
