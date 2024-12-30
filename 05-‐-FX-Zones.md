@@ -62,14 +62,6 @@ ZoneEnd
 
 ```
 
-
-### Open Up a Plain Text Editor
-
-As mentioned earlier, `fx.zon` files are plain text files, so to create one, start by opening a text editor application.  
-**Tip:** If your `fx.zon` file isn’t being read by CSI, ensure you’re not using rich text or any special encoding features in your text editor.
-
-To enhance readability and troubleshooting, align FX parameters and actions using spaces, as shown in the example. Notice how the CSI actions are horizontally aligned? While this requires extra effort during zone creation, it minimizes errors later. It’s recommended to use the spacebar instead of the Tab key, as tab alignment may vary between applications.
-
 ### The First and Last Lines of an FX Zone (Plugin Type, Plugin Name, Plugin Alias)
 
 The first line of an FX zone file must include the plugin name exactly as it appears in Reaper. You can optionally add a plugin alias (short name) for clarity in FX lists.
