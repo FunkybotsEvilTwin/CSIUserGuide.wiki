@@ -80,9 +80,9 @@ ZoneEnd
 * **TrackFXMenu**- Used for activating FX.zon files - shows the same FX Slot across multiple channels.
 * **TrackSend**- Used for controlling the same Send slot across multiple channels.
 * **TrackReceive**- Used for controlling the same Receive slot across multiple channels.
-* **Custom** - This is a specialty AssociatedZone type allowing you to have a custom AssociatedZone. Its scope is limited to the SelectedTrack.
 * **LearnFXParams**- Used to enter the Learn Mode for FX.
 * **SelectedTrackFX**- This AssociatedZone does not need to be defined in the AssociatedZone list in the Home zone. It works to enable any FX on the selected track you have a mapping for and relies on the fx.zon.
+* **Custom** - Users can create custom zones.
 
 ## Home Zone, IncludedZones
 
@@ -161,6 +161,35 @@ MasterTrackFXMenu               GoZone MasterTrackFXMenu
 SelectedTrackTCPFX              GoZone SelectedTrackTCPFX
 SelectedTrackFX                 GoZone SelectedTrackFX
 LearnFXParams                   GoZone LearnFXParams
+```
+
+## Custom Zones
+
+You can create custom zones in CSI for whatever purposes you'd like. Custom zones can have any name (no spaces), and must be defined in your GoZones.zon. 
+
+```
+Zone GoZones
+    SelectedTracks
+    SelectedTrackSend
+    SelectedTrackReceive
+    SelectedTrackFXMenu
+    MasterTrackFXMenu
+    TrackSend
+    TrackReceive
+    TrackFXMenu
+    VCA
+    Folder
+    SelectedTrackTCPFX
+    Custom_Metronome SelectedTrackNavigator
+    Trackzone_alternate TrackNavigator
+ZoneEnd
+```
+
+In addition, Custom zones allow you to choose the "Navigator Type" you'd like to use for that zone. A Navigator defines the context (Track, SelectedTrack, SelectedTrackSends, etc.) that the Custom zone will operate in the context of. For instance, you could have an alternate Track zone that operates in the same "Track" context but has completely different assignments. 
+
+```
+    F7    GoZone Custom_Metronome
+    F8    GoZone Trackzone_Alternate
 ```
 
 ## FX Zones
