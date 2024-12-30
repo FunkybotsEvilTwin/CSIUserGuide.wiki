@@ -1,15 +1,16 @@
 ## CSI Actions
 
 ### Transport and Timeline
-* [[Rewind|Transport Actions#Rewind]]
-* [[FastForward|Transport Actions#FastForward]]
-* [[Play|Transport Actions#Play]]
-* [[Stop|Transport Actions#Stop]]
-* [[Record|Transport Actions#Record]]
-* [[CycleTimeline|Transport Actions#CycleTimeline]]
-* [[MCUTimeDisplay|Transport Actions#MCUTimeDisplay]]
-* [[OSCTimeDisplay|Transport Actions#OSCTimeDisplay]]
-* [[CycleTimeDisplayModes|Transport Actions#CycleTimeDisplayModes]]
+* [[Rewind|Transport Actions#rewind]]
+* [[FastForward|Transport Actions#fastforward]]
+* [[Play|Transport Actions#play]]
+* [[Stop|Transport Actions#stop]]
+* [[Record|Transport Actions#record]]
+* [[CycleTimeline|Transport Actions#cycletimeline]]
+* [[MCUTimeDisplay|Transport Actions#mcutimedisplay]]
+* [[OSCTimeDisplay|Transport Actions#osctimedisplay]]
+* [[CycleTimeDisplayModes|Transport Actions#cycletimedisplaymodes]]
+* [[MoveEditCursor|Transport Actions#moveeditcursor]]
 
 ### Tracks
 * [[TrackVolume|Track-Zones#trackvolume-trackvolumedisplay]]
@@ -27,7 +28,8 @@
 * [[TrackSolo|Track-Zones#tracksolo]]
 * [[TrackMute|Track-Zones#trackmute]]
 * [[TrackRecordArm|Track-Zones#trackrecordarm]]
-* [[TrackInvertPolarity|Track-Zones#trackinvertpolarity]]
+* [[TrackInvertPolarity|Track-Zones#trackinvertpolarity-trackinvertpolaritydisplay]]
+* [[TrackInvertPolarityDisplay|Track-Zones#trackinvertpolarity-trackinvertpolaritydisplay]]
 * [[CycleTrackInputMonitor|Track-Zones#cycletrackinputmonitor-trackinputmonitordisplay]]
 * [[TrackInputMonitorDisplay|Track-Zones#cycletrackinputmonitor-trackinputmonitordisplay]]
 * [[TrackNameDisplay|Track-Zones#tracknamedisplay]]
@@ -44,6 +46,8 @@
 * [[TrackOutputMeterMaxPeakLR|Track-Zones#trackoutputmetermaxpeaklr]]
 * [[TrackRecordInputDisplay|Track-Zones#trackrecordinputdisplay]]
 * [[TrackVolumeDB|Track-Zones#trackvolumedb]]
+* [[TrackVolumeWithMeterAverageLR|Track-Zones#trackvolumewithmeteraveragelr]]
+* [[TrackVolumeWithMeterMaxPeakLR|Track-Zones#trackvolumewithmetermaxpeaklr]]
 * [[TrackPanPercent|Track-Zones#trackpanpercent-trackpanwidthpercent-trackpanlpercent-trackpanrpercent]]
 * [[TrackPanWidthPercent|Track-Zones#trackpanpercent-trackpanwidthpercent-trackpanlpercent-trackpanrpercent]]
 * [[TrackPanLPercent|Track-Zones#trackpanpercent-trackpanwidthpercent-trackpanlpercent-trackpanrpercent]]
@@ -78,6 +82,7 @@
 * [[TrackReceivePanPercent|Receive-Zones#trackReceivevolumedb-trackReceivepanpercent]]
 
 ### FX
+* [[LearnFocusedFX|FX-Mapping-Actions#learnfocusedfx]]
 * [[FXParam|FX-Mapping-Actions#fxparam]] 
 * [[FXNameDisplay|FX-Mapping-Actions#fxnamedisplay]] 
 * [[FXParamNameDisplay|FX-Mapping-Actions#fxparamnamedisplay]] 
@@ -105,7 +110,7 @@
 * [[Bank|Navigation Actions#bank]]
 * [[GoHome|Navigation Actions#gohome-allsurfacesgohome]]
 * [[AllSurfacesGoHome|Navigation Actions#gohome-allsurfacesgohome]]
-* [[GoAssociatedZone|Navigation Actions#goassociatedzone]]
+* [[GoZone|Navigation Actions#gozone]]
 * [[GoSubZone|Navigation Actions#gosubzone-leavesubzone]]
 * [[LeaveSubZone|Navigation Actions#gosubzone-leavesubzone]]
 * [[GoPage|Navigation Actions#gopage-nextpage-pagenamedisplay]]
@@ -155,7 +160,10 @@
 * [[MetronomePrimaryVolume|Other Actions#metronome-actions]]
 * [[MetronomeSecondaryVolume|Other Actions#metronome-actions]]
 * [[ToggleRestrictTextLength|Other Actions#togglerestricttextlength]]
-* [[ToggleUseLocalModifiers|Other Actions#toggleuselocalmodifiers]]
+* [[ToggleUseLocalModifiers|Other Actions#toggleuselocalfxslot]]
+* [[ToggleUseLocalFXSlot|Other Actions#toggleuselocalmodifiers]]
+* [[SetHoldTime|Other Actions#setholdtime]]
+* [[SetLatchTime|Other Actions#setlatchtime]]
 * [[CSINameDisplay|Other Actions#csinamedisplay-csiversiondisplay]]
 * [[CSIVersionDisplay|Other Actions#csinamedisplay-csiversiondisplay]]
 
