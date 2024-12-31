@@ -27,7 +27,7 @@ You can adjust the encoder tick size to control how much each tick changes the p
 When dealing with TrackPan, the following syntax may be required.
 
 ```
-    Rotary1    TrackPanAutoLeft RingStyle=Dot [ (0.005,0.005) ]
+    Rotary|    TrackPanAutoLeft RingStyle=Dot [ (0.005,0.005) ]
 ```
 
 ### Custom Acceleration Curves
