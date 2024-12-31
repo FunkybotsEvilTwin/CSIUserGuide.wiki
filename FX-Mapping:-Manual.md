@@ -60,12 +60,13 @@ This replaces the graphical interface with a series of horizontal sliders. The f
 
 ## Mapping Our First FX
 
-Once you identify the FXParam number for each parameter, you can append the FXParam # to actions in your `.zon` file to map the parameter to a control surface widget.  
+Once you identify the FXParam number for each parameter, you can append the FXParam # to actions in your `.zon` file to map the parameter to a control surface widget. The essential [[FX Mapping Actions|FX-Mapping-Actions]] to understand in this for this task are:
 
 ```
 FXParam
 FXParamNameDisplay
 FXParamValueDisplay
+FixedTextDisplay
 ```
 
 **FXParam** controls a parameter and maps it to a widget.
