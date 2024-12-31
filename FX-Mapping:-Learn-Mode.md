@@ -25,7 +25,7 @@ If want to edit the Plugin name, as it will appear on your surface, click the Al
 
 ![CSI Learn Mode Alias Button screen print](https://i.imgur.com/mOvsDJi.png)
 
-Once you've established a link between a Widget and a FXParam, the `Edit` button becomes active. You can use the Edit button to modify the parameter alias, the number of steps (if a stepped parameter), ring style, and other features.
+Once you've established a link between a Widget and a FXParam, the `Edit` button becomes active. You can use the Edit button to modify the parameter alias, the number of steps (if a stepped parameter), ring style, colors, and other features. There are advanced features on this page that may not apply to all surfaces (such as color support, fonts, margins, etc.). 
 
 ![CSI Learn Mode Edit window](https://i.imgur.com/hFYcxRh.png)
 
