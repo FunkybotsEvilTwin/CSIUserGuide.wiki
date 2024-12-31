@@ -56,8 +56,14 @@ FXParam is used to control a parameter and map it to a widget.
 
 ---
 
-### Mapping our first action
-The first FX parameter that has been mapped to a widget in CSI, is FX Param 0 (which happens to be the Threshold control in this plugin) and that's mapped to the Rotary1 widget. So we add the widget name (Rotary1), followed by the CSI action FXParam and the number 0, which represents the plugin parameter to assign to the widget. Reminder: we identified the FXParam # by using the methods outlined in Finding FXParam Numbers. 
+### Mapping Our First Action
+
+The first FX parameter we will map to a widget in CSI is **FX Param 0**. In this example, FX Param 0 corresponds to the **Threshold** control in the plugin. We’ll map that to the **Rotary1** widget.  
+
+To do this, add the widget name (**Rotary1**), followed by the CSI action **FXParam**, and then the number **0**, which represents the plugin parameter to assign to the widget.  
+
+**Reminder:** We identified the FXParam # using the methods outlined in the **Finding FXParam Numbers** section.  
+
 
 ```
      Rotary1             FXParam 0 
@@ -99,9 +105,15 @@ Jumping further ahead you see...
      DisplayLower4       FXParamValueDisplay 2
 ```
 
-Here, turning the Rotary encoder does nothing due to the NoAction line, but the RotaryPush4 will toggle the Comp/Limiter parameter when pressed. That's what the [ 0.0 1.0 ] means when it follows an FX Param. In CSI, all FX parameters are normalized to a range of 0.0 to 1.0 so that syntax is essentially saying, "each press should toggle between the minimum and maximum values". You'll also notice similar syntax used to step between 3 parameters on the rotary encoder with the "Meter" parameter in this .zon example. See the [[Stepped Params and Toggles|Stepped-Parameters-and-Toggles]] page for more details. 
+Here, turning the **Rotary encoder** does nothing due to the **NoAction** line, but pressing **RotaryPush4** will toggle the **Comp/Limiter** parameter. The syntax **[ 0.0 1.0 ]** following the FXParam means "each press should toggle between the minimum and maximum values."  
 
-The final thing I want to call out in this FX.zon is that I've used NoAction for any controls on my surface that don't have an action in the FX.zon. Why? This is a best-practice recommendation to make sure that you're not inadvertently changing parameters on your track or elsewhere that you don't intend to when the fx.zon is active. This will also ensure the displays clear out.
+In CSI, all FX parameters are normalized to a range of 0.0 to 1.0. This syntax specifies that the parameter toggles between its lowest and highest values. You’ll also notice similar syntax used to step through three parameters with the **"Meter"** parameter on the rotary encoder in this .zon example. For more details, see the [[Stepped Params and Toggles|Stepped-Parameters-and-Toggles]] page.  
+
+Finally, I want to highlight the use of **NoAction** for controls on the surface that don’t have an assigned action in the FX.zon file. Why is this important?  
+
+- **Best Practice:** It ensures you’re not inadvertently changing parameters on your track or elsewhere when the FX.zon file is active.  
+- **Clean Displays:** It helps ensure unused displays are cleared out appropriately.  
+
 ```
      Rotary6             NoAction
      RotaryPush6         NoAction     
@@ -109,30 +121,44 @@ The final thing I want to call out in this FX.zon is that I've used NoAction for
      DisplayLower6       NoAction
 ```
 
-### Save the .zon file
-The last step of course is to save the .zon file. Remember, these are just plain .txt files where you will rename the file extension .zon. In this example, I'd recommend a name like **VST2_UAD_LA2A_Silver.zon**. Do not use spaces in the file name. The files can be saved anywhere in your surface's zone folder, or in the shared FXZone folder.
+### Save the .zon File  
+The final step is to save the .zon file. These are simply plain text files where you rename the file extension to **.zon**. In this example, a recommended name could be **VST2_UAD_LA2A_Silver.zon**. **Avoid using spaces** in the file name.  
 
-Those are the basics to creating an fx.zon file. See the  [[FX Mapping Actions|FX-Mapping-Actions]] page for details on all the pertinent mapping actions.
+.zon files must be saved in the following directory:  
+**CSI/[SurfaceName]/FXZones/**  
 
-### FX SubZones
-FX Sub Zones are useful when you are trying to map an FX that has more parameters than your surface has controls for, or maybe the plugin has multiple FX types or modes and you'd like to put them into different zones you can switch between. This could even be useful for mapping instruments if you wanted to have filter controls on one zone, oscillator controls in another, envelopes and LFO's in another, etc. The sky is the limit with FX sub zones.
+Those are the basics of creating an fx.zon file. For further details on mapping actions, see the [[FX Mapping Actions|FX-Mapping-Actions]] page.  
 
-For FX Sub Zones to work you basically need a few key elements:
+### FX SubZones  
+FX Sub Zones are helpful when you need to map plugins with more parameters than your surface can accommodate or when the plugin has multiple FX types or modes you'd like to organize into different zones. This is also useful for instruments, allowing you to separate controls for filters, oscillators, envelopes, LFOs, etc. The possibilities are endless.  
 
-1. Your initial fx.zon file. This should include the parameter mapping you want to see when the plugin is mapped just like any other fx.zon. It should also have a name that matches the plugin, just like any typical fx.zon file. Example: [plugin].zon
+To create FX Sub Zones, you’ll need these key elements:  
 
-2. One or more separate files for each sub zone. Remember: each zone must be in a separate .zon file. It is recommended you number these Sub Zone FX files using the same plugin name but appending a number to the end of the file in ascending order for each Sub Zone. Example: [plugin]-1.zon and [plugin]-2.zon
+1. **Your primary fx.zon file:**  
+   - This file includes the parameter mappings you want to see initially when the plugin is mapped.  
+   - It should be named to match the plugin (e.g., [plugin].zon).  
 
-3. Instructions in the initial fx.zon file about which SubZones are to be included. See the "SubZones" and "SubZonesEnd" section in the example below.
+2. **Separate .zon files for each subzone:**  
+   - Each zone must be in a separate .zon file.  
+   - It’s recommended to number these subzone files sequentially (e.g., [plugin]-1.zon, [plugin]-2.zon).  
 
-4. GoSubZone actions in all of the .zon files so CSI knows how to move from zone to zone.
+3. **SubZone references in the primary file:**  
+   - The primary fx.zon file should include "SubZones" and "SubZonesEnd" to define which subzones are included.  
 
-#### FX SubZone Example
-In this example, I've mapped Limiter 6 GE from Tokyo Dawn Labs across 3 different zones. The primary [plugin].zon has the Compressor controls, the first Sub Zone has the Peak Limiter controls, and the second Sub Zone has the High Frequency Limiter, Clip and Output controls.
+4. **GoSubZone actions in all files:**  
+   - Each .zon file must include GoSubZone actions to allow switching between zones.  
 
-I have dedicated banking buttons on my surface (BankA, BankB, and BankC) that I will use to switch between each zone. You can see that each zone includes the GoSubZone  action to jump to the other Banks. You could of course assign different buttons to switch between zones.
+#### FX SubZone Example  
+In this example, **Limiter 6 GE** from Tokyo Dawn Labs is mapped across three zones:  
 
-First file: **VST__TDR_Limiter_6_GE__Tokyo_Dawn_Labs_.zon**
+- The primary zone contains Compressor controls.  
+- The first subzone contains Peak Limiter controls.  
+- The second subzone contains High Frequency Limiter, Clip, and Output controls.  
+
+Dedicated buttons on the surface (e.g., BankA, BankB, and BankC) are used to switch between zones. Each zone file includes GoSubZone actions for navigation.  
+
+**Primary zone:** **VST__TDR_Limiter_6_GE__Tokyo_Dawn_Labs_.zon**  
+
 ```
 Zone "VST: TDR Limiter 6 GE (Tokyo Dawn Labs)" "Limiter6 GE"
      SubZones
