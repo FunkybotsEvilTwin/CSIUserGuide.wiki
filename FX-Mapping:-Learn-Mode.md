@@ -23,7 +23,9 @@ Once configured properly (more on that further below), the high-level process is
 
 That's literally it! You should now be able to go in and activate and use your newly created fx.zon like any other. 
 
-If you'd like to cancel at any point and start over without saving, simply close the Learn window.
+If you want to edit the mapping after the fact, simply focus the FX again and engage Learn mode. 
+
+If you'd like to cancel at any point and start over without saving, simply close the Learn window. 
 
 If want to edit the Plugin name, as it will appear on your surface, click the Alias button.
 
