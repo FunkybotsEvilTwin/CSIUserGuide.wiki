@@ -16,7 +16,7 @@ When creating a `.zon` file, note the following:
   - Opening the CSI preferences in Reaper and clicking **OK**.
   - Or by restarting Reaper.
 
-**Tip:** Streamline `.zon` file creation by using templates. Some users create Excel documents or text templates listing surface widgets to speed up mapping. Copy and paste FXParam numbers or actions into the template and export it as a `.zon` file.
+**Tip:** You can streamline **manual** `fx.zon` file creation by using templates. Some users create Excel documents or text templates listing surface widgets to speed up mapping. Copy and paste FXParam numbers or actions into the template and export it as a `.zon` file.
 
 ---
 
