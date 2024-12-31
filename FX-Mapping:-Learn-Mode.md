@@ -5,7 +5,7 @@ Learn Mode is an easy-to-use way to map FX and instruments and works like many M
 
 ## Using Learn Mode
 
-Once configured properly, the high-level process is:
+Once configured properly (more on that further below), the high-level process is:
 
 1. Focus the FX in Reaper
 2. Activate Learn Mode (run the `LearnFocusedFX` action on your surface) - the Learn window pops up
