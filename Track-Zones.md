@@ -19,7 +19,7 @@ The **SelectedTrack** zone is ideal for 1-channel surfaces such as the X-Touch O
 The **SelectedTracks** zone is designed for multi-channel surfaces and allows dynamic interaction with selected tracks in Reaper.  
 **Example:** If you want to control only 4 drum tracks, you can enter the SelectedTracks zone and select those tracks in Reaper. These tracks will be displayed on the surface, while all others remain hidden.
 
-## **MasterTrack**
+### **MasterTrack**
 As the name implies, this type of zone controls the master track in Reaper.
 
 ## Activating a Track Zone
