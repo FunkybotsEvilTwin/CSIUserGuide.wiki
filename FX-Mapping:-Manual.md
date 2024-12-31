@@ -139,7 +139,7 @@ Zone "VST: UAD Teletronix LA-2A Silver (Universal Audio, Inc.)" "LA2ASlv"
 ```
 
 - **`Zone`**: Required keyword.  
-- **Plugin Name**: This must match the name exactly as it appears in Reaper, including the plugin format (e.g., VST, VST3). Any typo will prevent the mapping from working. If you use multiple versions of a plugin (e.g. VST2, VST3, and CLAP), you would need to create a separate `.zon` file for type you use.  
+- **Plugin Name**: This must match the name exactly as it appears in Reaper, including the plugin format (e.g., VST, VST3) and vendor (Universal Audio, Inc.). Any typo will prevent the mapping from working. If you use multiple versions of a plugin (e.g. VST2, VST3, and CLAP), you would need to create a separate `.zon` file for type you use.  
 **Tip:** FXParams may differ between plugin formats, so renaming and reusing files may not always work.
 
 - **Alias**: The second string, `"LA2ASlv"`, is an alias (or short name). While optional, it’s recommended to create a concise alias for better clarity on your control surface. Without an alias, you may see something generic like `VST: UAD`, which doesn’t specify the plugin.
