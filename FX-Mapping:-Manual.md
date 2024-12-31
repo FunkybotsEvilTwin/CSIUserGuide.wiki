@@ -32,6 +32,23 @@ FXParam numbers are essential for mapping FX parameters to surface widgets. Belo
 See the screenshot below of the Advanced preferences screen:  
 ![CSI Advanced Preferences](https://i.imgur.com/TUj4iRe.png)
 
+If you were to insert the UAD LA-2A FX, CSI would produce a .txt file in the ZoneRawFXFiles that looks like this, which we will use for our example shotrly:
+
+```
+Zone "VST: UAD Teletronix LA-2A Silver (Universal Audio, Inc.)"
+	FXParam 0 "Peak Reduct"
+	FXParam 1 "Gain"
+	FXParam 2 "Comp/Limit"
+	FXParam 3 "Emphasis"
+	FXParam 4 "Meter"
+	FXParam 5 "Mix"
+	FXParam 6 "Power"
+	FXParam 7 "Bypass"
+	FXParam 8 "Wet"
+	FXParam 9 "Delta"
+ZoneEnd
+```
+
 ### Method 2: Turn Off the Plugin UI and Count!
 An alternate method involves toggling the plugin UI in Reaper:  
 1. Open the FX plugin in Reaper.  
