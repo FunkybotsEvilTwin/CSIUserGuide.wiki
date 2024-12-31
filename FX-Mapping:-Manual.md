@@ -138,7 +138,7 @@ Finally, I want to highlight the use of **NoAction** for controls on the surface
 ```
 
 ### Save the .zon File  
-The final step is to save the .zon file. These are simply plain text files where you rename the file extension to **.zon**. In this example, a recommended name could be `VST2_UAD_LA2A_Silver.zon`. **Avoid using spaces in the file name.**  
+The final step is to save the .zon file. These are simply plain text files where you rename the file extension to **.zon**. In this example, a recommended name could be `VST2_UAD_LA2A_Silver_Universal_Audio.zon`. **Avoid using spaces in the file name.**  
 
 .zon files must be saved in the following directory:  
 **CSI/[SurfaceName]/FXZones/**  
