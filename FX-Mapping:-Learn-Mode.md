@@ -29,11 +29,11 @@ If want to edit the Plugin name, as it will appear on your surface, click the Al
 
 ![CSI Learn Mode Alias Button screen print](https://i.imgur.com/mOvsDJi.png)
 
-Once you've established a link between a Widget and a FXParam, the `Edit` button becomes active. You can use the Edit button to modify the parameter alias, the number of steps (if a stepped parameter), ring style, colors, and other features. There are advanced features on this page that may not apply to all surfaces (such as color support, fonts, margins, etc.). 
+Once you've established a link between a Widget and a FXParam, the `Edit` button becomes active. Clicking `Edit` opens a modal window which allows you to modify the parameter alias, the number of steps (if a stepped parameter), and what the displays do. There are some more advanced features like that may not apply to all surfaces (such as color support, fonts, margins, etc.), so proceed with caution. 
 
 ![CSI Learn Mode Edit window](https://i.imgur.com/hFYcxRh.png)
 
-In the Edit window, there is an additional `Params` button for more advanced parameter editing (e.g. changing the Deltas of an encoder, custom step sizes, limiting parameter ranges, etc.)
+In the Edit window, there is an additional `Params` button for more advanced parameter editing (e.g. changing the Deltas of an encoder, custom step sizes, limiting parameter ranges, etc.). An overview of these features can be found in the [[Encoder & Parameter Customization|Encoder-&-Paramater-Customization]] and [[Stepped Parameters and Toggles|Stepped-Parameters-and-Toggles]] pages
 
 ![Learn Mode Param Options Screen Print](https://i.imgur.com/DvbvHrJ.png)
 
