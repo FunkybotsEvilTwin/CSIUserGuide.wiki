@@ -1,10 +1,12 @@
 ## Creating a Simple OSC Template and surface.txt File
-Here, I’m going to show you how to create a simple single channel setup for a phone using TouchOSC Editor, that we’ll then create a surface.txt and set of .zon files for use in CSI. The goal of this guide is not to create the best TouchOSC layout ever, but rather, just expose you to the concepts so you can create your own TouchOSC devices in the future by expanding on what you learn here.
+Here, I’m going to show you how to create a simple single channel setup for a phone using TouchOSC Editor, that we’ll then create a surface.txt and set of .zon files for use in CSI. The goal of this guide is not to create the best TouchOSC layout ever, but rather, to expose you to the concepts so you can create your own TouchOSC devices in the future by expanding on what you learn here.
 
 ## Pre-Conditions:
 * You’ve got TouchOSC Editor installed on your computer
 * You’ve got TouchOSC installed on your phone or tablet
 * They’re all talking to each other and Reaper (see my [[other guide|Setting Up Your Phone or Tablet as an OSC Device in CSI]] on setting up a similar configuration)
+
+**Note:** These instructions were created using a legacy version of TouchOSC but the same concepts apply to more up to date versions, or even other OSC applications.
 
 ## Step 1: Create the Template in TouchOSC Editor
 Let’s create a very simple template in Touch OSC Editor. I want a remote control where I can record myself remotely, and use my phone for Play, Record, Stop, with Volume and Pan on the selected channel. I also want a display to show me the Selected Track Name. So 6 controls total.
@@ -159,7 +161,7 @@ SelectedTrack.zon
 Zone "SelectedTrack"
      Fader1                    TrackVolume
      Rotary1                   TrackPan
-     DisplayUpper1       TrackNameDisplay
+     DisplayUpper1             TrackNameDisplay
 ZoneEnd
 ```
 
