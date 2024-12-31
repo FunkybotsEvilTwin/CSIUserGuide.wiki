@@ -128,33 +128,35 @@ ZoneEnd
 
 ```
 
-### The First and Last Lines of an fx.zon (Plugin Type, Plugin Name, Plugin Alias)
+### The First and Last Lines of an FX Zone (Plugin Type, Plugin Name, Plugin Alias)
 
-The first line of an FX zone file must show the plugin name exactly as it appears in Reaper. You can optionally add a plugin "alias" (or short name) that will appear in FX lists.
+The first line of an FX zone file must include the plugin name exactly as it appears in Reaper. You can optionally add a plugin alias (short name) for clarity in FX lists.
 
-In this FX zone, the first line is:
+In the example above, the first line is:
+
 ```
 Zone "VST: UAD Teletronix LA-2A Silver (Universal Audio, Inc.)" "LA2ASlv"
 ```
-The word **Zone** is required, followed by the **EXACT** plugin name as it appears in Reaper, including the plugin format (e.g., VST, VST3). A typo in the plugin name will prevent your map from working. Therefore, it's recommended to use method #1 from [[Finding FXParam Numbers|FX-Mapping:-Manual#finding-fxparam-numbers]] and copy-paste the first line directly into your new `fx.zon` file. If you have both VST2 and VST3 versions of the same plugin installed, you'll need a separate `.zon` file for each. 
 
-**Tip:** Be careful — sometimes mappings differ between formats, so it's not always as simple as renaming files and changing the file name in the first line of the `.zon` file. It's a good practice to double-check the FXParam numbers line up between formats and/or test thoroughly.
+- **`Zone`**: Required keyword.  
+- **Plugin Name**: This must match the name exactly as it appears in Reaper, including the plugin format (e.g., VST, VST3). Any typo will prevent the mapping from working. If you use multiple versions of a plugin (e.g. VST2, VST3, and CLAP), you would need to create a separate `.zon` file for type you use.  
+**Tip:** FXParams may differ between plugin formats, so renaming and reusing files may not always work.
 
-Following the full plugin name, you'll see `"LA2ASlv"`: this is the plugin alias and can be whatever you want. This alias will be used for the **FXMenuNameDisplay** action in CSI and can be seen in the FXMenu zone files, which we'll cover later. As a best practice, it's recommended to create a short alias, but it's not required. However, if you don’t include an alias in your FX zone, you may only see something like "VST: Tel" on your surface, which wouldn't tell you which UAD plugin is loaded in that slot.
+- **Alias**: The second string, `"LA2ASlv"`, is an alias (or short name). While optional, it’s recommended to create a concise alias for better clarity on your control surface. Without an alias, you may see something generic like `VST: UAD`, which doesn’t specify the plugin.
 
-Finally, the last line of the `.zon` file is simply the word **ZoneEnd**. This is required at the end of every CSI zone file, whether it's an FX zone or otherwise.
+The last line of the file is:
 ```
 ZoneEnd
 ```
+This is required to close the FX zone definition. Every CSI zone file, FX or otherwise, must end with this keyword.
 
-### Mapping Our First FXParam Action
-Now that we've learned how to identify FXParam numbers and have a basic understanding of the required FXParam mapping actions, we will map FX Param 0 to a widget in CSI. In this example, FX Param 0 corresponds to the "Threshold" control in the UAD LA-2A plugin. We'll map it to the Rotary1 widget.
-
-To do this, add the widget name (Rotary1), followed by the CSI action FXParam, and then the FXParam number 0, which represents the plugin parameter to assign to the widget.
-
+### Our first action
+The first FX parameter that has been mapped to a widget in CSI, is FX Param 0 (which happens to be the Threshold control in this plugin) and that's mapped to the Rotary1 widget. So we add the widget name (Rotary1), followed by the CSI action FXParam and the number 0, which represents the plugin parameter to assign to the widget. Reminder: we identified the FXParam # by using the methods outlined in [[Finding FXParam Numbers|FX-Mapping:-Manual#finding-fxparam-numbers]]. 
 ```
      Rotary1             FXParam 0 
 ```
+
+See [[FX Mapping Actions|FX-Mapping-Actions]] for the full list of available FX mapping actions.
 
 ### Adding some displays for parameter name and value
 We then see...
