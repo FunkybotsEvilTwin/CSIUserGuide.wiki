@@ -3,6 +3,8 @@ CSI enables users to create custom FX and instrument mappings applicable to one 
 
 Learn Mode is an easy-to-use way to map FX and instruments and works like many MIDI learn systems in plugins. Basically, you move a control on the plugin, move a control on your surface, and press Link to establish the connection. 
 
+## Using Learn Mode
+
 Once configured properly, the high-level process is:
 
 1. Focus the FX in Reaper
