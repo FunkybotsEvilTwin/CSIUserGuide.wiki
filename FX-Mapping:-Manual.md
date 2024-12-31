@@ -32,7 +32,7 @@ FXParam numbers are essential for mapping FX parameters to surface widgets. Belo
 See the screenshot below of the Advanced preferences screen:  
 ![CSI Advanced Preferences](https://i.imgur.com/TUj4iRe.png)
 
-If you were to insert the UAD LA-2A FX, CSI would produce a .txt file in the ZoneRawFXFiles that looks like this, which we will use for our example shotrly:
+If you were to insert the UAD LA-2A FX, CSI would produce a .txt file in the ZoneRawFXFiles that looks like this, which we will use for mapping our first FX later on this page:
 
 ```
 Zone "VST: UAD Teletronix LA-2A Silver (Universal Audio, Inc.)"
