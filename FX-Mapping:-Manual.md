@@ -72,7 +72,7 @@ FixedTextDisplay
 **FXParam** controls a parameter and maps it to a widget.
 
 **FXParamNameDisplay** displays the name of the parameter on surfaces with displays.
-**Note:** If the parameter name is too long, use the `FixedTextDisplay` action followed by an alias in quotes. This method is commonly used in examples to enhance clarity and formatting.
+**Note:** If the parameter name is too long or unclear, use the `FixedTextDisplay` action followed by an alias in quotes. This method is commonly used in fx.zon files to enhance clarity and formatting.
 
 **FXParamValueDisplay** shows the current value of the parameter.
 
