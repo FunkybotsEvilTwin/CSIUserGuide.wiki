@@ -62,7 +62,7 @@ The first FX parameter that has been mapped to a widget in CSI, is FX Param 0 (w
      Rotary1             FXParam 0 
 ```
 
-See [[FX-Parameter-Mapping-Actions]] for the full list of available FX mapping actions.
+See [[FX-Mapping-Actions]] for the full list of available FX mapping actions.
 
 ### Adding some displays for parameter name and value
 We then see...
@@ -111,7 +111,7 @@ The final thing I want to call out in this FX.zon is that I've used NoAction for
 ### Save the .zon file
 The last step of course is to save the .zon file. Remember, these are just plain .txt files where you will rename the file extension .zon. In this example, I'd recommend a name like **VST2_UAD_LA2A_Silver.zon**. Do not use spaces in the file name. The files can be saved anywhere in your surface's zone folder, or in the shared FXZone folder.
 
-Those are the basics to creating an fx.zon file. See the [FX Parameter Mapping Actions](https://github.com/GeoffAWaddington/CSI30Wiki/wiki/FX-Parameter-Mapping-Actions) page for details on all the pertinent mapping actions.
+Those are the basics to creating an fx.zon file. See the [FX-Mapping-Actions] page for details on all the pertinent mapping actions.
 
 ### FX SubZones
 FX Sub Zones are useful when you are trying to map an FX that has more parameters than your surface has controls for, or maybe the plugin has multiple FX types or modes and you'd like to put them into different zones you can switch between. This could even be useful for mapping instruments if you wanted to have filter controls on one zone, oscillator controls in another, envelopes and LFO's in another, etc. The sky is the limit with FX sub zones.
@@ -181,62 +181,4 @@ RotaryA3      FXParam 36 "HF Lim Range"
 RotaryA4      FXParam 41 "HF Lim Dry Amt"
 /
 ZoneEnd
-```
-
-## EWidget (or "Eligible Widgets")
-Another feature instituted now as part of the roadmap to auto-mapping FX is the addition of the "Ewidget" option in .mst files. This will eventually be used to tell CSI which widgets you'd like automatically included for automatic FX.zon mapping and which widgets you'd like excluded from that. Anything defined as an EWidget will be eligible for mapping. Here are some examples from an X-Touch.mst where we are using Displays, Rotarypush, Rotary, and Faders for FX mapping.
-
-```
-EWidget DisplayUpper1
-	FB_XTouchDisplayUpper 0
-EWidgetEnd
-```
-
-```
-EWidget Fader1
-	Fader14Bit e0 7f 7f
-	FB_Fader14Bit e0 7f 7f
-	Touch 90 68 7f 90 68 00
-EWidgetEnd
-```
-
-```
-EWidget RotaryPush1
-	Press 90 20 7f 90 20 00
-EWidgetEnd
-```
-
-```
-EWidget Rotary1 RotaryWidgetClass
-	Encoder b0 10 7f
-	FB_Encoder b0 10 7f
-EWidgetEnd
-```
-
-## ZoneStepSizes and .stp Files
-The CSI Support Files now include a "ZoneStepSizes" sub-folder within the Zones folder. These files will be used by CSI in FX Zones to determine which FX Parameters are stepped, how many steps each parameter has, and what the exact step values are. Again, this is another feature meant to simplify FX Zone creation. Once a ZoneStepFile exists for a plugin, it shouldn't need to change (unless the developer adds new automation parameters) and can be shared. The CSI Support Files currently include ZoneFXFiles for almost 500 FX to get users started.
-
-If you'd like to create some .stp files for your own use, you can add the below "AutoScan" line to your CSI.ini. The AutoScan process only attempts to create the .stp files for fx you already have a .zon for. It will not create .stp files for all FX. Note: this is an experimental feature and works better on Mac right now. If you run into issues, I'd encourage you to turn the AutoScan off by commenting out that line. When the AutoScan is complete and ZoneStepSize files created, you should also comment out (with a forward slash) or delete that line in your CSI.
-```
-Version 2.0
-
-AutoScan
-
-MidiSurface "XTouchOne" 7 9 
-MidiSurface "MFTwister" 6 8 
-OSCSurface "iPad Pro" 8003 9003 10.0.0.146
-OSCSurface "TouchOSCLocal" 8002 9002 10.0.0.100
-MidiSurface "CMC-QC" 23 24 
-
-Page "HomePage"
-"XTouchOne" 1 0 "X-Touch_One.mst" "X-Touch_One_FB" 
-"MFTwister" 8 0 "MIDIFighterTwisterEncoder.mst" "FXTwisterMenu" 
-"iPad Pro" 8 0 "FXTwister.ost" "FXTwisterMenu" 
-"TouchOSCLocal" 8 0 "FXTwister.ost" "FXTwisterMenu" 
-"CMC-QC" 0 0 "Stienberg_CMC-QC-2.mst" "Steinberg_CMC-QC-2" 
-```
-
-When a .stp file exists for a plugin, things like the below example are no longer required in FX Zones. CSI will already know the step values and will automatically create a curve for your surface to move through each step if that parameter is assigned to an encoder. 
-```
-     FXParamStepValues   1    0.0 0.05 0.11 0.16 0.21 0.26 0.32 0.37 0.42 0.47 0.53 0.58 0.63 0.68 0.74 0.79 0.84 0.89 0.95 1.0
 ```
