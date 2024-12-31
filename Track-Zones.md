@@ -96,6 +96,24 @@ Zone "Track"
 ZoneEnd
 ```
 
+### Track Colors
+
+Some widgets (such as the "Select" buttons on the Faderport8 and Faderport16 or an OSC surface designed to receive track track colors) & surfaces (like the X-Touch) work with CSI in such a way that the surface can follow the track colors in Reaper. If you have a supported device, the syntax is the word "Track" within some curly brackets (leave a space before and after). 
+
+Here is how that's handled on an X-Touch
+```
+Zone "Track"
+    DisplayUpper|    TrackNameDisplay { Track }
+```
+
+Here's an example of how to get the Select buttons to light up on the Presonus Faderport8/16 using CSI: 
+
+```
+Zone "Track"
+    Select|     TrackUniqueSelect  { "Track" }
+ZoneEnd
+```
+
 ## SelectedTracks Zone Example
 
 Here is an example of a typical SelectedTracksZone. Notice it's pretty much identical except we're redefining the banking actions that typically live in the home.zon.
