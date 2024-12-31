@@ -1,4 +1,6 @@
 ## Learn Mode Overview
+CSI enables users to create custom FX and instrument mappings applicable to one or more control surfaces. These FX Zones function similarly to surface [[Zones|04-‐-Zones]] by mapping Widgets defined in our [[surface.txt|06-‐-Surface.txt-Files]] files to specific behaviors. However, while surface Zones bind widgets to actions in Reaper, FX Zones map widgets to parameter values within FX plugins (e.g., VST, VSTi, VST3, VST3i, AU, AUi, CLAP, JSFX, etc.). Note: Reaper and CSI do not distinguish between instruments and FX, so the same principles apply to both.
+
 Learn Mode is an easy-to-use way to map FX and instruments and works like many MIDI learn systems in plugins. Basically, you move a control on the plugin, move a control on your surface, and press Link to establish the connection. 
 
 Once configured properly, the high-level process is:
@@ -29,9 +31,11 @@ Once you've established a link between a Widget and a FXParam, the `Edit` button
 
 ![CSI Learn Mode Edit window](https://i.imgur.com/hFYcxRh.png)
 
-In the Edit window, there is an additional Params button for more advanced parameter editing (e.g. changing the Deltas of an encoder, custom step sizes, limiting parameter ranges, etc.)
+In the Edit window, there is an additional `Params` button for more advanced parameter editing (e.g. changing the Deltas of an encoder, custom step sizes, limiting parameter ranges, etc.)
 
 ![Learn Mode Param Options Screen Print](https://i.imgur.com/DvbvHrJ.png)
+
+---
 
 ## How to Setup/Create Zone Files for Auto-Mapping and Learn
 Auto-mapping and Learn require some zone files setup to provide CSI instructions as to how your surface behaves and how you'd like the mappings to work by default. CSI Support Files for the included surfaces should include the appropriate zone files already, however, if you're setting up a different surface or want to edit the mappings/behavior, you should keep reading.
