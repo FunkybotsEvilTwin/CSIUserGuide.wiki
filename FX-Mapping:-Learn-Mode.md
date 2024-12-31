@@ -16,12 +16,12 @@ Once configured properly (more on that further below), the high-level process is
 
 3. Move a control on the surface
 4. Move an FXParam in Reaper with your mouse
-5. Press the Link button
+5. Press the `Link` button (once linked, this changes to an `Unlink` button which can sever the connection)
 
 ![CSI Learn Mode Link Button screen print](https://i.imgur.com/TTVJ5lU.png)
 
 6. Repeat steps 2 thru 5 as needed for additional parameters
-7. Once complete, press Save
+7. Once complete, press `Save`
 
 That's literally it! You should now be able to go in and activate and use your newly created fx.zon like any other. 
 
@@ -29,7 +29,7 @@ If you want to edit the mapping after the fact, simply focus the FX again and en
 
 If you'd like to cancel at any point and start over without saving, simply close the Learn window. 
 
-If want to edit the Plugin name, as it will appear on your surface, click the Alias button.
+If want to edit the Plugin name, as it will appear on your surface, click the `Alias` button.
 
 ![CSI Learn Mode Alias Button screen print](https://i.imgur.com/mOvsDJi.png)
 
