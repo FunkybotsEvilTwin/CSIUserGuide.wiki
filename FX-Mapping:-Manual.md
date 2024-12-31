@@ -56,6 +56,10 @@ An alternate method involves toggling the plugin UI in Reaper:
 
 This replaces the graphical interface with a series of horizontal sliders. The first slider corresponds to **FXParam 0**, with each subsequent slider incrementing the FXParam number by one.
 
+---
+
+## Mapping Our First FX
+
 Once you identify the FXParam number for each parameter, you can append the FXParam # to actions in your `.zon` file to map the parameter to a control surface widget.  
 
 ```
@@ -64,29 +68,23 @@ FXParamNameDisplay
 FXParamValueDisplay
 ```
 
-FXParam is used to control a parameter and map it to a widget.  
-**FXParamNameDisplay** can display the name of the parameter on surfaces equipped with displays.  
+**FXParam** controls a parameter and maps it to a widget.
 
-**Note:** If the parameter name is too long, consider using **FixedTextDisplay** followed by an alias in quotes. This approach is commonly used in examples for better clarity and formatting.  
+**FXParamNameDisplay** displays the name of the parameter on surfaces with displays.
+Note: If the parameter name is too long, use FixedTextDisplay followed by an alias in quotes. This method is commonly used in examples to enhance clarity and formatting.
 
-**FXParamValueDisplay** shows the current value of the parameter.  
+**FXParamValueDisplay** shows the current value of the parameter.
 
----
+For the full list of available FX mapping actions, see [[FX Mapping Actions|FX-Mapping-Actions]].
 
-## Mapping Our First FX
+### Mapping Our First FXParam Action
+Now that we've learned how to identify FXParam numbers and have a basic understanding of the required FXParam mapping actions, we will map FX Param 0 to a widget in CSI. In this example, FX Param 0 corresponds to the "Threshold" control in the UAD LA-2A plugin. We'll map it to the Rotary1 widget.
 
-The first FX parameter we will map to a widget in CSI is **FX Param 0**. In this example, FX Param 0 corresponds to the **Threshold** control in the plugin. We’ll map that to the **Rotary1** widget.  
-
-To do this, add the widget name (**Rotary1**), followed by the CSI action **FXParam**, and then the number **0**, which represents the plugin parameter to assign to the widget.  
-
-**Reminder:** We identified the FXParam # using the methods outlined in the **Finding FXParam Numbers** section.  
-
+To do this, add the widget name (Rotary1), followed by the CSI action FXParam, and then the FXParam number 0, which represents the plugin parameter to assign to the widget.
 
 ```
      Rotary1             FXParam 0 
 ```
-
-See [[FX Mapping Actions|FX-Mapping-Actions]] for the full list of available FX mapping actions.
 
 ### Adding some displays for parameter name and value
 We then see...
