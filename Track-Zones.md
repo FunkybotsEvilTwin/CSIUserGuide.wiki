@@ -22,6 +22,8 @@ The **SelectedTracks** zone is designed for multi-channel surfaces and allows dy
 ### **MasterTrack**
 As the name implies, this type of zone controls the master track in Reaper.
 
+---
+
 ## Activating a Track Zone
 
 The method for activating a Track Zone typically depends on the type of surface you are using:
@@ -50,6 +52,8 @@ Zone Home
 ```
 
 For more details on zone activation, refer to the [[Zones|04-‐-Zones]] documentation.
+
+---
 
 ## Track Zone Example
 
