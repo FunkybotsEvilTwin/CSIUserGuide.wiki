@@ -102,32 +102,32 @@ So now we need to define for CSI what controls exist in our template. So just as
 Here’s what I’ve setup. Notice that I didn’t create widgets for the labels for Play, Record, and Stop. That’s because I want that text to be fixed and static. 
 ```
 Widget DisplayUpper1
-FB_Processor /DisplayUpper1
+    FB_Processor /DisplayUpper1
 WidgetEnd
 
 Widget Fader1
-Control /Fader1
-FB_Processor /Fader1
+    Control /Fader1
+    FB_Processor /Fader1
 WidgetEnd
 
 Widget Rotary1
-Control /Rotary1
-FB_Processor /Rotary1
+    Control /Rotary1
+    FB_Processor /Rotary1
 WidgetEnd
 
 Widget Play
-Control /Play
-FB_Processor /Play
+    Control /Play
+    FB_Processor /Play
 WidgetEnd
 
 Widget Stop
-Control /Stop
-FB_Processor /Stop
+    Control /Stop
+    FB_Processor /Stop
 WidgetEnd
 
 Widget Record
-Control /Record
-FB_Processor /Record
+    Control /Record
+    FB_Processor /Record
 WidgetEnd
 
 ```
