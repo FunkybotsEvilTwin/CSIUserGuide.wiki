@@ -29,7 +29,8 @@ FXParam numbers are essential for mapping FX parameters to surface widgets. Belo
 3. Click **OK** to save the changes.  
 4. Insert the desired FX into your project. A file with the FX parameters will be written to the `CSI/ZoneRawFXFiles` folder.
 
-For reference, see this [screenshot of the Advanced preferences](https://i.imgur.com/TUj4iRe.png).
+See the screenshot below of the Advanced preferences screen:  
+![CSI Advanced Preferences](https://i.imgur.com/TUj4iRe.png)
 
 ### Method 2: Turn Off the Plugin UI and Count!
 An alternate method involves toggling the plugin UI in Reaper:  
