@@ -1,5 +1,5 @@
-## Creating a Simple OSC Template and .OST
-Here, I’m going to show you how to create a simple single channel setup for a phone using TouchOSC Editor, that we’ll then create an .ost and .zon files for use in CSI. The goal of this guide is not to create the best TouchOSC layout ever, but rather, just expose you to the concepts so you can create your own TouchOSC devices in the future by expanding on what you learn here.
+## Creating a Simple OSC Template and surface.txt File
+Here, I’m going to show you how to create a simple single channel setup for a phone using TouchOSC Editor, that we’ll then create a surface.txt and set of .zon files for use in CSI. The goal of this guide is not to create the best TouchOSC layout ever, but rather, just expose you to the concepts so you can create your own TouchOSC devices in the future by expanding on what you learn here.
 
 ## Pre-Conditions:
 * You’ve got TouchOSC Editor installed on your computer
@@ -82,12 +82,12 @@ Do you have something that looks like this?
 8.	Click Done in the top right
 9.	You should now see your layout on your phone or tablet
 
-## Step 3. Create a CSI .ost File for Your Template
-So now we need to define for CSI what controls exist in our template. So just as we need an .mst file for MIDI hardware, we need an .ost file for OSC templates. Being that we just created an OSC template from scratch, let’s create an .ost file from scratch too!
+## Step 3. Create a CSI surface.txt File for Your Template
+So now we need to define for CSI what controls exist in our template. So just as we need an .mst file for MIDI hardware, we need a surface.txt file for OSC templates. Being that we just created an OSC template from scratch, let’s create an surface.txt file from scratch too!
 
-•	Open a text editor to begin creating your .ost file
+•	Open a text editor to begin creating your surface.txt file
 
-•	Just like an .mst file, the first line is the word Widget followed by a description of that widget.
+•	For any control or display, the first line is the word Widget followed by a description of that widget.
 
 •	If it’s a control you’re going to go down a row and enter Control followed by the /[OSC_Control_Name] from our template. So our Play button would be /Play
 
@@ -95,7 +95,7 @@ So now we need to define for CSI what controls exist in our template. So just as
 
 •	The last row for each widget simply says WidgetEnd
 
-•	Save your new .ost file in your CSI\Surfaces\OSC folder
+•	Save your new surface.txt file in your CSI\Surfaces\[SurfaceName] folder
 
 Here’s what I’ve setup. Notice that I didn’t create widgets for the labels for Play, Record, and Stop. That’s because I want that text to be fixed and static. 
 ```
@@ -133,28 +133,29 @@ WidgetEnd
 ## Step 4. Create a Zone Folder and .zon Files
 Now we need to tell CSI what to do with this new device by creating a Zone folder and .zon files.
 
-•	Create a new sub-folder under CSI\Zones for your device (Example: CSI\Zones\TouchOSC Remote)
+•	Create a new surface folder structure (e.g. `CSI\Surfaces\[SurfaceName]\Zones\HomeZones\` for your device 
 
 •	Open up a Text Editor
 
 •	Use standard CSI syntax for creating zone files 
 
-Your .zon files should look like this -- they are shown together below but each Zone is in its own file …
+Your .zon files should go in the `[SurfaceName]\Zones\HomeZones\` folder
+
+Home.zon
 ```
 Zone Home
      IncludedZones
-          "Buttons"
           "SelectedTrack"
      IncludedZonesEnd
-ZoneEnd
 
-
-Zone "Buttons"
-     Play		Play
+     Play	Play
      Record	Record
-     Stop		Stop
+     Stop	Stop
 ZoneEnd
+```
 
+SelectedTrack.zon
+```
 Zone "SelectedTrack"
      Fader1                    TrackVolume
      Rotary1                   TrackPan
