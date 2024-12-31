@@ -1,62 +1,63 @@
-CSI allows users to create custom FX and instrument mappings which can be used across one or more surfaces. FX Zones are similar to surface [[Zones]] in that we are mapping [[Widgets defined in our mst files|Defining Control Surface Capabilities]] to behavior we want to occur. The major difference is about what that behavior is. In a surface [[Zone|Zones]] we're binding the widgets to some sort of action in Reaper itself, whereas for FX Zones, we are binding widgets to a parameter value in an FX plugin (eg.  VST, VSTi, VST3, VST3i, AU, AUi, etc.). 
+## Custom FX and Instrument Mappings in CSI
 
-This section of the Wiki will first focus on how to create FX zone files (I may refer to them as fx.zon files as shorthand) and how to activate those fx.zon files. Note: There is no distinction in CSI or Reaper between instruments or FX so the same principals apply to both.
+CSI enables users to create custom FX and instrument mappings applicable to one or more control surfaces. These FX Zones function similarly to surface [[Zones|04-‐-Zones]] by mapping Widgets defined in our [[surface.txt|06-‐-Surface.txt-Files]] files to specific behaviors. However, while surface Zones bind widgets to actions in Reaper, FX Zones map widgets to parameter values within FX plugins (e.g., VST, VSTi, VST3, VST3i, AU, AUi, CLAP, JSFX, etc.).
 
-At a high level, first you create the fx.zon file for each plugin, then you determine how you’d like to activate that fx.zon using CSI. We’ll cover all elements of that process here.
+This section covers creating FX zone files (referred to as `fx.zon` files) and activating them in CSI. Note: Reaper and CSI do not distinguish between instruments and FX, so the same principles apply to both.
 
-## Understanding FX.zon Files
-Each plugin you map will require its own unique .zon file which needs to be placed inside your **CSI/Zones/[SurfaceName]/** folder. The .zon file is a plain text file that you will create and simply rename the file extension to .zon. The name of the .zon file itself can be whatever you’d like, but as a best practice you may want to include the plugin format, plugin name, and manufacturer name. Chances are, you'll need to create this fx.zon file on your own, unless someone with the same plugin and surface already created a mapping that you can use.
+---
 
-When CSI is initialized, it reads all .zon files in your CSI surface folders. This is important to understand because when you create an FX.zon file with Reaper open you will need to first, remove all instances of the FX from your project, then re-initialize CSI by either running the Reaper action “Refresh all surfaces”, or opening the CSI preferences in Reaper and clicking OK, or by restarting Reaper.  
+### Overview of FX.zon Files
+Each plugin requires a unique `.zon` file placed in the `CSI/[SurfaceName]/FXZones/` folder. These plain text files should have the `.zon` extension. As a best practice, include the plugin format, name, and manufacturer in the filename (e.g., `VST3_PluginName_Manufacturer.zon`). 
 
-It is highly recommended, but not required, that you create an FXZones subfolder to keep things tidy. So **CSI/Zones/[SurfaceName]/FXZones/**. If you create a large number of fx zones, you can even further break them down by manufacturer such as **CSI/Zones/[SurfaceName]/FXZones/Universal Audio/**. 
+When creating a `.zon` file, note the following:
+- **File Management:** Organize `.zon` files by storing them in the `FXZones` folder. For extensive mappings, consider additional subfolders by manufacturer (e.g., `CSI/[SurfaceName]/FXZones/Universal Audio/`).
+- **Initialization:** After creating or manually modifying a `fx.zon` file, remove all instances of the FX in your project and reinitialize CSI by either:
+  - Running the Reaper action **"Refresh all surfaces"**.
+  - Opening the CSI preferences in Reaper and clicking **OK**.
+  - Restarting Reaper.
 
-**Tip:** Many CSI users have created custom Excel documents or even just simple text files that they can use to help speed up the process of creating fx.zon files. You would basically list out all the widgets on your surface you'd use for FX, set up a document that included all of those as a template, then just copy paste the FXParam #'s or other actions to the create the mapping, and export as a .txt file.
+**Tip:** Streamline `.zon` file creation by using templates. Some users create Excel documents or text templates listing surface widgets to speed up mapping. Copy and paste FXParam numbers or actions into the template and export it as a `.zon` file.
 
-## Finding FXParam Numbers
-The first step to actually creating your first fx.zon is locating the FXParam # that CSI will utilize to map FX parameters to control surface widgets. There are 3 methods you can use to accomplish this task.
+---
 
-### Method 1: CSI Toggle Show Params when FX inserted
-First, you can run the Reaper action **"CSI Toggle Show Params when FX inserted"**, then insert the FX. This will open a ReaConsole window that looks like this...
-```
-Zone "VST: UAD Teletronix LA-2A Silver (Universal Audio, Inc.)"
-	FXParam 0 "Peak Reduct"
-	FXParam 1 "Gain"
-	FXParam 2 "Comp/Limit"
-	FXParam 3 "Emphasis"
-	FXParam 4 "Meter"
-	FXParam 5 "Mix"
-	FXParam 6 "Power"
-	FXParam 7 "Bypass"
-	FXParam 8 "Wet"
-	FXParam 9 "Delta"
-ZoneEnd
-```
+### Finding FXParam Numbers
+FXParam numbers are essential for mapping FX parameters to surface widgets. Below are three methods for identifying these numbers:
 
-Note: the last 3 parameters in any such list will be assigned to the Reaper parameters for plugin Bypass, Wet, and Delta Solo. This will be in addition to any bypass and/or wet-dry mix parameters that may already exist in the plugin.
+#### Method 1: Enable "Write Params to CSI/ZoneRawFXFiles When FX Inserted"
+1. Open **Reaper Preferences** and navigate to **Control/OSC/Web > CSI > Advanced**.  
+2. Check the box labeled **"Write params to CSI/ZoneRawFXFiles when FX inserted"**.  
+3. Click **OK** to save the changes.  
+4. Insert the desired FX into your project. A file with the FX parameters will be written to the `CSI/ZoneRawFXFiles` folder.
 
-### Method 2: CSI Toggle Write Params to /CSI/Zones/ZoneRawFXFiles when FX inserted
-You can also run the Reaper action **"CSI Toggle Write Params to /CSI/Zones/ZoneRawFXFiles when FX inserted"** then insert the FX. That will create a .txt file that looks identical the ReaConsole window shown above. The .txt file can be located in the **CSI/Zones/ZoneRawFXFiles** folder.
+For reference, see this [screenshot of the Advanced preferences](https://i.imgur.com/TUj4iRe.png).
 
-In your Reaper Resource Path, you must have a CSI/Zones/ZoneRawFXFiles folder already. If one doesn't exist, create one. If it's still not generating the .txt files when you insert FX after toggling that action to On, check permissions and/or run Reaper in "Admin mode" then try again.
+### Method 2: Turn Off the Plugin UI and Count!
+An alternate method involves toggling the plugin UI in Reaper:  
+1. Open the FX plugin in Reaper.  
+2. Click the **"UI"** button in the plugin menu to hide the plugin's graphical interface.  
 
-### Method 3: Turn off the plugin UI and count!
-The third method is that you can toggle the plugin UI in Reaper by clicking the "UI" button in the plugin menu. This hides the plugin graphics and replaces them with a series of horizontal sliders. The first slider is FXParam 0, and then you would count up from there. 
+This replaces the graphical interface with a series of horizontal sliders. The first slider corresponds to **FXParam 0**, with each subsequent slider incrementing the FXParam number by one.
 
-You will need to append the FXParam # for the following actions to work:
+Once you identify the FXParam number for each parameter, you can append the FXParam # to actions in your `.zon` file to map the parameter to a control surface widget.  
+
 ```
 FXParam
 FXParamNameDisplay
 FXParamValueDisplay
 ```
 
-FXParam is used to control the parameter and map it to a widget. FXParamNameDisplay can be used on a surface with displays to show the name of the parameter. Note: if the parameter name is too long, you may want to use FixedTextDisplay followed by an alias in quotes. You'll see that used throughout this example. FXParamValueDisplay shows the value of the parameter.
+FXParam is used to control a parameter and map it to a widget.  
+**FXParamNameDisplay** can display the name of the parameter on surfaces equipped with displays.  
 
+**Note:** If the parameter name is too long, consider using **FixedTextDisplay** followed by an alias in quotes. This approach is commonly used in examples for better clarity and formatting.  
 
+**FXParamValueDisplay** shows the current value of the parameter.  
 
+---
 
 ### Mapping our first action
-The first FX parameter that has been mapped to a widget in CSI, is FX Param 0 (which happens to be the Threshold control in this plugin) and that's mapped to the Rotary1 widget. So we add the widget name (Rotary1), followed by the CSI action FXParam and the number 0, which represents the plugin parameter to assign to the widget. Reminder: we identified the FXParam # by using the methods outlined in [[Finding FXParam Numbers|FX-Mapping:-Manual#finding-fxparam-numbers]]. 
+The first FX parameter that has been mapped to a widget in CSI, is FX Param 0 (which happens to be the Threshold control in this plugin) and that's mapped to the Rotary1 widget. So we add the widget name (Rotary1), followed by the CSI action FXParam and the number 0, which represents the plugin parameter to assign to the widget. Reminder: we identified the FXParam # by using the methods outlined in Finding FXParam Numbers. 
+
 ```
      Rotary1             FXParam 0 
 ```
