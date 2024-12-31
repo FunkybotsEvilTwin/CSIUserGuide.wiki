@@ -136,26 +136,37 @@ The final thing I want to call out in this FX.zon is that I've used NoAction for
      DisplayLower6       NoAction
 ```
 
-## FX SubZones
 
-FX Sub Zones are useful when you are trying to map an FX that has more parameters than your surface has controls for, or maybe the plugin has multiple FX types or modes and you'd like to put them into different zones you can switch between. This could even be useful for mapping instruments if you wanted to have filter controls on one zone, oscillator controls in another, envelopes and LFO's in another, etc. The sky is the limit with FX sub zones.
+## FX SubZones  
+FX Sub Zones are helpful when you need to map plugins with more parameters than your surface can accommodate or when the plugin has multiple FX types or modes you'd like to organize into different zones. This is also useful for instruments, allowing you to separate controls for filters, oscillators, envelopes, LFOs, etc. The possibilities are endless.  
 
-For FX Sub Zones to work you basically need a few key elements:
+To create FX Sub Zones, you’ll need these key elements:  
 
-1. Your initial fx.zon file. This should include the parameter mapping you want to see when the plugin is mapped just like any other fx.zon. It should also have a name that matches the plugin, just like any typical fx.zon file. Example: [plugin].zon
+1. **Your primary fx.zon file:**  
+   - This file includes the parameter mappings you want to see initially when the plugin is mapped.  
+   - It should be named to match the plugin (e.g., [plugin].zon).  
 
-2. One or more separate files for each sub zone. Remember: each zone must be in a separate .zon file. It is recommended you number these Sub Zone FX files using the same plugin name but appending a number to the end of the file in ascending order for each Sub Zone. Example: [plugin]-1.zon and [plugin]-2.zon
+2. **Separate .zon files for each subzone:**  
+   - Each zone must be in a separate .zon file.  
+   - It’s recommended to number these subzone files sequentially (e.g., [plugin]-1.zon, [plugin]-2.zon).  
 
-3. Instructions in the initial fx.zon file about which SubZones are to be included. See the "SubZones" and "SubZonesEnd" section in the example below.
+3. **SubZone references in the primary file:**  
+   - The primary fx.zon file should include "SubZones" and "SubZonesEnd" to define which subzones are included.  
 
-4. GoSubZone actions in all of the .zon files so CSI knows how to move from zone to zone.
+4. **GoSubZone actions in all files:**  
+   - Each .zon file must include GoSubZone actions to allow switching between zones.  
 
-### FX SubZone Example
-In this example, I've mapped Limiter 6 GE from Tokyo Dawn Labs across 3 different zones. The primary [plugin].zon has the Compressor controls, the first Sub Zone has the Peak Limiter controls, and the second Sub Zone has the High Frequency Limiter, Clip and Output controls.
+#### FX SubZone Example  
+In this example, **Limiter 6 GE** from Tokyo Dawn Labs is mapped across three zones:  
 
-I have dedicated banking buttons on my surface (BankA, BankB, and BankC) that I will use to switch between each zone. You can see that each zone includes the GoSubZone  action to jump to the other Banks. You could of course assign different buttons to switch between zones.
+- The primary zone contains Compressor controls.  
+- The first subzone contains Peak Limiter controls.  
+- The second subzone contains High Frequency Limiter, Clip, and Output controls.  
 
-First file: **VST__TDR_Limiter_6_GE__Tokyo_Dawn_Labs_.zon**
+Dedicated buttons on the surface (e.g., BankA, BankB, and BankC) are used to switch between zones. Each zone file includes GoSubZone actions for navigation.  
+
+**Primary zone:** **VST__TDR_Limiter_6_GE__Tokyo_Dawn_Labs_.zon**  
+
 ```
 Zone "VST: TDR Limiter 6 GE (Tokyo Dawn Labs)" "Limiter6 GE"
      SubZones
