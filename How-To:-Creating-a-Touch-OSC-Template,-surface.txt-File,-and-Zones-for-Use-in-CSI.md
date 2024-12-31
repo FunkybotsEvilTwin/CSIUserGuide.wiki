@@ -147,7 +147,7 @@ Home.zon
 ```
 Zone Home
      IncludedZones
-          "SelectedTrack"
+          SelectedTrack
      IncludedZonesEnd
 
      Play	Play
@@ -158,7 +158,7 @@ ZoneEnd
 
 SelectedTrack.zon
 ```
-Zone "SelectedTrack"
+Zone SelectedTrack
      Fader1                    TrackVolume
      Rotary1                   TrackPan
      DisplayUpper1             TrackNameDisplay
