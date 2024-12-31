@@ -2,11 +2,12 @@
 
 ## Overview of Track Zones
 
-CSI supports three types of Track Zones, each designed to handle different workflows and surface configurations in Reaper:
+CSI supports four types of Track Zones, each designed to handle different workflows and surface configurations in Reaper:
 
 - **Track**
 - **SelectedTrack**
 - **SelectedTracks**
+- **MasterTrack**
 
 ### **Track**
 The **Track** zone is tailored for multi-channel surfaces, providing control over individual tracks in Reaper. Common functions include volume, pan, mute, solo, and more. Track visibility can be synchronized with either the Track Control Panel (TCP) or the Mixer Control Panel (MCP).
@@ -17,6 +18,9 @@ The **SelectedTrack** zone is ideal for 1-channel surfaces such as the X-Touch O
 ### **SelectedTracks**
 The **SelectedTracks** zone is designed for multi-channel surfaces and allows dynamic interaction with selected tracks in Reaper.  
 **Example:** If you want to control only 4 drum tracks, you can enter the SelectedTracks zone and select those tracks in Reaper. These tracks will be displayed on the surface, while all others remain hidden.
+
+## **MasterTrack**
+As the name implies, this type of zone controls the master track in Reaper.
 
 ## Activating a Track Zone
 
@@ -167,6 +171,17 @@ Zone "SelectedTrack"
      Hold+Select1                   TrackVolume [ 0.760 ]
 ZoneEnd
 ```
+
+## MasterTrack Zone Example
+
+In a typical MCU-style device, the master track is simple a fader with no display, pan knob, or must/solo buttons. As a result, typical MasterTrack zones look like this.
+
+```
+Zone "MasterTrack"
+    MasterFader TrackVolume
+ZoneEnd
+```
+
 ---
 
 # Track Actions
