@@ -29,6 +29,10 @@ Once you've established a link between a Widget and a FXParam, the `Edit` button
 
 ![CSI Learn Mode Edit window](https://i.imgur.com/hFYcxRh.png)
 
+In the Edit window, there is an additional Params button for more advanced parameter editing (e.g. changing the Deltas of an encoder, custom step sizes, limiting parameter ranges, etc.)
+
+![Learn Mode Param Options Screen Print](https://i.imgur.com/DvbvHrJ.png)
+
 ## How to Setup/Create Zone Files for Auto-Mapping and Learn
 Auto-mapping and Learn require some zone files setup to provide CSI instructions as to how your surface behaves and how you'd like the mappings to work by default. CSI Support Files for the included surfaces should include the appropriate zone files already, however, if you're setting up a different surface or want to edit the mappings/behavior, you should keep reading.
 
