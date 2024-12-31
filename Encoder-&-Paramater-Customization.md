@@ -21,7 +21,13 @@ Encoder1 FXParam 1 "Attack" [ 0.0>0.66 ]
 You can adjust the encoder tick size to control how much each tick changes the parameter value. For instance, you might set the step size to 0.003 (0.3%) for finer control.
 
 ```
-Encoder1 FXParam 1 "Attack" [ (0.003) ]
+    Encoder1    FXParam 1 "Attack" [ (0.003) ]
+```
+
+When dealing with TrackPan, the following syntax may be required.
+
+```
+    Rotary1    TrackPanAutoLeft RingStyle=Dot [ (0.005,0.005) ]
 ```
 
 ### Custom Acceleration Curves
