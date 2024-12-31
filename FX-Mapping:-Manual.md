@@ -21,7 +21,7 @@ When creating a `.zon` file, note the following:
 ---
 
 ## Finding FXParam Numbers
-FXParam numbers are essential for mapping FX parameters to surface widgets. Below are three methods for identifying these numbers:
+FXParam numbers are essential for mapping FX parameters to surface widgets. There are two methods for identifying these numbers:
 
 ### Method 1: Enable "Write Params to CSI/ZoneRawFXFiles When FX Inserted"
 1. Open **Reaper Preferences** and navigate to **Control/OSC/Web > CSI > Advanced**.  
