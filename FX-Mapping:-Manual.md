@@ -14,7 +14,7 @@ When creating a `.zon` file, note the following:
 - **Initialization:** After creating or manually modifying a `fx.zon` file, remove all instances of the FX in your project and reinitialize CSI by either:
   - Running the Reaper action **"Refresh all surfaces"**.
   - Opening the CSI preferences in Reaper and clicking **OK**.
-  - Restarting Reaper.
+  - Or by restarting Reaper.
 
 **Tip:** Streamline `.zon` file creation by using templates. Some users create Excel documents or text templates listing surface widgets to speed up mapping. Copy and paste FXParam numbers or actions into the template and export it as a `.zon` file.
 
