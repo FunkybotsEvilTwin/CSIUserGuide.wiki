@@ -138,7 +138,7 @@ Zone "VST: UAD Teletronix LA-2A Silver (Universal Audio, Inc.)" "LA2ASlv"
 ```
 The word **Zone** is required, followed by the **EXACT** plugin name as it appears in Reaper, including the plugin format (e.g., VST, VST3). A typo in the plugin name will prevent your map from working. Therefore, it's recommended to use method #1 from [[Finding FXParam Numbers|FX-Mapping:-Manual#finding-fxparam-numbers]] and copy-paste the first line directly into your new `fx.zon` file. If you have both VST2 and VST3 versions of the same plugin installed, you'll need a separate `.zon` file for each. 
 
-**Tip:** Be cautious—sometimes mappings differ between formats, so it's not always as simple as renaming files and changing the file name in the first line of the `.zon` file.
+**Tip:** Be careful — sometimes mappings differ between formats, so it's not always as simple as renaming files and changing the file name in the first line of the `.zon` file. It's a good practice to double-check the FXParam numbers line up between formats and/or test thoroughly.
 
 Following the full plugin name, you'll see `"LA2ASlv"`: this is the plugin alias and can be whatever you want. This alias will be used for the **FXMenuNameDisplay** action in CSI and can be seen in the FXMenu zone files, which we'll cover later. As a best practice, it's recommended to create a short alias, but it's not required. However, if you don’t include an alias in your FX zone, you may only see something like "VST: Tel" on your surface, which wouldn't tell you which UAD plugin is loaded in that slot.
 
