@@ -78,6 +78,75 @@ FixedTextDisplay
 
 For the full list of available FX mapping actions, see [[FX Mapping Actions|FX-Mapping-Actions]].
 
+### Example of an FX Zone
+
+Let's start by reviewing a simple `fx.zon` file, breaking it down into its component parts, and then working backwards to understand how we arrived at this point. In this example, we're using the UAD Teletronix LA-2A Silver plugin, mapped to the widgets on a MCU/X-Touch Universal-style device. While this example may seem intimidating at first, you'll see that it's actually quite easy to understand once we go through it line by line.
+
+
+```
+Zone "VST: UAD Teletronix LA-2A Silver (Universal Audio, Inc.)" "LA2ASlv"
+     Rotary1             FXParam 0 
+     RotaryPush1         NoAction
+     DisplayUpper1       FixedTextDisplay "Thresh"
+     DisplayLower1       FXParamValueDisplay 0
+
+     Rotary2             FXParam 3
+     RotaryPush2         NoAction  
+     DisplayUpper2       FixedTextDisplay "HF Emph"
+     DisplayLower2       FXParamValueDisplay 3
+
+     Rotary3             FXParam 1
+     RotaryPush3         NoAction 
+     DisplayUpper3       FixedTextDisplay "Output" 
+     DisplayLower3       FXParamValueDisplay 1 
+
+     Rotary4             NoAction
+     RotaryPush4         FXParam 2 [ 0.0 1.0 ]
+     DisplayUpper4       FixedTextDisplay "CompLim" 
+     DisplayLower4       FXParamValueDisplay 2
+
+     Rotary5             FXParam 4 [ 0.0 0.50 1.0 ]
+     RotaryPush5         NoAction     
+     DisplayUpper5       FixedTextDisplay "Meter" 
+     DisplayLower5       FXParamValueDisplay 4
+
+     Rotary6             NoAction
+     RotaryPush6         NoAction     
+     DisplayUpper6       NoAction
+     DisplayLower6       NoAction
+
+     Rotary7             NoAction 
+     RotaryPush7         NoAction
+     DisplayUpper7       NoAction 
+     DisplayLower7       NoAction 
+
+     Rotary8             FXParam 8
+     RotaryPush8         ToggleFXBypass
+     DisplayUpper8       FixedTextDisplay "Wet"
+     DisplayLower8       FXBypassedDisplay
+ZoneEnd
+
+```
+
+### The First and Last Lines of an fx.zon (Plugin Type, Plugin Name, Plugin Alias)
+
+The first line of an FX zone file must show the plugin name exactly as it appears in Reaper. You can optionally add a plugin "alias" (or short name) that will appear in FX lists.
+
+In this FX zone, the first line is:
+```
+Zone "VST: UAD Teletronix LA-2A Silver (Universal Audio, Inc.)" "LA2ASlv"
+```
+The word **Zone** is required, followed by the **EXACT** plugin name as it appears in Reaper, including the plugin format (e.g., VST, VST3). A typo in the plugin name will prevent your map from working. Therefore, it's recommended to use method #1 from [[Finding FXParam Numbers|FX-Mapping:-Manual#finding-fxparam-numbers]] and copy-paste the first line directly into your new `fx.zon` file. If you have both VST2 and VST3 versions of the same plugin installed, you'll need a separate `.zon` file for each. 
+
+**Tip:** Be cautious—sometimes mappings differ between formats, so it's not always as simple as renaming files and changing the file name in the first line of the `.zon` file.
+
+Following the full plugin name, you'll see `"LA2ASlv"`: this is the plugin alias and can be whatever you want. This alias will be used for the **FXMenuNameDisplay** action in CSI and can be seen in the FXMenu zone files, which we'll cover later. As a best practice, it's recommended to create a short alias, but it's not required. However, if you don’t include an alias in your FX zone, you may only see something like "VST: Tel" on your surface, which wouldn't tell you which UAD plugin is loaded in that slot.
+
+Finally, the last line of the `.zon` file is simply the word **ZoneEnd**. This is required at the end of every CSI zone file, whether it's an FX zone or otherwise.
+```
+ZoneEnd
+```
+
 ### Mapping Our First FXParam Action
 Now that we've learned how to identify FXParam numbers and have a basic understanding of the required FXParam mapping actions, we will map FX Param 0 to a widget in CSI. In this example, FX Param 0 corresponds to the "Threshold" control in the UAD LA-2A plugin. We'll map it to the Rotary1 widget.
 
