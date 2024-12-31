@@ -306,4 +306,6 @@ Zone "VST: UAD Fairchild 660 (Universal Audio, Inc.)" "Fairchild 660"
 #End auto generated section
 
      Plugin    ClearFXSlot
+
+ZoneEnd
 ```
