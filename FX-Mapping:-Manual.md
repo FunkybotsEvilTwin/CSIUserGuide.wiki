@@ -6,7 +6,7 @@ This section covers creating FX zone files (referred to as `fx.zon` files) and a
 
 ---
 
-### Overview of FX.zon Files
+## Overview of FX.zon Files
 Each plugin requires a unique `.zon` file placed in the `CSI/[SurfaceName]/FXZones/` folder. These plain text files should have the `.zon` extension. As a best practice, include the plugin format, name, and manufacturer in the filename (e.g., `VST3_PluginName_Manufacturer.zon`). 
 
 When creating a `.zon` file, note the following:
@@ -20,10 +20,10 @@ When creating a `.zon` file, note the following:
 
 ---
 
-### Finding FXParam Numbers
+## Finding FXParam Numbers
 FXParam numbers are essential for mapping FX parameters to surface widgets. Below are three methods for identifying these numbers:
 
-#### Method 1: Enable "Write Params to CSI/ZoneRawFXFiles When FX Inserted"
+### Method 1: Enable "Write Params to CSI/ZoneRawFXFiles When FX Inserted"
 1. Open **Reaper Preferences** and navigate to **Control/OSC/Web > CSI > Advanced**.  
 2. Check the box labeled **"Write params to CSI/ZoneRawFXFiles when FX inserted"**.  
 3. Click **OK** to save the changes.  
@@ -56,7 +56,7 @@ FXParam is used to control a parameter and map it to a widget.
 
 ---
 
-### Mapping Our First Action
+## Mapping Our First FX
 
 The first FX parameter we will map to a widget in CSI is **FX Param 0**. In this example, FX Param 0 corresponds to the **Threshold** control in the plugin. We’ll map that to the **Rotary1** widget.  
 
@@ -129,7 +129,9 @@ The final step is to save the .zon file. These are simply plain text files where
 
 Those are the basics of creating an fx.zon file. For further details on mapping actions, see the [[FX Mapping Actions|FX-Mapping-Actions]] page.  
 
-### FX SubZones  
+---
+
+## FX SubZones  
 FX Sub Zones are helpful when you need to map plugins with more parameters than your surface can accommodate or when the plugin has multiple FX types or modes you'd like to organize into different zones. This is also useful for instruments, allowing you to separate controls for filters, oscillators, envelopes, LFOs, etc. The possibilities are endless.  
 
 To create FX Sub Zones, you’ll need these key elements:  
