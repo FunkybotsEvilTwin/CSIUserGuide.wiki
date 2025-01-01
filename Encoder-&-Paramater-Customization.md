@@ -18,13 +18,13 @@ Encoder1 FXParam 1 "Attack" [ 0.0>0.66 ]
 ```
 
 ### Custom Encoder Tick Size (Custom Delta)
-You can adjust the encoder tick size to control how much each tick changes the parameter value. For instance, you might set the step size to 0.003 (0.3%) for finer control.
+You can adjust the encoder tick size to control how much each tick changes the parameter value. For instance, you might set the step size to 0.005 (0.5%) for finer control.
 
 ```
-    Encoder1    FXParam 1 "Attack" [ (0.003) ]
+    Encoder1    FXParam 1 "Attack" [ (0.005) ]
 ```
 
-When dealing with TrackPan, the following syntax may be required.
+When dealing with TrackPan, the following syntax is required.
 
 ```
     Rotary|    TrackPanAutoLeft RingStyle=Dot [ (0.005,0.005) ]
