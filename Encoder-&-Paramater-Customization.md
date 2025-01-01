@@ -24,7 +24,7 @@ You can adjust the encoder tick size to control how much each tick changes the p
     Encoder1    FXParam 1 "Attack" [ (0.005) ]
 ```
 
-When dealing with TrackPan, the following syntax is required.
+When dealing with TrackPan actions, the following syntax is required.
 
 ```
     Rotary|    TrackPanAutoLeft RingStyle=Dot [ (0.005,0.005) ]
