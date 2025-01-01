@@ -1,6 +1,9 @@
-CSI allows you to map plugin parameters to your control surface. See [[FX-Mapping:-Manual]] for details on how to create a .zon file for your effect or instrument (they're called FX zones, but work equally well for instruments). You'll also want to see [[Finding FXParam Numbers|FX-Mapping:-Manaul#finding-fxparam-numbers]] for a quick and easy to way to get the FX Param # that you'll need for the mapping. 
+CSI allows you to map plugin parameters to your control surface. See [[FX Mapping: Learn Mode|FX-Mapping:-Learn-Mode]] and [[FX Mapping: Manual|FX-Mapping:-Manual]] for details on how to map your FX and instruments to your surface. See [[FX Zone Activation Methods|FX-Zone-Activation-(FocusedFX,-TrackFXMenu,-SelectedTrackFXMenu,-SelectedTrackFX)]] for details on how to activate those maps.
 
-### FX
+---
+
+## FX Mapping Actions
+
 * [[LearnFocusedFX|FX-Mapping-Actions#learnfocusedfx]]
 * [[FXParam|FX-Mapping-Actions#fxparam]] 
 * [[FXNameDisplay|FX-Mapping-Actions#fxnamedisplay]] 
@@ -368,26 +371,58 @@ ZoneEnd
 ```
 
 ## JSFXParam
-The JSFXParam action is used when mapping Reaper's JS effects. These effects do not used normalized parameter ranges like VST, VST3, AU, CLAP fx, and thus require their own action type to alert CSI of the non-normalized ranges. Note: you may still encounter issues with JSFXParams depending on the plugin and how it's range is configured.
+The JSFXParam action is used when mapping Reaper's JS effects. These effects do not use normalized parameter ranges like VST, VST3, AU, CLAP fx, and thus require their own action type to alert CSI of the non-normalized ranges. Note: you may still encounter issues with JSFXParams depending on the plugin and how it's range is configured.
 
 Here's an example from the JS Chorus fx.
 ```
-Zone "JS: Chorus (Stereo)" "Chorus"
-	FXTwisterFXLayout "A" 1 JSFXParam 0 "Chorus Length (ms)"
-	FXTwisterFXLayout "A" 2 JSFXParam 1 "Number Of Voices"
-	FXTwisterFXLayout "A" 3 JSFXParam 2 "Rate (Hz) (0=tempo sync)"
-	FXTwisterFXLayout "A" 4 JSFXParam 3 "Pitch Fudge Factor"
-	FXTwisterFXLayout "A" 5 JSFXParam 4 "Wet Mix (dB)"
-	FXTwisterFXLayout "A" 6 JSFXParam 5 "Dry Mix (dB)"
-	FXTwisterFXLayout "A" 7 JSFXParam 6 "Channel Rate Offset (Hz)"
-	FXTwisterFXLayout "A" 8 JSFXParam 7 "Tempo Sync (fraction of whole note)"
-	FXTwisterFXLayout "B" 1 JSFXParam 8 "Bypass"
-	FXTwisterFXLayout "B" 2 JSFXParam 9 "Wet"
-	FXTwisterFXLayout "B" 3 JSFXParam 10 "Delta"
-	FXTwisterFXLayout "B" 4 JSFXParam -1 ""
-	FXTwisterFXLayout "B" 5 JSFXParam -1 ""
-	FXTwisterFXLayout "B" 6 JSFXParam -1 ""
-	FXTwisterFXLayout "B" 7 JSFXParam -1 ""
-	FXTwisterFXLayout "B" 8 JSFXParam -1 ""
+Zone "JS: Chorus" "JSChorus"
+
+	Fader1 JSFXParam 0
+	RotaryPush1 NoAction 
+	Rotary1 NoAction 
+	DisplayUpper1 FixedTextDisplay "Chorus Length (ms)" 0 
+	DisplayLower1 JSFXParamValueDisplay 0 
+
+	Fader2 JSFXParam 1
+	RotaryPush2 NoAction 
+	Rotary2 NoAction 
+	DisplayUpper2 FixedTextDisplay "Number Of Voices" 1 
+	DisplayLower2 JSFXParamValueDisplay 1 
+
+	Fader3 JSFXParam 2
+	RotaryPush3 NoAction 
+	Rotary3 NoAction 
+	DisplayUpper3 FixedTextDisplay "Rate (Hz)" 2 
+	DisplayLower3 JSFXParamValueDisplay 2 
+
+	Fader4 JSFXParam 3
+	RotaryPush4 NoAction 
+	Rotary4 NoAction 
+	DisplayUpper4 FixedTextDisplay "Pitch Fudge Factor" 3 
+	DisplayLower4 JSFXParamValueDisplay 3 
+
+	Fader5 JSFXParam 4
+	RotaryPush5 NoAction 
+	Rotary5 NoAction 
+	DisplayUpper5 FixedTextDisplay "Wet Mix (dB)" 4 
+	DisplayLower5 JSFXParamValueDisplay 4 
+
+	Fader6 JSFXParam 5
+	RotaryPush6 NoAction 
+	Rotary6 NoAction 
+	DisplayUpper6 FixedTextDisplay "Dry Mix (dB)" 5 
+	DisplayLower6 JSFXParamValueDisplay 5 
+
+	Fader7 NoAction 
+	RotaryPush7 FXParam 6 
+	Rotary7 NoAction 
+	DisplayUpper7 FixedTextDisplay "Bypass" 6 
+	DisplayLower7 JSFXParamValueDisplay 6 
+
+	Fader8 NoAction 
+	RotaryPush8 NoAction 
+	Rotary8 NoAction 
+	DisplayUpper8 NoAction 
+	DisplayLower8 NoAction 
 ZoneEnd
 ```
