@@ -127,9 +127,8 @@ VST: ReaComp (Cockos)
 ## FXMenuNameDisplay
 FXMenuNameDisplay is typically used in TrackFXMenu and SelectedTrackFXMenu zones to show the name of the FX loaded into the corresponding FX slot. If there is a plugin alias in the fx.zon file, it will display the alias. Otherwise, it will display the full plugin name from the first line of the zone file, including the plugin format and any vendor information. It's recommended that users create a plugin alias when creating fx.zon files for this reason. See [[FX and Instrument Mapping]] for more details.
 
-If there is no fx.zon for the corresponding FX in the slot. CSI will show "NoMap" on the display.
 ```
-Zone "TrackFXMenu"
+Zone TrackFXMenu
         DisplayUpper|       	FXMenuNameDisplay
         DisplayLower|           FXBypassDisplay
         Rotary|             	NoAction
@@ -144,7 +143,7 @@ ZoneEnd
 ## GoFXSlot
 GoFXSlot is used in TrackFXMenu and SelectedTrackFXMenu zones to activate the FX mapping for the corresponding FX slot. See the example below from a TrackFXMenu where pressing RotaryPush will activate the FX map for the corresponding FX.
 ```
-Zone "TrackFXMenu"
+Zone TrackFXMenu
         DisplayUpper|       	FXMenuNameDisplay
         DisplayLower|           FXBypassDisplay
         Rotary|             	NoAction
@@ -159,7 +158,7 @@ ZoneEnd
 ## ShowFXSlot, HideFXSlot
 **ShowFXSlot** will float the GUI for the corresponding FX slot on the surface. When paired with GoFXSlot as shown below, activating the FX slot on your surface will both map the FX on the surface and open the GUI on screen.
 ```
-Zone "TrackFXMenu"
+Zone TrackFXMenu
         DisplayUpper|       	FXMenuNameDisplay
         DisplayLower|           FXBypassDisplay
         Rotary|             	NoAction
@@ -182,7 +181,7 @@ ZoneEnd
 ## ToggleFXBypass
 Use this action in a SelectedTrackFXMenu or TrackFXMenu zone to assign toggling the FX Slot to a button.
 ```
-Zone "TrackFXMenu"
+Zone TrackFXMenu
         DisplayUpper|       	FXMenuNameDisplay
         Rotary|             	NoAction
         RotaryPush|         	GoFXSlot
@@ -195,7 +194,7 @@ ZoneEnd
 ## FXBypassDisplay
 If you want to add the FX state ("Enabled" or "Bypass") to the SelectedTrackFXMenu or TrackFXMenu you would utilize the FXBypassDisplay action as shown below:
 ```
-Zone "TrackFXMenu"
+Zone TrackFXMenu
         DisplayUpper|       	FXMenuNameDisplay
         DisplayLower|           FXBypassDisplay
         Rotary|             	NoAction
@@ -209,7 +208,7 @@ ZoneEnd
 ## ToggleFXOffline, FXOfflineDisplay
 Use ToggleFXOffline to change the FX status to "offline" in Reaper. Offline FX is similar to Bypass, but it removes the plugin from memory and additional processing. In the below example, it's assigned to Shift+Mute. The corresponding display action is FXOfflineDisplay.
 ```
-Zone "SelectedTrackFXMenu"
+Zone SelectedTrackFXMenu
         DisplayUpper|         FXMenuNameDisplay
         DisplayLower|         FXBypassDisplay
         Shift+DisplayLower|   FXOfflineDisplay
@@ -243,7 +242,7 @@ Now, when you enable the Shift modifier, Fader1 will control the last touched pl
 
 You can also have a FocusedFXParam zone. Example: I have this in my buttons.zon...
 ```
-Zone "Buttons"
+Zone Home
      F2                                 ToggleEnableFocusedFXParamMapping   
 ZoneEnd
 ```
@@ -269,7 +268,7 @@ There is also a DisableFocusedFXParam mapping. For instance, you can combine tha
 As shown in the FocusedFXParam.zon above, let's say our surface has displays and we want the upper display to show the Parameter Name and lower display to show the parameter value whenever the FocusedFXParam zone is active. The FocusedFXParamNameDisplay and FocusedFXParamValueDisplay actions are designed to do just that. 
 
 ```` 
-Zone "FocusedFXParam"
+Zone FocusedFXParam
      Fader1                             FocusedFXParam
      DisplayUpper1                      FocusedFXParamNameDisplay
      DisplayLower1                      FocusedFXParamValueDisplay
