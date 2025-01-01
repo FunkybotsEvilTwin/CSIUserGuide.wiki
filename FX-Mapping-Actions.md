@@ -2,7 +2,7 @@ CSI allows you to map plugin parameters to your control surface. See [[FX Mappin
 
 ---
 
-## FX Mapping Actions
+# FX Mapping Actions
 
 * [[LearnFocusedFX|FX-Mapping-Actions#learnfocusedfx]]
 * [[FXParam|FX-Mapping-Actions#fxparam]] 
