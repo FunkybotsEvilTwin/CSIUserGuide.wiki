@@ -380,49 +380,50 @@ Zone "JS: Chorus" "JSChorus"
 	RotaryPush1 NoAction 
 	Rotary1 NoAction 
 	DisplayUpper1 FixedTextDisplay "Chorus Length (ms)" 0 
-	DisplayLower1 JSFXParamValueDisplay 0 
+	DisplayLower1 FXParamValueDisplay 0 
 
 	Fader2 JSFXParam 1
 	RotaryPush2 NoAction 
 	Rotary2 NoAction 
 	DisplayUpper2 FixedTextDisplay "Number Of Voices" 1 
-	DisplayLower2 JSFXParamValueDisplay 1 
+	DisplayLower2 FXParamValueDisplay 1 
 
 	Fader3 JSFXParam 2
 	RotaryPush3 NoAction 
 	Rotary3 NoAction 
 	DisplayUpper3 FixedTextDisplay "Rate (Hz)" 2 
-	DisplayLower3 JSFXParamValueDisplay 2 
+	DisplayLower3 FXParamValueDisplay 2 
 
 	Fader4 JSFXParam 3
 	RotaryPush4 NoAction 
 	Rotary4 NoAction 
 	DisplayUpper4 FixedTextDisplay "Pitch Fudge Factor" 3 
-	DisplayLower4 JSFXParamValueDisplay 3 
+	DisplayLower4 FXParamValueDisplay 3 
 
 	Fader5 JSFXParam 4
 	RotaryPush5 NoAction 
 	Rotary5 NoAction 
 	DisplayUpper5 FixedTextDisplay "Wet Mix (dB)" 4 
-	DisplayLower5 JSFXParamValueDisplay 4 
+	DisplayLower5 FXParamValueDisplay 4 
 
 	Fader6 JSFXParam 5
 	RotaryPush6 NoAction 
 	Rotary6 NoAction 
 	DisplayUpper6 FixedTextDisplay "Dry Mix (dB)" 5 
-	DisplayLower6 JSFXParamValueDisplay 5 
+	DisplayLower6 FXParamValueDisplay 5 
 
 	Fader7 NoAction 
 	RotaryPush7 FXParam 6 
 	Rotary7 NoAction 
 	DisplayUpper7 FixedTextDisplay "Bypass" 6 
-	DisplayLower7 JSFXParamValueDisplay 6 
+	DisplayLower7 FXParamValueDisplay 6 
 
 	Fader8 NoAction 
 	RotaryPush8 NoAction 
 	Rotary8 NoAction 
 	DisplayUpper8 NoAction 
 	DisplayLower8 NoAction 
+
 ZoneEnd
 ```
 ---
