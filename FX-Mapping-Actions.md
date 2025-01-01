@@ -1,6 +1,7 @@
 CSI allows you to map plugin parameters to your control surface. See [[FX-Mapping:-Manual]] for details on how to create a .zon file for your effect or instrument (they're called FX zones, but work equally well for instruments). You'll also want to see [[Finding FXParam Numbers|FX-Mapping:-Manaul#finding-fxparam-numbers]] for a quick and easy to way to get the FX Param # that you'll need for the mapping. 
 
-## FX Action List
+### FX
+* [[LearnFocusedFX|FX-Mapping-Actions#learnfocusedfx]]
 * [[FXParam|FX-Mapping-Actions#fxparam]] 
 * [[FXNameDisplay|FX-Mapping-Actions#fxnamedisplay]] 
 * [[FXParamNameDisplay|FX-Mapping-Actions#fxparamnamedisplay]] 
@@ -9,8 +10,10 @@ CSI allows you to map plugin parameters to your control surface. See [[FX-Mappin
 * [[FocusedFXParam|FX-Mapping-Actions#focusedfxparam]]
 * [[FocusedFXParamNameDisplay|FX-Mapping-Actions#focusedfxparamnamedisplay-and-focusedfxparamvaluedisplay]]
 * [[FocusedFXParamValueDisplay|FX-Mapping-Actions#focusedfxparamnamedisplay-and-focusedfxparamvaluedisplay]]
-* [[ToggleEnableFocusedFXMapping|FX-Mapping-Actions#toggleenablefocusedfxmapping]]
-* [[ToggleEnableFocusedFXParamMapping|FX-Mapping-Actions#toggleenablefocusedfxparammapping]]
+* [[ToggleEnableFocusedFXParamMapping|FX-Mapping-Actions#toggleenablefocusedfxparammapping-disablefocusedfxparammapping]]
+* [[DisableFocusedFXParamMapping|FX-Mapping-Actions#toggleenablefocusedfxparammapping-disablefocusedfxparammapping]]
+* [[ToggleEnableFocusedFXMapping|FX-Mapping-Actions#toggleenablefocusedfxmapping-DisableFocusedFXMapping]]
+* [[DisableFocusedFXMapping|FX-Mapping-Actions#toggleenablefocusedfxmapping-DisableFocusedFXMapping]]
 * [[ToggleFXBypass|FX-Mapping-Actions#togglefxbypass]]
 * [[FXBypassDisplay|FX-Mapping-Actions#fxbypassdisplay]]
 * [[ToggleFXOffline|FX-Mapping-Actions#togglefxoffline]]
@@ -22,7 +25,15 @@ CSI allows you to map plugin parameters to your control surface. See [[FX-Mappin
 * [[TCPFXParam|FX-Mapping-Actions#tcpfxparam-tcpfxparamvaluedisplay-tcpfxparamnamedisplay]]
 * [[TCPFXParamNameDisplay|FX-Mapping-Actions#tcpfxparam-tcpfxparamvaluedisplay-tcpfxparamnamedisplay]]
 * [[TCPFXParamValueDisplay|FX-Mapping-Actions#tcpfxparam-tcpfxparamvaluedisplay-tcpfxparamnamedisplay]]
-* [[JSFXParam|FX-Mapping-Actions#jsfxparam]] 
+* [[JSFXParam|FX-Mapping-Actions#jsfxparam]]
+
+## LearnFocusedFX
+Once properly configured, LearnFocusedFX is the CSI action to engage Learn mode. This allows you to quickly map FX and instruments to your controller. See [[FX Mapping: Learn Mode|FX-Mapping:-Learn-Mode]] for additional information.
+
+```
+Zone Home
+    Instrument     LearnFocusedFX
+```
 
 ## FXParam
 FXParam is the CSI action to control a plugin parameter. Let's say we've followed the steps in  [[Finding FXParam Numbers|FX-and-Instrument-Mapping#finding-fxparam-numbers]] and we can see that ReaComp's parameter list looks something like this...
@@ -213,13 +224,13 @@ Zone "SelectedTrackFXMenu"
 ZoneEnd
 ```
 
-## FocusedFXParam
+## FocusedFXParam, DisableFocusedFXParamMapping 
 FocusedFXParam is a CSI action that allows you to assign a control on your surface to the last touched plugin parameter. This can be a very fast way to assign plugin parameters to your surface without having to create an fx.zon in advance. This is very useful for quickly writing automation or tweaking a plugin parameter.
 
 For instance, let's say you already have Fader1 on your surface mapped to track volume of the Selected track, and you want to map Shift+Fader1 the last-touched FX parameter. Your .zon file might look like this...
 
 ```` 
-Zone "Channel"
+Zone SelectedTrack
         Fader1                  TrackVolume
 	Shift+Fader1 		FocusedFXParam
 ZoneEnd
@@ -236,12 +247,20 @@ ZoneEnd
 
 Which then calls up this FocusedFXParam.zon.
 ```
-Zone "FocusedFXParam"
+Zone FocusedFXParam
      Fader1                             FocusedFXParam
      DisplayUpper1                      FocusedFXParamNameDisplay
      DisplayLower1                      FocusedFXParamValueDisplay
 ZoneEnd
 ````
+
+There is also a DisableFocusedFXParam mapping. For instance, you can combine that action with the GoHome action to ensure that FocusedFXParam mapping gets turned off whenever you GoHome.
+
+```
+    Track                       ClearModifiers 
+    Track                       DisableFocusedFXParamMapping Feedback=No
+    Track                       GoHome
+```
 
 ## FocusedFXParamNameDisplay and FocusedFXParamValueDisplay
 As shown in the FocusedFXParam.zon above, let's say our surface has displays and we want the upper display to show the Parameter Name and lower display to show the parameter value whenever the FocusedFXParam zone is active. The FocusedFXParamNameDisplay and FocusedFXParamValueDisplay actions are designed to do just that. 
@@ -268,29 +287,21 @@ A small handful of plugins (I believe VST3) will report Gain Reduction values to
 VUMeter        FXGainReductionMeter   
 ```
 
-## ToggleEnableFocusedFXMapping
+## ToggleEnableFocusedFXMapping, DisableFocusedFXMapping
 FocusedFX mapping is enabled by default. This means if you have a fx.zon file for a particular FX/instrument plugin, and open the GUI in Reaper, that mapping will become activated on your surface as the default behavior. You can toggle this behavior off and on by assigning a button to the ToggleEnableFocusedFXMapping action as shown below:
+
 ```
-   SomeButton     ToggleEnableFocusedFXMapping
+   AudioInstrument    ToggleEnableFocusedFXMapping
 ```
 
-But what if you don't want FocusedFXMapping on by default?  Since the default toggle state is "on", you can add "OnInitialization ToggleFocusedFXMapping" to flip it to off when CSI starts up as shown below:
+There is also a DisableFocusedFXMapping action that can be used to turn it off. If you wanted to disable FocusedFXMapping by default, you could stick this in your Home zone for example as shown below:
 ```
 Zone Home
-OnInitialization ToggleEnableFocusedFXMapping
+OnInitialization DisableFocusedFXMapping
     IncludedZones
-        "Buttons"
-        "Track"
-        "MasterTrack"
+        Track
+        MasterTrack
     IncludedZonesEnd
-    AssociatedZones
-       "SelectedTrackFXMenu"
-       "SelectedTrackSend"
-       "SelectedTrackReceive"
-       "TrackFXMenu"
-       "TrackSend"
-       "TrackReceive"
-    AssociatedZonesEnd
 ZoneEnd
 ```
 
@@ -299,14 +310,14 @@ Another feature of CSI is the ability to have the last touched (or "focused") FX
 
 Example: you may have this assigned to a button such as:
 ```
-Zone "Buttons"
+Zone Home
     User                        ToggleEnableFocusedFXParamMapping
 ZoneEnd
 ```
 
 Then have a fader or widget or even a whole SubZone assigned to the Focused FX Param.
 ```
-Zone "FocusedFXParam"
+Zone FocusedFXParam
      Fader1                             FocusedFXParam
      DisplayUpper1                      FocusedFXParamNameDisplay
      DisplayLower1                      FocusedFXParamValueDisplay
@@ -319,7 +330,7 @@ CSI allows it to automatically map widgets to the TCP fx on the selected track. 
 
 The SelectedTrackTCPFX zone, acts as a template that dictates the mapping of TCP FX. The TCPFXParam, TCPFXParamValueDisplay, and TCPFXParamNameDisplay actions are all used to dictate how those FXParams are mapped to your surface. See the example below for an MCU/X-Touch style surface.
 ```
-Zone "SelectedTrackTCPFX"
+Zone SelectedTrackTCPFX
 
      DisplayUpper1       TCPFXParamNameDisplay 0
      DisplayLower1       TCPFXParamValueDisplay 0
