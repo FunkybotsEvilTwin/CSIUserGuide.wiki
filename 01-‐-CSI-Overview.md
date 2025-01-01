@@ -43,6 +43,6 @@ Each surface within a Page is defined by two key components:
 #### 2. Zone Files: **[[Zones|04-‐-Zones]]**
 - Dictate how the control surface maps to Reaper elements and/or plugins.
 - [[Controlling Reaper|04-‐-Zones]]: Maps surface elements (defined in `surface.txt`) to Reaper actions.
-- [[Controlling Plugins|FX-Learn-Mode]]: Maps surface elements to parameters in FX plugins (e.g., VST, VST3, AU, CLAP, JSFX to some extent).
+- [[Controlling Plugins|05-‐-FX-Zones]]: Maps surface elements to parameters in FX plugins (e.g., VST, VST3, AU, CLAP, JSFX to some extent).
 
 ---
