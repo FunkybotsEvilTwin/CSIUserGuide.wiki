@@ -50,10 +50,10 @@ Widget Alt
 WidgetEnd  
 ````     
 
-Now you can use them like this in any of your zone files, but for consistency, we should all put our modifiers in the "Buttons" Zone, which is typically included in the "Home" Zone:
+Now you can use them like this in any of your zone files, but for consistency, we should all put our modifiers in the Home Zone.
 
 ````   
-Zone "Buttons"
+Zone Home
  	Shift Shift
         Option Option
         Control Control
@@ -70,7 +70,7 @@ ZoneEnd
 Additionally, any widget can be defined to act as a modifier...
 
 ````   
-Zone "Buttons"
+Zone Home
  	Zoom            Shift
 	Rewind 		Rewind
 	Shift+Rewind	Reaper 40042	//go to start of project
@@ -129,7 +129,7 @@ Touch+DisplayLower1
 Which in the context of a SelectedTrack zone could allow us to do something like this where the track pan display always appears on the lower display, unless you're actually touching the fader, at which point, the track volume display will appear in the lower display.
 
 ```
-Zone "SelectedTrack"
+Zone SelectedTrack
      DisplayUpper1                      TrackNameDisplay
      DisplayLower1                      TrackPanDisplay
      Touch+DisplayLower1                TrackVolumeDisplay
@@ -140,7 +140,7 @@ ZoneEnd
 Touch modifiers also work in a Track context if you want all channels in the .zon to respond similarly. Here's the same zone as above just in a Track zone.
 
 ```
-Zone "Track"
+Zone Track
      DisplayUpper|                      TrackNameDisplay
      DisplayLower|                      TrackPanDisplay
      Touch+DisplayLower|                TrackVolumeDisplay
@@ -179,7 +179,7 @@ Hold+Click			Reaper 40363		//Show metronome settings
 ## Flip
 The Flip modifier was designed for MCU-style surfaces with a "Flip" button that is meant to put TrackPan on faders for easier pan adjustment. See the example below for most common use-case.
 ```
-Zone "Track"
+Zone Track
     Rotary|                     MCUTrackPan
     Fader|                   	TrackVolume 
     Flip+Fader|                	TrackPan 
@@ -242,7 +242,7 @@ See [[ToggleChannel|Other Actions#togglechannel]] for details on how to use the 
 Now you can assign two different Reaper actions to a single encoder based on which way the encoder is being turned, Counter-Clockwise (CCW) or Clockwise (CW). We do this via the Decrease and Increase modifiers. Note: these modifiers only work with Encoders. The examples below all show the JogWheel but this functionality will work with any encoder.
 
 ```
-Zone "Zoom"
+Zone Home
     Decrease+JogWheel      Reaper 41326   // Decrease track height
     Increase+JogWheel      Reaper 41325   // Increase track height
 ZoneEnd
@@ -270,7 +270,7 @@ TrackFXMenuBank
 
 Example:
 ```
-Zone "Buttons"
+Zone Home
     Decrease+JogWheel      TrackBank -1
     Increase+JogWheel      TrackBank  1
 ZoneEnd
