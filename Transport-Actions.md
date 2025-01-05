@@ -1,15 +1,17 @@
 The Transport Actions are fairly simple, and as a result, I often use them as "proof of life" actions when I'm first setting up a new surface mapping. If I can get a button on a surface mapped to the Play action, then I know I've got most of the basic setup for the surface working properly and I can move on to doing more advanced things. 
 
 The Transport Actions are:
-* [[Rewind|Transport-Actions#Rewind]]
-* [[FastForward|Transport-Actions#FastForward]]
-* [[Play|Transport-Actions#Play]]
-* [[Stop|Transport-Actions#Stop]]
-* [[Record|Transport-Actions#Record]]
-* [[CycleTimeline|Transport-Actions#CycleTimeline]]
-* [[MCUTimeDisplay|Transport-Actions#MCUTimeDisplay]]
-* [[OSCTimeDisplay|Transport-Actions#OSCTimeDisplay]]
-* [[CycleTimeDisplayModes|Transport-Actions#CycleTimeDisplayModes]]
+* [[Rewind|Transport-Actions#rewind]]
+* [[FastForward|Transport-Actions#fastforward]]
+* [[Play|Transport-Actions#play]]
+* [[Stop|Transport-Actions#stop]]
+* [[Record|Transport-Actions#record]]
+* [[CycleTimeline|Transport-Actions#cycletimeline]]
+* [[CycleTimeDisplayModes|Transport-Actions#cycletimedisplaymodes]]
+* [[MoveEditCursor|Transport-Actions#moveeditcursor]]
+* [[MCUTimeDisplay|Transport-Actions#mcutimedisplay]]
+* [[OSCTimeDisplay|Transport-Actions#osctimedisplay]]
+
 
 ## Rewind
 Rewind moves the Reaper Edit/Play cursor. The Rewind action in CSI has a latching behavior where a single button press starts rewinding until you press stop. A second press of Rewind causes it to Rewind at a faster speed. 
@@ -56,6 +58,13 @@ Zone "Buttons"
 ZoneEnd
 ```
 
+## CycleTimeDisplayModes
+When combined with MCUTimeDisplay or OSCTimeDisplay, CycleTimeDisplayModes will change the time display mode in Reaper and surface. This action cycles through the following 6 modes: 1) Minutes/Seconds, 2) Measures.Beats/Minutes:Seconds:Frames, 3) Measure.Beats, 4) Seconds, 5) Samples, 6) Hours:Minutes:Seconds:Frames
+
+```
+    smpteBeats                  CycleTimeDisplayModes
+```
+
 ## MCUTimeDisplay
 When paired with the appropriate FB_MCUTimeDisplay widget, the TimeDisplay action will display the time from Reaper, based on the time display mode.
 
@@ -72,9 +81,19 @@ Zone "Buttons"
 ZoneEnd
 ```
 
-## CycleTimeDisplayModes
-When combined with MCUTimeDisplay or OSCTimeDisplay, CycleTimeDisplayModes will change the time display mode in Reaper and surface. This action cycles through the following 6 modes: 1) Minutes/Seconds, 2) Measures.Beats/Minutes:Seconds:Frames, 3) Measure.Beats, 4) Seconds, 5) Samples, 6) Hours:Minutes:Seconds:Frames
+## MoveEditCursor
+The `MoveEditCursor` action allows you to move the edit cursor position by either a "bar" or a "marker." Specify the target (bar or marker) as a parameter value after the CSI action name, as shown in the example below:
+
 
 ```
-    smpteBeats                  CycleTimeDisplayModes
+Zone Home
+
+//  JogWheel
+
+    Decrease+JogWheel           MoveEditCursor Bar          
+    Increase+JogWheel           MoveEditCustor Bar                                                 
+
+    Marker+Decrease+JogWheel    MoveEditCursor Marker       
+    Marker+Increase+JogWheel    MoveEditCusror Marker       
+    
 ```
