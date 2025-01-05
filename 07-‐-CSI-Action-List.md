@@ -12,7 +12,7 @@
 * [[OSCTimeDisplay|Transport-Actions#osctimedisplay]]
 * [[MoveEditCursor|Transport-Actions#moveeditcursor]]
 
-### Tracks
+### Track Actions
 * [[TrackVolume|Track-Zones#trackvolume-trackvolumedisplay]]
 * [[SoftTakeover7BitTrackVolume|Track-Zones#softtakeover7bittrackvolume]]
 * [[SoftTakeover14BitTrackVolume|Track-Zones#softtakeover14bittrackvolume]]
@@ -46,8 +46,8 @@
 * [[TrackOutputMeterMaxPeakLR|Track-Zones#trackoutputmetermaxpeaklr]]
 * [[TrackRecordInputDisplay|Track-Zones#trackrecordinputdisplay]]
 * [[TrackVolumeDB|Track-Zones#trackvolumedb]]
-* [[TrackVolumeWithMeterAverageLR|Track-Zones#trackvolumewithmeteraveragelr]]
-* [[TrackVolumeWithMeterMaxPeakLR|Track-Zones#trackvolumewithmetermaxpeaklr]]
+* [[TrackVolumeWithMeterAverageLR|Track-Zones#trackvolumewithmeteraveragelr-trackvolumewithmetermaxpeaklr]]
+* [[TrackVolumeWithMeterMaxPeakLR|Track-Zones#trackvolumewithmeteraveragelr-trackvolumewithmetermaxpeaklr]]
 * [[TrackPanPercent|Track-Zones#trackpanpercent-trackpanwidthpercent-trackpanlpercent-trackpanrpercent]]
 * [[TrackPanWidthPercent|Track-Zones#trackpanpercent-trackpanwidthpercent-trackpanlpercent-trackpanrpercent]]
 * [[TrackPanLPercent|Track-Zones#trackpanpercent-trackpanwidthpercent-trackpanlpercent-trackpanrpercent]]
