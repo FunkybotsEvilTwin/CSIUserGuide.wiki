@@ -30,7 +30,7 @@ To avoid creating dependencies between zone files (where a control specified in 
 * Control
 * Alt
 
-In your .mst file you can name one or more controls on your surface with whichever of these you wish to use:
+In your Surface.txt file you can name one or more controls on your surface with whichever of these you wish to use:
 
 ````     
 Widget Shift
@@ -110,7 +110,7 @@ Did you know that you can use modifiers on your displays? Here is an example whe
 ## Touch
 Touch messages can be used to tell CSI "when I'm touching this parameter, do this other thing." But Touch is a special kind of modifier in that a few things need to exist for it to work. 
 
-First, you need a control surface that's capable of sending Touch and Touch Release messages for a given control. Examples: fader touch messages on an MCU device, rotary touch messages on a Eucon surface, or an OSC parameter set to work with touch messages. If you have a surface that supports touch message for certain controls, you need to define the touch messages in your .mst/.ost files. Here is an example using an MCU's fader1.
+First, you need a control surface that's capable of sending Touch and Touch Release messages for a given control. Examples: fader touch messages on an MCU device, rotary touch messages on a Eucon surface, or an OSC parameter set to work with touch messages. If you have a surface that supports touch message for certain controls, you need to define the touch messages in your Surface.txt files. Here is an example using an MCU's fader1.
 
 ```
 Widget Fader1
@@ -248,7 +248,7 @@ Zone Home
 ZoneEnd
 ```
 
-**Important Note:** for this to work on your JogWheel, you will need to update your .mst file. If you're coming from a prior version of CSI, you probably have two or more separate JogWheel widgets and those widgets probably are defined using Press instead of Encoder. So replace your JogWheel widgets to look like this (assuming MCU-style surface):
+**Important Note:** for this to work on your JogWheel, you will need to update your Surface.txt file. If you're coming from a prior version of CSI, you probably have two or more separate JogWheel widgets and those widgets probably are defined using Press instead of Encoder. So replace your JogWheel widgets to look like this (assuming MCU-style surface):
 ```
 Widget JogWheel JogwheelWidgetClass
 	Encoder b0 3c 7f
