@@ -8,10 +8,9 @@ The Transport Actions are:
 * [[Record|Transport-Actions#record]]
 * [[CycleTimeline|Transport-Actions#cycletimeline]]
 * [[CycleTimeDisplayModes|Transport-Actions#cycletimedisplaymodes]]
-* [[MoveEditCursor|Transport-Actions#moveeditcursor]]
 * [[MCUTimeDisplay|Transport-Actions#mcutimedisplay]]
 * [[OSCTimeDisplay|Transport-Actions#osctimedisplay]]
-
+* [[MoveEditCursor|Transport-Actions#moveeditcursor]]
 
 ## Rewind
 Rewind moves the Reaper Edit/Play cursor. The Rewind action in CSI has a latching behavior where a single button press starts rewinding until you press stop. A second press of Rewind causes it to Rewind at a faster speed. 
