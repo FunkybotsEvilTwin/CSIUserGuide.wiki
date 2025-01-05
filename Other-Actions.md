@@ -17,6 +17,8 @@
 * [[MetronomeSecondaryVolume|Other Actions#metronome-actions]]
 * [[ToggleRestrictTextLength|Other Actions#togglerestricttextlength]]
 * [[ToggleUseLocalModifiers|Other Actions#toggleuselocalmodifiers]]
+* [[SetHoldTime|Other Actions#setholdtime]]
+* [[SetLatchTime|Other Actions#setlatchtime]]
 * [[CSINameDisplay|Other Actions#csinamedisplay-csiversiondisplay]]
 * [[CSIVersionDisplay|Other Actions#csinamedisplay-csiversiondisplay]]
 
@@ -224,19 +226,19 @@ Zone "VST: UAD Fairchild 660 (Universal Audio, Inc.)" "Fair660"
 ZoneEnd
 ``` 
 
-**Tip:** Another use-case is creating a "Help" SubZone that can be called to identify what each button and control does on a surface. To do this, first you would add a SubZone called "Help" in your BUttons.zon with an action to call it up as needed (in this case, the smpteBeats button). Thanks to Equitone for the use-case and the examples below!
+**Tip:** Another use-case is creating a "Help" SubZone that can be called to identify what each button and control does on a surface. To do this, first you would add a SubZone called "Help" in your Home.zon with an action to call it up as needed (in this case, the smpteBeats button). Thanks to Equitone for the use-case and the examples below!
 ```
-Zone "Buttons"
+Zone Home
     SubZones
-           "Help"
+      Help
     SubZonesEnd
 
-    smpteBeats                  GoSubZone "Help"
+    smpteBeats     GoSubZone Help
 ```
 
 Then you'd have the below Help.zon file (assuming you're using an MCU or X-Touch Universal surface) where each control has its function spoken to the user. As with all things CSI, you may need to customize or otherwise modify this zone to fit your particular mapping.
 ```
-Zone "Help"
+Zone Help
     OnZoneActivation                Speak "XTouch help : ON"
     smpteBeats                      Speak "XTouch Help : OFF"
     smpteBeats                      LeaveSubZone
@@ -413,40 +415,29 @@ ZoneEnd
 The following new actions were added for OSARA users in order to allow CSI to speak the FX Menu Name of a plugin (SpeakFXMenuName) in the menu, or the track send destination (SpeakTrackSendDestination), or the receive source (SpeakTrackReceiveSource). These can be assigned to widgets to trigger when these actions take place. Note: SpeakTrackSendDestination and SpeakTrackReceiveSource will include the track number when speaking.
 
 ```
-Zone "SelectedTrackFXMenu"
+Zone SelectedTrackFXMenu
     RecArm     SpeakFXMenuName
 ...
 ```
 
 ```
-Zone "SelectedTrackSend"
+Zone SelectedTrackSend
     RecArm     SpeakTrackSendDestination
 ...
 ```
 
 ```
-Zone "SelectedTrackReceive"
+Zone SelectedTrackReceive
     RecArm     SpeakTrackReceiveSource
-...
+
 ```
 
 ## Metronome Actions
-CSI has actions to control the volume of the Metronome's Primary beat, as well as the secondary beats, with display actions for each. This is useful if you wanted to create a "Metronome" SubZone to quickly set the volume of each from your Control surface.
+CSI has actions to control the volume of the Metronome's Primary beat, as well as the secondary beats, with display actions for each. This is useful if you wanted to create a Custom "Metronome" Zone to set the volume of each from your Control surface.
 
-Example: if we wanted to have a Metronome SubZone that we could activate by pressing the F3 button on our surface, we could add this to our Buttons zone.
+First, create your Metronome zone. **MetronomePrimaryVolume** and **MetronomePrimaryVolumeDisplay** are the actions to set the volume of the primary beat. **MetronomeSecondaryVolume** and **MetronomeSecondaryVolumeDisplay** are the actions to set the volume of the Secondary beat.
 ```
-Zone "Buttons"
-    SubZones
-       "Metronome"
-    SubZonesEnd
-
-     F3      GoSubZone "Metronome"
-ZoneEnd
-```
-
-**MetronomePrimaryVolume** and **MetronomePrimaryVolumeDisplay** are the actions to set the volume of the primary beat. **MetronomeSecondaryVolume** and **MetronomeSecondaryVolumeDisplay** are the actions to set the volume of the Secondary beat.
-```
-Zone "Metronome"
+Zone Metronome
     DisplayUpper1    FixedTextDisplay "Metro P"
     DisplayLower1    MetronomePrimaryVolumeDisplay   "P" // "P"rimary
     Fader1           MetronomePrimaryVolume
@@ -483,6 +474,30 @@ Zone "Metronome"
 ZoneEnd
 ```
 
+Next, define your Metronome zone in your GoZones.zon file. Note: the SelectedTrackNavigator is meant to provide CSI some context for this custom zone type.
+```
+Zone GoZones
+    SelectedTracks
+    SelectedTrackSend
+    SelectedTrackReceive
+    SelectedTrackFXMenu
+    MasterTrackFXMen
+    TrackSend
+    TrackReceive
+    TrackFXMenu
+    VCA
+    Folder
+    SelectedTrackTCPFX
+    Metronome SelectedTrackNavigator
+ZoneEnd
+```
+
+Lastly, we'd assign this custom Metronome GoZone to a button.
+```
+Zone Home
+        F8     GoZone Metronome
+```
+
 ## ToggleRestrictTextLength
 ToggleRestrictTextLength is designed to automatically truncate display text to a value you define after the action. For instance, if you have an MCU display that accommodates 7 characters on the screen, you can now instruct CSI to automatically truncate any track or FX parameter names to 7 characters. CSI. CSI will use some logic to strip out some characters to try to restrict the text length in a meaningful way. This action also works OSC surfaces.
 
@@ -515,6 +530,23 @@ Zone FXPrologue
 	Plugin              ClearFXSlot
 ZoneEnd
 ```
+
+## SetHoldTime
+The SetHoldTime action can be used to adjust how long it takes for an action to trigger when using the Hold modifier. You can define this on a per-surface basis, and OnInitialization as part of your home zone. Or even modify it on a per-zone basis if you ever need it to vary. The time is set in milliseconds.
+
+```
+Zone Home
+   OnInitialization SetHoldTime 500
+``` 
+
+## SetLatchTime
+The SetLatchTime action can be used to adjust how long it takes for an action to trigger when using the Latch modifier. You can define this on a per-surface basis, and OnInitialization as part of your home zone. Or even modify it on a per-zone basis if you ever need it to vary. The time is set in milliseconds.
+
+```
+Zone Home
+   OnInitialization SetLatchTime 200
+``` 
+
 
 ## CSINameDisplay, CSIVersionDisplay
 The **CSINameDisplay** and **CSIVersionDisplay** actions can be useful for troubleshooting. The former will show the acronym "CSI" on a display, and the latter will display the CSI major version number.
