@@ -151,11 +151,22 @@ ZoneEnd
 Similarly, Touch can be used in other .zon files/types, including fx.zon's!
 
 ## InvertFB 
-Up is down, down is up, on is off, and off is on. Example: Reaper EQ FX bypass On means control surface EQ Active light should be Off.
+InvertFB (Invert Feedback) is useful in instances where you want to improve the feedback behavior of actions that report their state the opposite of how you'd expect. Example: these SWS/S&M actions will light a button in CSI if there is no FX in one of the 8 slots assigned to the MCU function buttons. Using the InvertFB modifier, the lights are off if 1) the FX is bypassed, or 2) if the FX slot is empty. This is the opposite of how these actions report their feedback state by default.
 
-```` 
-InvertFB+SomeButton FXParam 16 "Bypass"
-```` 
+```
+Zone Home 
+
+// Function Buttons
+    InvertFB+F1                 Reaper _S&M_FXBYP1          // SWS/S&M: Toggle FX 1 bypass for selected tracks
+    InvertFB+Shift+F1           Reaper _S&M_FXBYPALL        // _S&M_FXBYPALL
+    InvertFB+F2                 Reaper _S&M_FXBYP2          // SWS/S&M: Toggle FX 2 bypass for selected tracks
+    InvertFB+F3                 Reaper _S&M_FXBYP3          // SWS/S&M: Toggle FX 3 bypass for selected tracks
+    InvertFB+F4                 Reaper _S&M_FXBYP4          // SWS/S&M: Toggle FX 4 bypass for selected tracks
+    InvertFB+F5                 Reaper _S&M_FXBYP5          // SWS/S&M: Toggle FX 5 bypass for selected tracks
+    InvertFB+F6                 Reaper _S&M_FXBYP6          // SWS/S&M: Toggle FX 6 bypass for selected tracks
+    InvertFB+F7                 Reaper _S&M_FXBYP7          // SWS/S&M: Toggle FX 7 bypass for selected tracks
+    InvertFB+F8                 Reaper _S&M_FXBYP8          // SWS/S&M: Toggle FX 8 bypass for selected tracks
+```
 
 ## Hold
 A one-second hold of a button will result in a different action. For instance, pressing the "Click" button toggles the metronome, but holding the Click button opens the metronome settings. **Important:** for the Hold modifier to work, your button/widget must transmit release messages (otherwise, CSI will not be able to decipher between a hold and a button press). 
