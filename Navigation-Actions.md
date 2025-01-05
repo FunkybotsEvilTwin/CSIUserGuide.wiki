@@ -104,8 +104,8 @@ Zone Marker
     Right                Reaper 40173   // Go to next marker or project end
     Left                 Reaper 40172   // Go to previous marker or project start
 
-    JogWheelRotaryCW     Reaper 40173   // Go to next marker or project end    
-    JogWheelRotaryCCW    Reaper 40172   // Go to previous marker or project start
+    Increase+Jogwheel    Reaper 40173   // Go to next marker or project end    
+    Decrease+Jogwheel    Reaper 40172   // Go to previous marker or project start
     
     Marker               LeaveSubZone
 ZoneEnd
