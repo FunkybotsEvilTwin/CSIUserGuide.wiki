@@ -1,6 +1,9 @@
-The Transport Actions are fairly simple, and as a result, I often use them as "proof of life" actions when I'm first setting up a new surface mapping. If I can get a button on a surface mapped to the Play action, then I know I've got most of the basic setup for the surface working properly and I can move on to doing more advanced things. 
+CSI's transport actions are used for controlling Reaper's transport and edit cursor.
+
+# Transport Actions
 
 The Transport Actions are:
+
 * [[Rewind|Transport-Actions#rewind]]
 * [[FastForward|Transport-Actions#fastforward]]
 * [[Play|Transport-Actions#play]]
@@ -13,19 +16,20 @@ The Transport Actions are:
 * [[MoveEditCursor|Transport-Actions#moveeditcursor]]
 
 ## Rewind
-Rewind moves the Reaper Edit/Play cursor. The Rewind action in CSI has a latching behavior where a single button press starts rewinding until you press stop. A second press of Rewind causes it to Rewind at a faster speed. 
+The `Rewind` action moves the Reaper Edit/Play cursor. It has a latching behavior where a single button press starts rewinding until you press `Stop`. A second press of `Rewind` increases the rewind speed.
+
 
 ```
-Zone "Buttons"
+Zone Home
    Rewind     Rewind
 ZoneEnd
 ```
 
 ## FastForward
-FastForward moves the Reaper Edit/Play cursor. The FastForward action in CSI has a latching behavior where a single button press starts fast-forwarding until you press stop. A second press of FastForward causes it to FastForward at a faster speed. 
+The `FastForward` action moves the Reaper Edit/Play cursor. It has a latching behavior where a single button press starts fast-forwarding until you press `Stop`. A second press of `FastForward` increases the fast-forward speed.
 
 ```
-Zone "Buttons"
+Zone Home
    FastForward     FastForward
 ZoneEnd
 ```
@@ -34,7 +38,7 @@ ZoneEnd
 Begins playback in Reaper.
 
 ```
-Zone "Buttons"
+Zone Home
     Play     Play
 ZoneEnd
 ```
@@ -43,7 +47,7 @@ ZoneEnd
 Stops playback in Reaper.
 
 ```
-Zone "Buttons"
+Zone Home
     Stop     Stop
 ZoneEnd
 ```
@@ -52,30 +56,37 @@ ZoneEnd
 Engages Reaper's "Toggle Repeat" (aka "Loop") mode.
 
 ```
-Zone "Buttons"
+Zone Home
     Cycle     CycleTimeline
 ZoneEnd
 ```
 
 ## CycleTimeDisplayModes
-When combined with MCUTimeDisplay or OSCTimeDisplay, CycleTimeDisplayModes will change the time display mode in Reaper and surface. This action cycles through the following 6 modes: 1) Minutes/Seconds, 2) Measures.Beats/Minutes:Seconds:Frames, 3) Measure.Beats, 4) Seconds, 5) Samples, 6) Hours:Minutes:Seconds:Frames
+When combined with MCUTimeDisplay or OSCTimeDisplay, `CycleTimeDisplayModes` changes the time display mode in Reaper and on the surface. This action cycles through six modes:
+1. Minutes/Seconds
+2. Measures.Beats/Minutes:Seconds:Frames
+3. Measure.Beats
+4. Seconds
+5. Samples
+6. Hours:Minutes:Seconds:Frames
+
 
 ```
     smpteBeats                  CycleTimeDisplayModes
 ```
 
 ## MCUTimeDisplay
-When paired with the appropriate FB_MCUTimeDisplay widget, the TimeDisplay action will display the time from Reaper, based on the time display mode.
+The `MCUTimeDisplay` action displays Reaper's time on a compatible surface. This is paired with an appropriate `FB_MCUTimeDisplay` widget.
 
-Then that would be paired with the below action in the .zon file.
 ```
     TimeDisplay                 MCUTimeDisplay
 ```
 
 ## OSCTimeDisplay
-Use OSCTimeDisplay for displaying Reaper's time, including the various modes, on an OSC surface. This is basically the OSC equivalent of MCUTimeDisplay.
+The `OSCTimeDisplay` action displays Reaper's time, including the various modes, on an OSC surface. This is the OSC equivalent of `MCUTimeDisplay`.
+
 ```
-Zone "Buttons"
+Zone Home
     TimeDisplay                 OSCTimeDisplay
 ZoneEnd
 ```
