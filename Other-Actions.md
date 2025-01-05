@@ -17,6 +17,7 @@
 * [[MetronomeSecondaryVolume|Other Actions#metronome-actions]]
 * [[ToggleRestrictTextLength|Other Actions#togglerestricttextlength]]
 * [[ToggleUseLocalModifiers|Other Actions#toggleuselocalmodifiers]]
+* [[ToggleUseLocalFXSlot|Other Actions#toggleuselocalfxslot]]
 * [[SetHoldTime|Other Actions#setholdtime]]
 * [[SetLatchTime|Other Actions#setlatchtime]]
 * [[CSINameDisplay|Other Actions#csinamedisplay-csiversiondisplay]]
@@ -529,6 +530,15 @@ Zone FXPrologue
 	OnZoneDeactivation  ToggleUseLocalModifiers
 	Plugin              ClearFXSlot
 ZoneEnd
+```
+
+## ToggleUseLocalFXSlot
+ToggleUseLocalFXSlot can be used in more advanced Broadcast/Listen setups where you want to broadcast your FXMenu, but may the GoFXSlot action to remain local to a given surface (effectively bypassing the Broadcast/Listen). 
+
+```
+Zome Home
+    OnInitialization    ToggleUseLocalFXSlot
+
 ```
 
 ## SetHoldTime
