@@ -119,7 +119,7 @@ ZoneEnd
 Here is an example of a typical SelectedTracksZone. Notice it's pretty much identical except we're redefining the banking actions that typically live in the home.zon.
 
 ```
-Zone "SelectedTracks"
+Zone SelectedTracks
 
     VUMeter|                     TrackOutputMeterMaxPeakLR
     DisplayUpper|                TrackNameDisplay
@@ -165,7 +165,7 @@ ZoneEnd
 In this SelectedTrackZone example, the track actions are hard-coded to the first channel.
 
 ```
-Zone "SelectedTrack"
+Zone SelectedTrack
      DisplayUpper1                  TrackNameDisplay
      Fader1Touch+DisplayLower1      TrackVolumeDisplay
      DisplayLower1                  TrackPanAutoLeftDisplay
@@ -199,7 +199,7 @@ ZoneEnd
 In a typical MCU-style device, the master track is simple a fader with no display, pan knob, or must/solo buttons. As a result, typical MasterTrack zones look like this.
 
 ```
-Zone "MasterTrack"
+Zone MasterTrack
     MasterFader TrackVolume
 ZoneEnd
 ```
@@ -276,7 +276,7 @@ ZoneEnd
 ## SoftTakeover14BitTrackVolume
 Same as SoftTakeover7BitTrackVolume, only designed for 14-bit MIDI faders/knobs.
 ```
-Zone "Track
+Zone Track
      Fader|      SoftTakeover14BitTrackVolume
 ZoneEnd
 ```
@@ -421,7 +421,7 @@ ZoneEnd
 
 In the below example, we've got a display widget called "MainDisplay" and want to assign the selected track's name to always appear on that widget. To do this, we can create a SelectedTrack.zon and simply add the following... 
 ```
-Zone "SelectedTrack"
+Zone SelectedTrack
      MainDisplay     TrackNameDisplay
 ZoneEnd
 ```
