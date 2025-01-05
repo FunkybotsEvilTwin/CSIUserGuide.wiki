@@ -92,7 +92,7 @@
 * [[FocusedFXParamNameDisplay|FX-Mapping-Actions#focusedfxparamnamedisplay-and-focusedfxparamvaluedisplay]]
 * [[FocusedFXParamValueDisplay|FX-Mapping-Actions#focusedfxparamnamedisplay-and-focusedfxparamvaluedisplay]]
 * [[ToggleEnableFocusedFXParamMapping|FX-Mapping-Actions#toggleenablefocusedfxparammapping-disablefocusedfxparammapping]]
-* [[DisableFocusedFXParamMappingFocusedFXParamMapping|FX-Mapping-Actions#toggleenablefocusedfxparammapping-disablefocusedfxparammapping]]
+* [[DisableFocusedFXParamMapping|FX-Mapping-Actions#toggleenablefocusedfxparammapping-disablefocusedfxparammapping]]
 * [[ToggleEnableFocusedFXMapping|FX-Mapping-Actions#toggleenablefocusedfxmapping-DisableFocusedFXMapping]]
 * [[DisableFocusedFXMapping|FX-Mapping-Actions#toggleenablefocusedfxmapping-DisableFocusedFXMapping]]
 * [[ToggleFXBypass|FX-Mapping-Actions#togglefxbypass]]
@@ -106,7 +106,7 @@
 * [[TCPFXParam|FX-Mapping-Actions#tcpfxparam-tcpfxparamvaluedisplay-tcpfxparamnamedisplay]]
 * [[TCPFXParamNameDisplay|FX-Mapping-Actions#tcpfxparam-tcpfxparamvaluedisplay-tcpfxparamnamedisplay]]
 * [[TCPFXParamValueDisplay|FX-Mapping-Actions#tcpfxparam-tcpfxparamvaluedisplay-tcpfxparamnamedisplay]]
-* [[JSFXParam|FX-Mapping-Actions#jsfxparam]] 
+* [[JSFXParam|FX-Mapping-Actions#jsfxparam]]
 
 ### Navigation
 * [[Bank|Navigation Actions#bank]]
