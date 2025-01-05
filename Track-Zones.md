@@ -60,7 +60,7 @@ For more details on zone activation, refer to the [[Zones|04-‐-Zones]] documen
 Here is a typical Track zone example.
 
 ```
-Zone "Track"
+Zone Track
 
     VUMeter|                     TrackOutputMeterMaxPeakLR
     DisplayUpper|                TrackNameDisplay
@@ -102,14 +102,14 @@ Some widgets (such as the "Select" buttons on the Faderport8 and Faderport16 or 
 
 Here is how that's handled on an X-Touch
 ```
-Zone "Track"
+Zone Track
     DisplayUpper|    TrackNameDisplay { Track }
 ```
 
 Here's an example of how to get the Select buttons to light up on the Presonus Faderport8/16 using CSI: 
 
 ```
-Zone "Track"
+Zone Track
     Select|     TrackUniqueSelect  { "Track" }
 ZoneEnd
 ```
@@ -252,7 +252,7 @@ The following CSI actions are available for controlling Reaper's track controls.
 ## TrackVolume, TrackVolumeDisplay
 TrackVolume is the most commonly used CSI action for controlling TrackVolume. Use this for surfaces with motorized faders or encoders. TrackVolumeDisplay will display the fader volume on your surface. The example shown below shows the syntax for TrackVolumeDisplay could be used with touch sensitive faders to only show the track volume when touching the faders (you could show the Pan level in that display the rest of the time).  
 ```
-Zone "Track"
+Zone Track
     Touch+DisplayLower|     TrackVolumeDisplay
     Fader|                        TrackVolume
 ZoneEnd
@@ -260,7 +260,7 @@ ZoneEnd
 
 If you only wanted to see the TrackVolume on the lower display at all times, you could just remove the Touch portion and have this.
 ```
-Zone "Track"
+Zone Track
     DisplayLower|     TrackVolumeDisplay
     Fader|            TrackVolume
 ZoneEnd
@@ -268,7 +268,7 @@ ZoneEnd
 ## SoftTakeover7BitTrackVolume
 If you are assigning TrackVolume to a 7-Bit MIDI fader or an absolute rotary [a knob with defined start and end positions] you can consider using CSI's SoftTakeover7BitTrackVolume in lieu of TrackVolume in order to avoid volume jumps when you move a fader. The "soft takeover" variant will only change the volume once the fader/knob's value passes through the current value in Reaper.
 ```
-Zone "Track"
+Zone Track
      Fader|      SoftTakeover7BitTrackVolume
 ZoneEnd
 ```
@@ -284,7 +284,7 @@ ZoneEnd
 ## TrackPanAutoLeft, TrackPanAutoRight, TrackPanAutoLeftDisplay, TrackPanAutoRightDisplay
 TrackPanAutoLeft will control TrackPan or TrackPanL (if using Dual Pans). TrackPanAutoRight will control TrackPanWidth or TrackPanR (if using Dual Pans). This adds considerable convenience in that you can use Stereo Balance Pans or Dual Pans even in the same Reaper project and control them in CSI without having to change zones. The one difference is that the WidgetMode for TrackPanAutoRight must be fixed (i.e. you can't use the Spread mode for PanWidth and Dot mode for PanR - you have to pick one). **Note:** in the below example, the [[ToggleChannel|Other Actions#togglechannel]] action is being used to flip between TrackPanAutoLeft and TrackPanAutoRight on the same widgets without changing zones.
 ```
-Zone "Track"
+Zone Track
     RotaryPush|                 ToggleChannel
 
     Rotary|                     TrackPanAutoLeft
@@ -302,7 +302,7 @@ ZoneEnd
 ## TrackPan, TrackPanDisplay
 Use TrackPan for controlling the TrackPan in Reaper. TrackPanDisplay will display the value of the TrackPan action on your surface.
 ```
-Zone "Track"
+Zone Track
      DisplayLower|      TrackPanDisplay
      Rotary|            TrackPan 0
 ZoneEnd
@@ -318,7 +318,7 @@ Now, notice the number after TrackPan...The numbers are for the LED ring display
 ## TrackPanWidth, TrackPanWidthDisplay
 TrackPanWidth is used for controlling the PanWidth control in Reaper. 
 ```
-Zone "Track"
+Zone Track
      Shift+DisplayLower|      TrackPanWidthDisplay
      Shift+Rotary|            TrackPanWidth 1
 ZoneEnd
@@ -327,7 +327,7 @@ ZoneEnd
 ## TrackPanL, TrackPanLeftDisplay
 TrackPanL controls the Left channel's pan position when using the Dual Pan option in Reaper. Note: there is a known limitation where automation is not written when using this CSI action.
 ```
-Zone "Track"
+Zone Track
      Alt+DisplayLower|     TrackPanLeftDisplay
      Alt+Rotary|           TrackPanL
 ZoneEnd
@@ -336,7 +336,7 @@ ZoneEnd
 ## TrackPanR, TrackPanRightDisplay
 TrackPanR controls the Right channel's pan position when using the Dual Pan option in Reaper. Note: there is a known limitation where automation is not written when using this CSI action.
 ```
-Zone "Track"
+Zone Track
      Control+DisplayLower|     TrackPanRightDisplay
      Control+Rotary|           TrackPanR
 ZoneEnd
@@ -345,7 +345,7 @@ ZoneEnd
 ## TrackSelect
 Use this action in a Track zone context to select one of the channels in Reaper.
 ```
-Zone "Track"
+Zone Track
      Select|     TrackSelect
 ZoneEnd
 ```
@@ -353,7 +353,7 @@ ZoneEnd
 ## TrackUniqueSelect
 This action works similar to TrackSelect, but will deselect any other previously selected tracks.
 ```
-Zone "Track"
+Zone Track
      Shift+Select|     TrackUniqueSelect
 ZoneEnd
 ```
@@ -362,7 +362,7 @@ ZoneEnd
 ## TrackRangeSelect
 Use this action to select the start and end of a range of tracks and have them all selected.
 ```
-Zone "Track"
+Zone Track
      Control+Select|     TrackRangeSelect
 ZoneEnd
 ```
@@ -370,7 +370,7 @@ ZoneEnd
 ## TrackSolo
 TrackSolo will toggle the Solo state of the track. This action provides feedback of the solo state to the surface.
 ```
-Zone "Track"
+Zone Track
      Solo|     TrackSolo
 ZoneEnd
 ```
@@ -378,7 +378,7 @@ ZoneEnd
 ## TrackMute
 TrackSolo will toggle the Solo state of the track. This action provides feedback of the mute state to the surface.
 ```
-Zone "Track"
+Zone Track
      Mute|     TrackMute
 ZoneEnd
 ```
@@ -386,7 +386,7 @@ ZoneEnd
 ## TrackRecordArm
 Use TrackRecordArm to toggle the "Armed" state of the track. This action provides feedback to the surface.
 ```
-Zone "Track"
+Zone Track
      RecordArm|     TrackRecordArm
 ZoneEnd
 ```
@@ -394,7 +394,7 @@ ZoneEnd
 ## TrackInvertPolarity, TrackInvertPolarityDisplay
 TrackInvertPolarity will invert the polarity of the track. This action provides feedback to the surface. In this example, because most surfaces do not have a dedicated button for this, I'm using the Control modifier combined with the RecordArm button to fire the action. There's also a corresponding TrackInvertPolarityDisplay action.
 ```
-Zone "Track"
+Zone Track
     Control+RecordArm|       TrackInvertPolarity         
     Control+DisplayLower|    TrackInvertPolarityDisplay
 ZoneEnd
@@ -404,7 +404,7 @@ ZoneEnd
 Use CycleTrackInputMonitor to cycle through the various input monitoring modes in Reaper. TrackInputMonitorDisplay is the corresponding display action allowing you to see the current mode.
 
 ```
-Zone "Track"
+Zone Track
 Option+Arm|             CycleTrackInputMonitor
 Option+DisplayLower|    TrackInputMonitorDisplay
 ```
@@ -414,7 +414,7 @@ Use TrackNameDisplay on a display widget to show the name of the track in questi
 
 Here's TrackNameDisplay used in a typical "Track" zone.
 ```
-Zone "Track"
+Zone Track
      DisplayUpper|     TrackNameDisplay
 ZoneEnd
 ```
@@ -429,7 +429,7 @@ ZoneEnd
 ## TrackNumberDisplay
 Use TrackNumberDisplay on a display widget to display the Reaper track # on your surface. In the below example, we've got a surface that has 4 display rows (FaderPort8/16, SCE-24 or an OSC device). The track number is being displayed on the second row of the display (DisplayUpperMiddle). 
 ```
-Zone "Track"
+Zone Track
     DisplayUpper|          TrackNameDisplay
     DisplayUpperMiddle|    TrackNumberDisplay
     DisplayLowerMiddle|    TrackPanDisplay
@@ -442,14 +442,14 @@ That's to [Navelpluisje](https://forum.cockos.com/member.php?u=139512) for contr
 ## TrackOutputMeter
 Use this action if your surface has two columns of meter LEDs (one for left and one for right channel). By default, CSI will display the left channel (0) on a mono meter.
 ```
-Zone "Track"
+Zone Track
      VUMeter|      TrackOutputMeter
 ZoneEnd
 ```
 
 If you have a surface where the meter has right and left channels, you would break those up into two widgets in your .mst and in your Track zone, append the channel number (0=Left, 1=Right) to the end of the TrackOutputMeter action as shown below.
 ```
-Zone "Track"
+Zone Track
      VUMeterLeft|      TrackOutputMeter 0
      VUMeterRight|     TrackOutputMeter 1
 ZoneEnd
@@ -459,7 +459,7 @@ If you have more than just left and right channels (e.g. surround) you can use T
 ## TrackOutputMeterAverageLR
 Use this action if your surface has a single column LED for metering and you want that meter to show the average of both the left and right channels.
 ```
-Zone "Track"
+Zone Track
      VUMeter|      TrackOutputMeterAverageLR
 ZoneEnd
 ```
@@ -467,7 +467,7 @@ ZoneEnd
 ## TrackOutputMeterMaxPeakLR
 Use this action if your surface has a single column LED for metering and you want that meter to show the highest peak value of both the left and right channels.
 ```
-Zone "Track"
+Zone Track
      VUMeter|      TrackOutputMeterMaxPeakLR
 ZoneEnd
 ```
@@ -475,7 +475,7 @@ ZoneEnd
 ## TrackRecordInputDisplay
 The TrackRecordInputDisplay option is meant to show you which input a given channel in a track or selected track zone is set to. Examples: Mno 1 = Mono 1, 1+2 = Stereo inputs 1 and 2, MD All = MIDI All, etc.
 ```
-Zone "Track"
+Zone Track
     Option+DisplayLower|     TrackRecordInputDisplay    
 ZoneEnd
 ```
@@ -484,7 +484,7 @@ ZoneEnd
 TrackVolumeDB can be used for any network-based (e.g. OSC) surfaces that would expect literal db values on a fader widget.
 
 ```
-Zone "Track"
+Zone Track
     Fader|     TrackVolumeDB
 ZoneEnd
 ```
@@ -493,7 +493,7 @@ ZoneEnd
 These actions are designed for surfaces where you may want to repurpose LED encoder rings to function as meters when audio is playing, or track volume displays when no audio is playing. TrackVolumeWithMeterAverageLR is an average meter, whereas TrackVolumeWithMeterMaxPeakLR is a peak meter. For this to work, the LED encoder rings must be defined as their own standalone widgets.
 
 ```
-Zone "Track"
+Zone Track
 
     LEDRingA| TrackVolumeWithMeterAverageLR
 
@@ -503,7 +503,7 @@ ZoneEnd
 or 
 
 ```
-Zone "Track"
+Zone Track
 
     LEDRingA| TrackVolumeWithMeterMaxPeakLR
 
@@ -514,7 +514,7 @@ ZoneEnd
 The TrackPanPercent, TrackPanWidthPercent, TrackPanLPercent, and TrackPanRPercent actions can be used for any network-based (e.g. OSC) surfaces that would expect literal pan percentage values.
 
 ```
-Zone "Track"
+Zone Track
     Fader|               TrackVolumeDB
     PanEncoder|          TrackPanPercent
     Shift+PanEncoder|    TrackPanWidthPercent
