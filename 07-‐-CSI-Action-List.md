@@ -1,16 +1,16 @@
 ## CSI Actions
 
 ### Transport and Timeline
-* [[Rewind|Transport Actions#rewind]]
-* [[FastForward|Transport Actions#fastforward]]
-* [[Play|Transport Actions#play]]
-* [[Stop|Transport Actions#stop]]
-* [[Record|Transport Actions#record]]
-* [[CycleTimeline|Transport Actions#cycletimeline]]
-* [[MCUTimeDisplay|Transport Actions#mcutimedisplay]]
-* [[OSCTimeDisplay|Transport Actions#osctimedisplay]]
-* [[CycleTimeDisplayModes|Transport Actions#cycletimedisplaymodes]]
-* [[MoveEditCursor|Transport Actions#moveeditcursor]]
+* [[Rewind|Transport-Actions#rewind]]
+* [[FastForward|Transport-Actions#fastforward]]
+* [[Play|Transport-Actions#play]]
+* [[Stop|Transport-Actions#stop]]
+* [[Record|Transport-Actions#record]]
+* [[CycleTimeline|Transport-Actions#cycletimeline]]
+* [[CycleTimeDisplayModes|Transport-Actions#cycletimedisplaymodes]]
+* [[MCUTimeDisplay|Transport-Actions#mcutimedisplay]]
+* [[OSCTimeDisplay|Transport-Actions#osctimedisplay]]
+* [[MoveEditCursor|Transport-Actions#moveeditcursor]]
 
 ### Tracks
 * [[TrackVolume|Track-Zones#trackvolume-trackvolumedisplay]]
