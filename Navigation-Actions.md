@@ -52,22 +52,22 @@ And here's the full list of supported Bank zones/types...
 ## GoHome, AllSurfacesGoHome
 Assign this action to a button to return to the Home Zone and effective reset your Control Surface. If your surface supports feedback, you will see a light engaged when the Home zone is active.
 ```
-Zone "Home"
+Zone Home
     GlobalView                  GoHome
 ZoneEnd
 ```
 
 If you would like all surfaces on your [[Page|03-‐-Setting-Up-Your-Control-Surfaces#pages]] to return home with a single CSI action, you can use the AllSurfacesGoHome action to return all Home at once.
 ```
-Zone "Home"
+Zone Home
     F1                           AllSurfacesGoHome
 ZoneEnd
 ```
 
 ## GoZone
-Use the GoZone action to activate Associated Zones in CSI such as Sends, Receives, FX Menus, etc. The syntax for this action is GoZone folowed by the Associated Zone name. Here is an example below for an MCU/X-Touch style Home zone. If your surface supports feedback, you will see a light engaged when the Associated Zone is active.
+Use the GoZone action to activate GoZones in CSI such as Sends, Receives, FX Menus, etc. The syntax for this action is GoZone folowed by the GoZone name. Here is an example below for an MCU/X-Touch style Home zone. If your surface supports feedback, you will see a light engaged when the Zone is active.
 ```
-Zone "Home"
+Zone Home
 
     Track                       GoHome
     Pan                         GoZone VCA
@@ -87,18 +87,18 @@ Zone "Home"
 ## GoSubZone, LeaveSubZone
 Use the GoSubZone action when you want to create custom SubZones to be called up on-demand. The SubZones need to be listed as SubZones within the surface definition. In the below example, we've got two SubZones, one for a "Marker" zone and another for a "Zoom" SubZone. The syntax to flag the included SubZones and the buttons to activate them would look like this...
 ```
-Zone "Home"
+Zone Home
     SubZones
-        "Marker"
-        "Zoom"
+        Marker
+        Zoom
     SubZonesEnd
-     Marker                             GoSubZone "Marker"
+     Marker                             GoSubZone Marker
      Zoom                               GoSubZone "Zoom"
 ```
 
 The SubZone itself would look like any other standalone .zon file. Also note that once we are in one of those custom SubZones, we need a way to exit the SubZone. You may want to use the same button you used to activate the SubZone in order for it to behave like a toggle. See the example below from the Marker SubZone.
 ```
-Zone "Marker"
+Zone Marker
     Up                   Reaper 40613   // Delete marker near cursor
     Down                 Reaper 40157   // Insert marker at current or edit position
     Right                Reaper 40173   // Go to next marker or project end
@@ -119,21 +119,21 @@ If using multiple [[Pages|03-‐-Setting-Up-Your-Control-Surfaces#pages]], the b
 On my Home page, I may want to utilize the "Channel" button on my surface to enter the Mix Page. 
 
 ````
-Zone "Home"
+Zone Home
         Channel         GoPage "Mix"  // Activates the Mix page
 ZoneEnd
 ````
 
 But in order to get back to the HomePage, I probably want to make sure I have the opposite happening when the Mix page is active. 
 ````
-Zone "Home"
+Zone Home
         Channel         GoPage "HomePage"  // Activates the Home page
 ZoneEnd
 ````
 
 You could also use the NextPage action to just cycle through the Pages in your CSI setup. In a two-page setup this would essentially be a toggle but if you had 3 or more pages it will cycle through them.
 ```
-Zone "Home"
+Zone Home
         Channel         NextPage  // Cycles through the list of pages
 ZoneEnd
 ```
@@ -146,7 +146,7 @@ MainDisplay     PageNameDisplay
 ## ToggleSynchPageBanking
 This action will toggle whether or not surface banking stays in sync when you change [[Pages|03-‐-Setting-Up-Your-Control-Surfaces#pages]] in CSI. Example: if your surface is banked to show channels 25 to 32 on your HomePage, then you switch to a second page, do you want to maintain the banking position? This is enabled by default. This action will toggle the behavior.
 ```
-Zone "Home"
+Zone Home
      F8     ToggleSynchPageBanking
 ZoneEnd
 ```
@@ -154,28 +154,20 @@ ZoneEnd
 ## ToggleScrollLink
 This action toggles the behavior where Reaper's MCP will follow CSI's banking and scroll in sync with the surface. **Note:** as of the August 5, 2022 CSI release, this defaults to Off (previously defaulted to On). 
 ```
-Zone "Home"
+Zone Home
      F7     ToggleScrollLink
 ZoneEnd
 ```
 
 if you want to have ToggleScrollLink default to "On", you could include it in your Home.zon along with an OnInitialization virtual widget as shown below. **Important note:** ToggleScrollLink is actually a "Page-level" action. So if you had included "OnInitialization ToggleScrollLink" in two surface zone files, or shared one zone folder between two devices, the action would actually fire twice thus not actually changing the state (changing it from it's default off state, to on, to off again). The current workaround would be to only include this action in one surface home.zon and not to share zone folders between two surfaces if you want ScrollLink enabled by default.
 ```
-Zone "Home"
+Zone Home
 	OnInitialization ToggleScrollLink
      	IncludedZones
-     	   	"Track"
-     	   	"SelectedTrack"
-		"MasterTrack"
+     	   	Track
+     	   	SelectedTrack
+		     MasterTrack
      	IncludedZonesEnd
-     	AssociatedZones
-     	   	"SelectedTrackFXMenu"
-     		"SelectedTrackSend"
-     		"SelectedTrackReceive"
-     		"TrackSend"
-     		"TrackReceive"	
-     	AssociatedZonesEnd
-		
 ZoneEnd
 ```
 
@@ -200,7 +192,7 @@ ZoneEnd
 ## ClearFocusedFX
 Use the ClearFocusedFX action if you're using FocusedFX and find that after unfocusing the FX, that your prior zone is not returning. Example: you're calling up FocusedFX from a Track zone, and after unfocusing the FX, you expect the track zone to return. You would use the ClearFocusedFX action to let CSI know that you're no longer in a FocusedFX state and restore the Track.zon.
 ```
-Zone "Home"
+Zone Home
      Alt+Plugin     ClearFocusedFX
 ZoneEnd
 ```
@@ -208,18 +200,18 @@ ZoneEnd
 ## ClearFocusedFXParam
 If you're calling a separate FocusedFXParam zone and want to clear it and return to the prior zone, you'd use the ClearFocusedFXParam action.
 ```
-Zone "FocusedFXParam"
-     Fader1                             FocusedFXParam
-     DisplayUpper1                      FocusedFXParamNameDisplay
-     DisplayLower1                      FocusedFXParamValueDisplay
-     F1                                 ClearFocusedFXParam
+Zone FocusedFXParam
+     Fader1           FocusedFXParam
+     DisplayUpper1    FocusedFXParamNameDisplay
+     DisplayLower1    FocusedFXParamValueDisplay
+     F1               ClearFocusedFXParam
 ZoneEnd
 ```
 
 ## ClearSelectedTrackFX
 If you're using a SelectedTrackFX setup, and need to clear that zone(s) and return to the prior setup, you would use the ClearSelectedTrackFX action.
 ```
-Zone "Home"
+Zone Home
      F8       ClearSelectedTrackFX
 ZoneEnd
 ```
