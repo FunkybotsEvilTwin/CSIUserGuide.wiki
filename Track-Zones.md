@@ -80,8 +80,8 @@ Zone "Track"
     RecordArm|                   TrackRecordArm
     Option+RecordArm|            CycleTrackAutoMode
     Option+DisplayLower|         TrackAutoModeDisplay
-    Alt+RecordArm|               TrackInvertPolarity
-    Alt+DisplayLower|            TrackInvertPolarityDisplay
+    Control+RecordArm|           TrackInvertPolarity
+    Control+DisplayLower|        TrackInvertPolarityDisplay
 					        
 					        
     Alt+Option+RotaryPush|       CycleTrackInputMonitor
@@ -139,8 +139,8 @@ Zone "SelectedTracks"
     RecordArm|                   TrackRecordArm
     Option+RecordArm|            CycleTrackAutoMode
     Option+DisplayLower|         TrackAutoModeDisplay
-    Alt+RecordArm|               TrackInvertPolarity
-    Alt+DisplayLower|            TrackInvertPolarityDisplay
+    Control+RecordArm|           TrackInvertPolarity
+    Control+DisplayLower|        TrackInvertPolarityDisplay
 					        
 					        
     Alt+Option+RotaryPush|       CycleTrackInputMonitor
@@ -224,7 +224,8 @@ The following CSI actions are available for controlling Reaper's track controls.
 * [[TrackSolo|Track-Zones#tracksolo]]
 * [[TrackMute|Track-Zones#trackmute]]
 * [[TrackRecordArm|Track-Zones#trackrecordarm]]
-* [[TrackInvertPolarity|Track-Zones#trackinvertpolarity]]
+* [[TrackInvertPolarity|Track-Zones#trackinvertpolarity-trackinvertpolaritydisplay]]
+* [[TrackInvertPolarityDisplay|Track-Zones#trackinvertpolarity-trackinvertpolaritydisplay]]
 * [[CycleTrackInputMonitor|Track-Zones#cycletrackinputmonitor-trackinputmonitordisplay]]
 * [[TrackInputMonitorDisplay|Track-Zones#cycletrackinputmonitor-trackinputmonitordisplay]]
 * [[TrackNameDisplay|Track-Zones#tracknamedisplay]]
@@ -241,6 +242,8 @@ The following CSI actions are available for controlling Reaper's track controls.
 * [[TrackOutputMeterMaxPeakLR|Track-Zones#trackoutputmetermaxpeaklr]]
 * [[TrackRecordInputDisplay|Track-Zones#trackrecordinputdisplay]]
 * [[TrackVolumeDB|Track-Zones#trackvolumedb]]
+* [[TrackVolumeWithMeterAverageLR|Track-Zones#trackvolumewithmeteraveragelr-trackvolumewithmetermaxpeaklr]]
+* [[TrackVolumeWithMeterMaxPeakLR|Track-Zones#trackvolumewithmeteraveragelr-trackvolumewithmetermaxpeaklr]]
 * [[TrackPanPercent|Track-Zones#trackpanpercent-trackpanwidthpercent-trackpanlpercent-trackpanrpercent]]
 * [[TrackPanWidthPercent|Track-Zones#trackpanpercent-trackpanwidthpercent-trackpanlpercent-trackpanrpercent]]
 * [[TrackPanLPercent|Track-Zones#trackpanpercent-trackpanwidthpercent-trackpanlpercent-trackpanrpercent]]
@@ -388,11 +391,12 @@ Zone "Track"
 ZoneEnd
 ```
 
-## TrackInvertPolarity
-TrackInvertPolarity will invert the polarity of the track. This action provides feedback to the surface. In this example, because most surfaces do not have a dedicated button for this, I'm using the Shift modifier combined with the RecordArm button to fire the action.
+## TrackInvertPolarity, TrackInvertPolarityDisplay
+TrackInvertPolarity will invert the polarity of the track. This action provides feedback to the surface. In this example, because most surfaces do not have a dedicated button for this, I'm using the Control modifier combined with the RecordArm button to fire the action. There's also a corresponding TrackInvertPolarityDisplay action.
 ```
 Zone "Track"
-     Shift+RecordArm|     TrackInvertPolarity
+    Control+RecordArm|       TrackInvertPolarity         
+    Control+DisplayLower|    TrackInvertPolarityDisplay
 ZoneEnd
 ```
 
@@ -482,6 +486,27 @@ TrackVolumeDB can be used for any network-based (e.g. OSC) surfaces that would e
 ```
 Zone "Track"
     Fader|     TrackVolumeDB
+ZoneEnd
+```
+
+## TrackVolumeWithMeterAverageLR, TrackVolumeWithMeterMaxPeakLR
+These actions are designed for surfaces where you may want to repurpose LED encoder rings to function as meters when audio is playing, or track volume displays when no audio is playing. TrackVolumeWithMeterAverageLR is an average meter, whereas TrackVolumeWithMeterMaxPeakLR is a peak meter. For this to work, the LED encoder rings must be defined as their own standalone widgets.
+
+```
+Zone "Track"
+
+    LEDRingA| TrackVolumeWithMeterAverageLR
+
+ZoneEnd
+```
+
+or 
+
+```
+Zone "Track"
+
+    LEDRingA| TrackVolumeWithMeterMaxPeakLR
+
 ZoneEnd
 ```
 
