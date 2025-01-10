@@ -117,7 +117,6 @@ Example: you have an MCU surface, and Reaper tracks 1-8 are currently mapped to 
 ````
 Zone Home
         Solo            ClearAllSolo
-ZoneEnd
 ````
 
 ## ToggleChannel
