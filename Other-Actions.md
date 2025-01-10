@@ -89,20 +89,20 @@ Use this if you want to have a supported display widget [Select buttons on Fader
 
 In the below example, FixedRGBColorDisplay is being used to set the colors of certain buttons when entering this custom "NavigatorPan" SubZone. In this case, when the zone is active, the Pan button will turn blue { 0 55 255 }, and the other navigation buttons on this surface (Channel, Scroll) will go dark { 0 5 20 }.
 ```
-Zone "NavigatorPan"
+Zone NavigatorPan
   Pan                   FixedRGBColorDisplay { 0 55 255 }
 
   Channel               FixedRGBColorDisplay { 0 5 20 }
   Channel               GoHome
-  Channel               GoSubZone "NavigatorChannel"
+  Channel               GoSubZone NavigatorChannel
 
   Scroll                FixedRGBColorDisplay { 0 5 20 }
   Scroll                GoHome
-  Scroll                GoSubZone "NavigatorScroll"
+  Scroll                GoSubZone NavigatorScroll
 
   Shift+Scroll          FixedRGBColorDisplay { 0 5 20 }
   Shift+Scroll          GoHome
-  Shift+Scroll          GoSubZone "NavigatorZoom"
+  Shift+Scroll          GoSubZone NavigatorZoom
 
   RotaryBigPush         Reaper _XENAKIOS_PANTRACKSCENTER // Xenakios/SWS: Pan selected tracks to center
   RotaryBig             TrackPan
@@ -115,7 +115,7 @@ ClearAllSolo is a CSI action designed to clear all solo'd tracks and also work w
 Example: you have an MCU surface, and Reaper tracks 1-8 are currently mapped to the surface's 8 faders, but you've got track 32 solo'd. When assigned to a widget capable of displaying two-state feedback, your surface will display a light indicating there is a solo'd track anywhere in your project. Pressing the button assigned to this action, will then clear any and all solo'd tracks.
 
 ````
-Zone "Home"
+Zone Home
         Solo            ClearAllSolo
 ZoneEnd
 ````
@@ -123,7 +123,7 @@ ZoneEnd
 ## ToggleChannel
 ToggleChannel allows you to define a widget, such as RotaryPush, to toggle functionality assigned to that action. Example: this allows you to toggle between TrackPanAutoLeft + TrackPanAutoLeftDisplay and TrackPanAutoRight + TrackPanAutoRightDisplay on the same channel on the same zone. To do this, first you would define "RotaryPush|" to the ToggleChannel action. Next, you would use Toggle+ as a modifier. 
 ```
-Zone "Track"
+Zone Track
     RotaryPush|                 ToggleChannel
 
     Rotary|                     TrackPanAutoLeft RingStyle=Dot
@@ -154,7 +154,7 @@ ZoneEnd
 ## SendMIDIMessage
 SendMIDIMessage allows you to send arbitrary MIDI message to any CSI device based on whatever conditions you'd like to setup. This is great for devices like the MIDIFighterTwister, the Launch Pads, and other MIDI surfaces that will change colors or functionality based on MIDI messages they receive. For example, I'm doing this in my Home.zon to turn on strobing and change colors of buttons on my MIDI Fighter Twister based on the playback and record states in Reaper.
 ```
-Zone "Home"
+Zone Home
 OnRecordStart SendMIDIMessage "B1 0F 50"     // Makes button B8 red on record start
 OnRecordStart SendMIDIMessage "B5 0F 04"     // Makes button B8 strobe on record start
 OnRecordStop  SendMIDIMessage "B1 0F 5F"     // Makes button B8 pink on record stop
@@ -174,7 +174,7 @@ ZoneEnd
 
 You can, of course, assign this to a button.
 ```
-Zone "Home"
+Zone Home
     SommeButton     SendMIDIMessage "B5 0E 04"     // Makes button B8 strobe on play start
 
 ```
@@ -189,7 +189,7 @@ SendOSCMessage is designed to send arbitrary OSC messages to the address specifi
 ## SetXTouchDisplayColors, RestoreXTouchDisplayColors
 SetXTouchDisplayColors and RestoreXTouchDisplayColors are highly specialized actions for the X-Touch Universal and X-Touch Extenders to set the colors of all displays at once. When combined with the new OnZoneActivation, OnZoneDeactivation virtual widgets, these allow you to set all of the surface displays to the same color when you enter a SelectedTrackFXMenu zone and restore the prior colors when you exit that Zone...
 ```
-Zone "SelectedTrackFXMenu"
+Zone SelectedTrackFXMenu
 	OnZoneActivation	SetXTouchDisplayColors Yellow
 	OnZoneDeactivation	RestoreXTouchDisplayColors
 ...
