@@ -47,9 +47,16 @@ The first-time setup includes creating a specific folder structure for CSI withi
 
 ### Steps
 
-1. Open your Reaper resource path in File Explorer (Windows) or Finder (Mac).
-2. Extract the `CSI` folder from the `.zip` file into your Reaper resource path.
-3. Verify the folder structure matches the example below:
+1. Open your Reaper resource path in File Explorer (Windows) or Finder (Mac).  
+   - To find the resource path in Reaper, go to `Options > Show REAPER resource path in explorer/finder`.  
+
+2. Extract the `CSI` folder from the `.zip` file into your Reaper resource path.  
+   - This will create a base folder named `CSI`.  
+
+3. Inside the `CSI` folder, ensure there is a `Surfaces` folder where individual sub-folders for your surfaces will reside.  
+
+4. Verify the folder structure matches the example below:  
+
 
 ### Example Directory Structure
 ```
