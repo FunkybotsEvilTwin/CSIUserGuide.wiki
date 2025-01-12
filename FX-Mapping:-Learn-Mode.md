@@ -38,6 +38,10 @@ Once you've established a link between a Widget and a FXParam, the `Edit` button
 
 ![CSI Learn Mode Edit window](https://i.imgur.com/hFYcxRh.png)
 
+---
+> **Tip:** On a surface with displays, if you are assigning two widgets from the same channel/cell, such as RotaryPush1 and Rotary1, CSI's Learn Mode will give the second widget mapped the displays. You can use this Edit window to modify or override these display assignments. 
+---
+
 In the Edit window, there is an additional `Params` button for more advanced parameter editing (e.g. changing the Deltas of an encoder, custom step sizes, limiting parameter ranges, etc.). An overview of these features can be found in the [[Encoder & Parameter Customization|Encoder-&-Paramater-Customization]] and [[Stepped Parameters and Toggles|Stepped-Parameters-and-Toggles]] pages.
 
 ![Learn Mode Param Options Screen Print](https://i.imgur.com/DvbvHrJ.png)
