@@ -112,7 +112,17 @@ ZoneEnd
 #SupportsColor
 ```
 
-After the ZoneEnd in the FXWidgetLayout, you must define the widgets you want to make available for Learn from your Surface.txt file. `#WidgetType` is used for adding Controls to Learn. `#DisplayRow` is used for adding displays (which can be reassigned in the Edit window). `#RingStyle` defines the available options for LED Encoder Rings. `#SupportsColor` indicates the surface has color support. There is a `#DisplayFont` option if your surface supports font sizes (like the example shown below). Additionally, where supported, default colors, RingStles, and even margins can be defined (the below example is from the SCE-24, not every surface would support these more advanced features). 
+After the `ZoneEnd` in the `FXWidgetLayout`, you must define the widgets you want to make available for Learn from your `Surface.txt` file. 
+
+- **`#WidgetType`**: Used to add surface controls to Learn.
+- **`#DisplayRow`**: Adds displays, which can be reassigned in the Edit window.
+- **`#RingStyle`**: Defines the available options for LED encoder rings.
+- **`#SupportsColor`**: Indicates if the surface has color support.
+- **`#DisplayFont`**: Specifies font size options if your surface supports them (example shown below).
+
+Additionally, where supported, you can define default colors, `RingStyles`, and even margins. The options defined in this section will dictate the choices displayed in the Learn Mode's "Edit" window. Note: not all surfaces will support advanced features like colors, fonts, and margins. 
+
+Below is an example configuration (from the SCE-24, illustrating advanced features):
 
 ```
 Zone FXWidgetLayout
