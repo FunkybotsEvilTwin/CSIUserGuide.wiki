@@ -15,6 +15,10 @@ In order to map instruments and effects in CSI, you, as the end-user, must creat
   **Mapping action**: `GoSelectedTrackFX`
   **Unmapping action**: `ClearSelectedTrackFX`
 
+- **SelectedTrackTCPFX**: Another method to map one or **multiple** FX on the same track by leveraging Reaper's TCP (Track Control Panel) FX macros. To use this, you first create TCP FX parameters within one or more Reaper tracks. Then, activate the `SelectedTrackTCPFX` zone to map those TCP FX parameters to your control surface. This approach is particularly useful if you want to have different mappings set up on different tracks.
+  **Mapping action**: `GoZone SelectedTrackTCPFX`
+
+
 **Tip**: You can combine activation methods on the same surface, using various mapping actions to switch between them. For example, you could toggle between TrackFXMenu and SelectedTrackFXMenu with one button and enable FocusedFXMapping with another.
 
 ---
@@ -283,6 +287,75 @@ This approach offers a powerful way to integrate multiple plugins and track cont
 
 By using `SelectedTrackFX` in this way, you ensure that your control surface always reflects the settings for the selected track in Reaper, making it a versatile solution for consistent and intuitive hardware integration.
 
+## SelectedTrackTCPFX
+
+The `SelectedTrackTCPFX` zone acts as a template that dictates the mapping of Reaper's Track Control Panel FX (TCPFX). These are essentially macro actions in Reaper. With the `SelectedTrackTCPFX` zone active, you can create custom mappings across multiple FX on the selected track, which can vary from track to track.
+
+### Setting Up the SelectedTrackTCPFX Zone
+To configure this, you need to define a `SelectedTrackTCPFX` zone. This zone will specify how the TCPFX parameters are mapped to your control surface.
+```
+Zone SelectedTrackTCPFX
+
+     DisplayUpper1       TCPFXParamNameDisplay 0
+     DisplayLower1       TCPFXParamValueDisplay 0
+     Rotary1             TCPFXParam 0
+
+     DisplayUpper2       TCPFXParamNameDisplay 1
+     DisplayLower2       TCPFXParamValueDisplay 1
+     Rotary2             TCPFXParam 1
+
+     DisplayUpper3       TCPFXParamNameDisplay 2
+     DisplayLower3       TCPFXParamValueDisplay 2
+     Rotary3             TCPFXParam 2
+
+     DisplayUpper4       TCPFXParamNameDisplay 3
+     DisplayLower4       TCPFXParamValueDisplay 3
+     Rotary4             TCPFXParam 3
+
+     DisplayUpper5       TCPFXParamNameDisplay 4
+     DisplayLower5       TCPFXParamValueDisplay 4
+     Rotary5             TCPFXParam 4
+
+     DisplayUpper6       TCPFXParamNameDisplay 5
+     DisplayLower6       TCPFXParamValueDisplay 5
+     Rotary6             TCPFXParam 5
+
+     DisplayUpper7       TCPFXParamNameDisplay 6
+     DisplayLower7       TCPFXParamValueDisplay 6
+     Rotary7             TCPFXParam 6
+
+     DisplayUpper8       TCPFXParamNameDisplay 7
+     DisplayLower8       TCPFXParamValueDisplay 7
+     Rotary8             TCPFXParam 7
+
+ZoneEnd
+```
+
+### Adding to GoZones
+Once the `SelectedTrackTCPFX` zone is defined, include it in the `GoZones` zone.
+```
+Zone GoZones
+    SelectedTracks
+    SelectedTrackSend
+    SelectedTrackReceive
+    SelectedTrackFXMenu
+    MasterTrackFXMen
+    TrackSend
+    TrackReceive
+    TrackFXMenu
+    VCA
+    Folder
+    SelectedTrackTCPFX
+ZoneEnd
+```
+
+### Activating the SelectedTrackTCPFX Zone
+Finally, a way to activate the zone.
+```
+Zone Home
+   Inputs    GoZone SelectedTrackTCPFX
+```
+
 ---
 
 ## Unmapping FX Zones
@@ -291,11 +364,13 @@ Now that you've got your `FX zone` activated, what is the right way to unmap or 
 
 * **FocusedFX**: Simply unfocus the FX in question in Reaper. If you'd like to turn off the `FocusedFXMapping`, use `ToggleEnableFocusedFXMapping` or `DisableFocusedFXMapping`.
 
-* **TrackFXMenu**: Unmapping actions are either `GoAssociatedZone TrackFXMenu` [to toggle] or `GoHome` depending on whether you are trying to return to the FX menu or trying to return to the Home zone.
+* **TrackFXMenu**: Unmapping actions are either `GoZone TrackFXMenu` [to toggle] or `GoHome` depending on whether you are trying to return to the FX menu or trying to return to the Home zone.
 
-* **SelectedTrackFXMenu**: Unmapping actions are either `GoAssociatedZone SelectedTrackFXMenu` [to toggle] or `GoHome` depending on whether you are trying to return to the FX menu or trying to return to the Home zone.
+* **SelectedTrackFXMenu**: Unmapping actions are either `GoZone SelectedTrackFXMenu` [to toggle] or `GoHome` depending on whether you are trying to return to the FX menu or trying to return to the Home zone.
 
 * **SelectedTrackFX**: Select another track or use `ClearSelectedTrackFX`.
+
+* **SelectedTrackTCPFX**: Unmapping actions are either `GoZone SelectedTrackTCPFX` [to toggle] or `GoHome`.
 
 This section outlines the basic methods to unmap or deactivate your FX zones once you've finished working with them. Use the appropriate method based on the context of what you want to return to (FX menu, Home zone, or another track selection).
 
