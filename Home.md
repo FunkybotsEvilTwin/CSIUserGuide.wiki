@@ -31,6 +31,7 @@ PC (64 bit) and Mac systems(Catalina or later, including Apple Silicon) are supp
   * [[FX Mapping: Learn Mode|FX-Mapping:-Learn-Mode]]
   * [[FX Mapping: Manual|FX-Mapping:-Manual]]
   * [[FX Zone Activation Methods|FX-Zone-Activation-(FocusedFX,-TrackFXMenu,-SelectedTrackFXMenu,-SelectedTrackFX)]]
+  * [[FX Mapping Actions|FX-Mapping-Actions]]
 * [[06 ‐ Surface.txt Files: Defining Control Surface Capabilities|06-‐-Surface.txt-Files]]
   * [[Message Generators]]
   * [[Feedback Processors]]
