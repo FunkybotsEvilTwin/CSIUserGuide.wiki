@@ -17,6 +17,8 @@ Each plugin requires its own unique `.zon` file, which should be placed inside y
 
 More details on using the Learn feature and activating FX Zones are provided in their respective sections.
 
+---
+
 ## Breaking Down an FX Zone
 
 Let’s begin by reviewing a simple `fx.zon` file and breaking it down into its component parts, then working backwards to explain how we got there. In this example, I’m using the UAD Teletronix LA-2A Silver plugin, mapped to the widgets on an MCU/X-Touch Universal-style device. This example may look complex at first, but it’s straightforward when examined line by line.
@@ -140,6 +142,7 @@ The final thing I want to call out in this FX.zon is that I've used NoAction for
      DisplayLower6       NoAction
 ```
 
+---
 
 ## FX SubZones  
 FX Sub Zones are helpful when you need to map plugins with more parameters than your surface can accommodate or when the plugin has multiple FX types or modes you'd like to organize into different zones. This is also useful for instruments, allowing you to separate controls for filters, oscillators, envelopes, LFOs, etc. The possibilities are endless.  
