@@ -17,7 +17,7 @@ In order to map instruments and effects in CSI, you, as the end-user, must creat
   **Mapping action**: `GoSelectedTrackFX`
   **Unmapping action**: `ClearSelectedTrackFX`
 
-- **SelectedTrackTCPFX**: Another method to map one or **multiple** FX on the same track by leveraging Reaper's TCP (Track Control Panel) FX macros.  You'd first create TCP FX parameters within one or more Reaper tracks, then activate the SelectedTrackTCPFX zone to map those TCP FX to your surface. This approach is particularly useful if you want to have different mappings set up on different tracks.
+- **SelectedTrackTCPFX**: Another method to map one or **multiple** FX on the same track by leveraging Reaper's TCP (Track Control Panel) FX macros.  First, create TCP FX parameters within one or more Reaper tracks. Once you've set up the parameters, select the desired track and activate the SelectedTrackTCPFX zone to map those TCP FX parameters to your control surface. This approach is particularly useful if you want to have different mappings set up on different tracks.
   **Mapping action**: `GoZone SelectedTrackTCPFX`
 
 
