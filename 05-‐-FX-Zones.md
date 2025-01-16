@@ -5,6 +5,10 @@ CSI allows users to create custom FX and instrument mappings that work across on
 - In a surface [[Zone|04-‐-Zones]], widgets are mapped to actions within Reaper itself.  
 - In an FX Zone, widgets are mapped to parameters of an FX plugin (e.g., VST, VSTi, VST3, VST3i, AU, AUi, CLAP, JSFX, etc.).  
 
+---
+> **Tip:** While the above plugin types are supported, VST3 and VST consistently work best with CSI. If you're having issues mapping a plugin in your preferred format, trying the same plugin in another format often resolves the problem.
+---
+
 There are two main methods for creating FX Zones:  
 1. Using CSI's **[[Learn|FX-Mapping:-Learn-Mode]]** feature.  
 2. Manually creating and editing **fx.zon** files in a text editor. See [[FX Mapping: Manual|FX-Mapping:-Manual]]  
