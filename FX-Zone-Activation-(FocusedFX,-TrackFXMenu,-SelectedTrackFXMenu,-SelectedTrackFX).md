@@ -1,9 +1,11 @@
-## Overview: Four Different Activation Methods 
+## Overview: Different FX Zone Activation Methods 
 
 In order to map instruments and effects in CSI, you, as the end-user, must create some [[FX Zones|05-‐-FX-Zones]]. Once you’ve created some `FX zone` files, the next step is determining how to activate those FX zones. CSI offers four methods for activating FX zones:
 
-- **FocusedFX**: Opening the GUI in Reaper causes the plugin to map on your surface. This mode is enabled by default.  
+- **FocusedFX**: When you open a plugin's GUI in Reaper, the plugin automatically maps to your control surface. This mode is enabled by default, allowing seamless interaction with the currently focused FX. 
   **Mapping action**: `ToggleEnableFocusedFXMapping`
+
+  Additionally, there is a `FocusedFXParam` action in CSI that enables you to map the last-touched (or "focused") FX parameter to a surface control. This cannot map multiple FX parameters simultaneously. See [[FocusedFXParam|FX-Mapping-Actions#focusedfxparam]] for more details.
 
 - **TrackFXMenu**: Select the plugin you want to activate from a menu on your control surface. TrackFXMenu displays the FX slots vertically. For example, an 8-fader surface will show FX Slot 1 on Track 1, FX Slot 1 on Track 2, and so on. Use vertical banking to navigate slots.  
   **Mapping actions**: `GoZone TrackFXMenu` to activate the zone, `GoFXSlot` to activate the FX mapping.
