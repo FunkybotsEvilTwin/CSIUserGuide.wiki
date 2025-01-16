@@ -25,7 +25,7 @@ Once configured properly (more on that further below), the high-level process is
 
 ![CSI Learn Mode Link Button screen print](https://i.imgur.com/TTVJ5lU.png)
 
-6. Repeat steps 2 thru 5 as needed for additional parameters
+6. Repeat steps 3 thru 5 as needed for additional parameters
 7. Once complete, press `Save`
 
 That's literally it! You should now be able to go in and activate and use your newly created fx.zon like any other. 
