@@ -163,7 +163,7 @@ To create FX Sub Zones, you’ll need these key elements:
 4. **GoSubZone actions in all files:**  
    - Each .zon file must include GoSubZone actions to allow switching between zones.  
 
-#### FX SubZone Example  
+### FX SubZone Example  
 In this example, **Limiter 6 GE** from Tokyo Dawn Labs is mapped across three zones:  
 
 - The primary zone contains Compressor controls.  
