@@ -81,7 +81,8 @@ ZoneEnd
 * **TrackSend**- Used for controlling the same Send slot across multiple channels.
 * **TrackReceive**- Used for controlling the same Receive slot across multiple channels.
 * **SelectedTrackFX**- This AssociatedZone does not need to be defined in the AssociatedZone list in the Home zone. It works to enable any FX on the selected track you have a mapping for and relies on the fx.zon.
-* **LearnFocusedFX**- Used to enter the Learn Mode for FX.
+* **Folder**- Used to map folder tracks to the surface.
+* **VCA**- Used to map VCA tracks to the surface.
 * **Custom** - Users can create custom zones.
 
 ## Home Zone, IncludedZones
