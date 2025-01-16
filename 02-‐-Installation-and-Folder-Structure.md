@@ -90,7 +90,7 @@ CSI/
 ```
 ---
 
-> **Tip:** Ensure no folder names contain spaces or special characters other than underscores (`_`).
+> **Tip:** Ensure folder names do **not** contain spaces or special characters other than underscores (`_`).
 
 ---
 
