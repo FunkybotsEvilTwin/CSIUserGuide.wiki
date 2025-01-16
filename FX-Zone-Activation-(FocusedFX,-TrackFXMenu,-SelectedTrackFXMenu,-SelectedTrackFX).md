@@ -287,6 +287,8 @@ This approach offers a powerful way to integrate multiple plugins and track cont
 
 By using `SelectedTrackFX` in this way, you ensure that your control surface always reflects the settings for the selected track in Reaper, making it a versatile solution for consistent and intuitive hardware integration.
 
+---
+
 ## SelectedTrackTCPFX
 
 The `SelectedTrackTCPFX` zone acts as a template that dictates the mapping of Reaper's Track Control Panel FX (TCPFX). These are essentially macro actions in Reaper. With the `SelectedTrackTCPFX` zone active, you can create custom mappings across multiple FX on the selected track, which can vary from track to track.
