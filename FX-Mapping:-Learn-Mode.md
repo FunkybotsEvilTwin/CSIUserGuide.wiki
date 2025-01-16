@@ -19,6 +19,10 @@ Once configured properly (more on that further below), the high-level process is
 4. Move an FXParam in Reaper with your mouse
 5. Press the `Link` button (once linked, this changes to an `Unlink` button which can sever the connection)
 
+---
+> **Tip:** On some plugins, changing one parameter (e.g., Tempo Sync) may cause the focus to shift to an unwanted parameter (e.g., Rate). To work around this, press the **UI** button in Reaper's plugin window to temporarily toggle the GUI off. This can make it easier to focus on the correct parameter.
+---
+
 ![CSI Learn Mode Link Button screen print](https://i.imgur.com/TTVJ5lU.png)
 
 6. Repeat steps 2 thru 5 as needed for additional parameters
