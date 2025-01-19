@@ -62,7 +62,7 @@ When you add or edit an OSC surface, the window below appears.
 
 ## Pages
 
-In CSI, a Page is the highest hierarchy level, with each Page containing one or more surfaces. Each surface has an `.mst` (for MIDI/MCU) or `.ost` (for OSC) file that describes the surface properties and a zone folder defining its functionality in Reaper.
+In CSI, a Page is the highest hierarchy level, with each Page containing one or more surfaces. You must have at least one page (HomePage or Home), but can define multiple pages. 
 
 ### Why Use Pages?
 - Enable/disable different surfaces depending on tasks.
@@ -71,7 +71,7 @@ In CSI, a Page is the highest hierarchy level, with each Page containing one or 
 
 **Important Notes:**
 - The current Page is saved within your Reaper project. Example: If you save a project with CSI on your "MixPage," CSI will reopen on the "MixPage" instead of the default "HomePage."
-- CSI includes a default Page called "HomePage." If missing, create a "HomePage" for consistency.
+- CSI includes a default Page called "HomePage." If missing, create a "HomePage" or "Home" page.
 
 ### Page Buttons
 - **Add** - Creates a new Page. At least one Page is required.
@@ -91,7 +91,7 @@ In CSI, a Page is the highest hierarchy level, with each Page containing one or 
 
 ## Assignments
 
-The **Assignments** section assigns surfaces to Pages and selects which `.mst` and `.zon` files they will use.
+The **Assignments** section assigns surfaces to Pages and selects which surface folders they will use.
 
 ### Assignment Buttons
 - **Add** - Adds a new surface to the selected Page.
@@ -190,7 +190,7 @@ SurfaceType=OSC SurfaceName=MFTwister_iPad SurfaceChannelCount=8 ReceiveOnPort=8
 
 This is telling CSI that there is an OSC surface that the user has named "MFTwister_iPad", the channel count is 8, that receives on port 8008, transmits to port 9009, and that iPad has an IP Address of 192.168.1.168.
 
-Next, each Page in CSI is defined, with the surfaces, .mst file, and zone folder that will be used for each page.
+Next, each Page in CSI is defined, with the surface, zone, and FX zone folders that will be used.
 ```
 PageName=Home PageFollowsMCP=Yes SynchPages=No ScrollLink=Yes ScrollSynch=Yes
 	Surface=X_Touch_One SurfaceFolder=X_Touch_One ZoneFolder=X_Touch_One FXZoneFolder=X_Touch_One StartChannel=0
