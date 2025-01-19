@@ -2,21 +2,21 @@
 
 This page explains how to use the CSI Control Surface Settings screen within Reaper. This screen is where you will configure your MIDI and OSC devices for use within CSI, as well as set up device preferences and advanced Broadcast/Listen options.
 
+### Quick Navigation
+- [[Surfaces|03-‐-Setting-Up-Your-Control-Surfaces#surfaces]] 
+- [[Pages|03-‐-Setting-Up-Your-Control-Surfaces#pages]] 
+- [[Assignments|03-‐-Setting-Up-Your-Control-Surfaces#assignments]] 
+- [[Advanced Settings (Broadcast and Listen)|03-‐-Setting-Up-Your-Control-Surfaces#advanced-settings-broadcast-and-listen]] 
+- [[CSI.ini|03-‐-Setting-Up-Your-Control-Surfaces#csiini]] 
+
 ## Accessing the CSI Control Surface Settings
 
 1. Open Reaper.
 2. Navigate to **Preferences > Control/OSC/Web**.
-3. If you've already set up CSI, you should see an option for **Control Surface Integrator**. Highlight this row. If you have not set up CSI, please see the [[Installation and Folder Structure|02--Installation-and-Folder-Structure]] page first.
+3. If you've already set up CSI, you should see an option for **Control Surface Integrator**. Highlight this row. If you have not set up CSI, please see the [[Installation and Folder Structure|02-‐-Installation-and-Folder Structure]] page first.
 4. Click the **Edit** button. The window below should appear (Note: your surface setup may differ).
 
 ![CSI Preferences Screen](https://i.imgur.com/Uq4IsIm.png)
-
-### Quick Navigation
-- [[Surfaces|03--Setting-Up-Your-Control-Surfaces#surfaces]] 
-- [[Pages|03--Setting-Up-Your-Control-Surfaces#pages]] 
-- [[Assignments|03--Setting-Up-Your-Control-Surfaces#assignments]] 
-- [[Advanced Settings (Broadcast and Listen)|03--Setting-Up-Your-Control-Surfaces#advanced-settings-broadcast-and-listen]] 
-- [[CSI.ini|03--Setting-Up-Your-Control-Surfaces#csiini]] 
 
 ---
 
