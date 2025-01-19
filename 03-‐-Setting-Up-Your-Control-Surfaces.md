@@ -147,37 +147,38 @@ All of the Page, Surface, Assignment, and Broadcast/Listen settings are ultimate
 
 Below is an example CSI.ini.
 ```
-Version 3.0
+Version=7.0
 
-MidiSurface "X-Touch" 25 26 
-MidiSurface "X-TouchOne" 7 9 
-MidiSurface "MFTwister" 6 8 
-OSCSurface "iPad" 8008 9008 192.168.1.160
-OSCSurface "Desktop" 8011 9011 192.168.1.152
-OSCSurface "iPhone" 9009 8009 192.168.1.153
+SurfaceType=MIDI SurfaceName=X_Touch_One SurfaceChannelCount=1 MidiInput=7 MidiOutput=9 MIDISurfaceRefreshRate=15 MaxMIDIMesssagesPerRun=200 
+SurfaceType=MIDI SurfaceName=X_Touch SurfaceChannelCount=8 MidiInput=25 MidiOutput=26 MIDISurfaceRefreshRate=15 MaxMIDIMesssagesPerRun=200 
+SurfaceType=MIDI SurfaceName=MFTwister SurfaceChannelCount=8 MidiInput=6 MidiOutput=8 MIDISurfaceRefreshRate=15 MaxMIDIMesssagesPerRun=200 
+SurfaceType=OSC SurfaceName=MFTwister_iPad SurfaceChannelCount=8 ReceiveOnPort=8008 TransmitToPort=9009 TransmitToIPAddress=192.168.1.168 MaxPacketsPerRun=0 
 
-Page "HomePage" UseScrollLink
-	"X-Touch" 8 0 "X-Touch.mst" "X-Touch" "X-Touch" 
-	"X-TouchOne" 1 0 "X-Touch_One.mst" "X-TouchOne" "X-TouchOne" 
-	"MFTwister" 8 0 "MIDIFighterTwisterEncoder.mst" "FXTwister_MFT" "FXTwisterFXZones" 
-	"iPad" 8 0 "FXTwister.ost" "FXTwister_iPAD" "FXTwisterFXZones" 
-	"Desktop" 8 0 "FXTwister.ost" "FXTwister_Desktop" "FXTwisterFXZones" 
-	"iPhone" 1 0 "CSIPhoneRemote.ost" "CSIPhoneRemote" "CSIPhoneRemote" 
+PageName=Home PageFollowsMCP=Yes SynchPages=No ScrollLink=Yes ScrollSynch=Yes
+	Surface=X_Touch_One SurfaceFolder=X_Touch_One ZoneFolder=X_Touch_One FXZoneFolder=X_Touch_One StartChannel=0
+	Surface=X_Touch SurfaceFolder=X_Touch ZoneFolder=X_Touch FXZoneFolder=X_Touch StartChannel=0
+	Surface=MFTwister SurfaceFolder=FXTwister_MFT ZoneFolder=FXTwister_MFT FXZoneFolder=FXTwister_MFT StartChannel=0
+	Surface=MFTwister_iPad SurfaceFolder=FXTwister_iPAD ZoneFolder=FXTwister_MFT FXZoneFolder=FXTwister_MFT StartChannel=0
 
-	Broadcaster "MFTwister"
-		Listener "MFTwister" "GoHome FocusedFX Learn AutoMap FXMenu "
-		Listener "iPad" "GoHome FocusedFX Learn AutoMap FXMenu "
-		Listener "Desktop" "GoHome FocusedFX Learn AutoMap FXMenu "
+	Broadcaster=MFTwister
+	Listener=MFTwister GoHome=Yes SelectedTrackSends=No SelectedTrackReceives=No FXMenu=Yes Modifiers=No SelectedTrackFX=Yes 
+	Listener=MFTwister_iPad GoHome=Yes SelectedTrackSends=No SelectedTrackReceives=No FXMenu=Yes Modifiers=No SelectedTrackFX=Yes 
 
-	Broadcaster "iPad"
-		Listener "MFTwister" "GoHome FocusedFX Learn AutoMap FXMenu "
-		Listener "iPad" "GoHome Learn AutoMap "
-		Listener "Desktop" "GoHome Learn AutoMap "
+	Broadcaster=MFTwister_iPad
+	Listener=MFTwister_iPad GoHome=Yes SelectedTrackSends=No SelectedTrackReceives=No FXMenu=Yes Modifiers=No SelectedTrackFX=Yes 
+	Listener=MFTwister GoHome=Yes SelectedTrackSends=No SelectedTrackReceives=No FXMenu=Yes Modifiers=No SelectedTrackFX=Yes 
 
-	Broadcaster "Desktop"
-		Listener "MFTwister" "GoHome FocusedFX Learn AutoMap FXMenu "
-		Listener "iPad" "GoHome Learn AutoMap "
-		Listener "Desktop" "GoHome Learn AutoMap "
+	Broadcaster=X_Touch_One
+	Listener=MFTwister GoHome=Yes SelectedTrackSends=No SelectedTrackReceives=No FXMenu=No Modifiers=No SelectedTrackFX=No 
+	Listener=MFTwister_iPad GoHome=Yes SelectedTrackSends=No SelectedTrackReceives=No FXMenu=No Modifiers=No SelectedTrackFX=No 
+	Listener=X_Touch_One GoHome=Yes SelectedTrackSends=Yes SelectedTrackReceives=Yes FXMenu=Yes Modifiers=No SelectedTrackFX=Yes 
+	Listener=X_Touch GoHome=Yes SelectedTrackSends=No SelectedTrackReceives=No FXMenu=No Modifiers=No SelectedTrackFX=No 
+
+	Broadcaster=X_Touch
+	Listener=MFTwister GoHome=Yes SelectedTrackSends=No SelectedTrackReceives=No FXMenu=No Modifiers=No SelectedTrackFX=No 
+	Listener=MFTwister_iPad GoHome=Yes SelectedTrackSends=No SelectedTrackReceives=No FXMenu=No Modifiers=No SelectedTrackFX=No 
+	Listener=X_Touch GoHome=Yes SelectedTrackSends=Yes SelectedTrackReceives=Yes FXMenu=Yes Modifiers=No SelectedTrackFX=Yes 
+	Listener=X_Touch_One GoHome=Yes SelectedTrackSends=No SelectedTrackReceives=No FXMenu=No Modifiers=No SelectedTrackFX=No 
 
 ```
 
@@ -185,79 +186,59 @@ The CSI version number is included in the first row. If missing, CSI will throw 
 
 Next, you see...
 ```
-MidiSurface "X-Touch" 12 11 
+SurfaceType=MIDI SurfaceName=X_Touch_One SurfaceChannelCount=1 MidiInput=7 MidiOutput=9 MIDISurfaceRefreshRate=15 MaxMIDIMesssagesPerRun=200 
 ```
 
-This tells CSI that the user has configured a MIDI surface, named this device "X-Touch", and that device uses MIDI port 12 for incoming messages and MIDI port 11 for outbound messages.
+This tells CSI that the user has configured a MIDI surface, named this device "X-TouchOne", it's got a channel count of 1, that device uses MIDI in port 7 for incoming messages and MIDI out port 9 for outbound messages, a surface refresh rate of 15hz, and 200 Max MIDI messages per run. All of the data we configured in the MIDI device setup above.
 
 There's also an OSC device in this setup.
 ```
-OSCSurface "iPad" 8008 9008 192.168.1.160
+SurfaceType=OSC SurfaceName=MFTwister_iPad SurfaceChannelCount=8 ReceiveOnPort=8008 TransmitToPort=9009 TransmitToIPAddress=192.168.1.168 MaxPacketsPerRun=0 
 ```
 
-This is telling CSI that there is an OSC surface that the user has named "iPad Pro", and that receives on port 8000, transmits to port 9000, and that iPad Pro has an IP Address of 10.0.0.146.
+This is telling CSI that there is an OSC surface that the user has named "MFTwister_iPad", the channel count is 8, that receives on port 8008, transmits to port 9009, and that iPad has an IP Address of 192.168.1.168.
 
 Next, each Page in CSI is defined, with the surfaces, .mst file, and zone folder that will be used for each page.
 ```
-Page "HomePage" 
-"X-Touch" 8 0 "X-Touch.mst" "X-Touch" "X-Touch" 
-"MFTwister" 8 0 "MIDIFighterTwisterEncoder.mst" "FXTwister_MFT" "FXTwisterFXZones" 
-"iPad" 8 0 "FXTwister.ost" "FXTwister_iPAD" "FXTwisterFXZones" 
+PageName=Home PageFollowsMCP=Yes SynchPages=No ScrollLink=Yes ScrollSynch=Yes
+	Surface=X_Touch_One SurfaceFolder=X_Touch_One ZoneFolder=X_Touch_One FXZoneFolder=X_Touch_One StartChannel=0
+	Surface=X_Touch SurfaceFolder=X_Touch ZoneFolder=X_Touch FXZoneFolder=X_Touch StartChannel=0
+	Surface=MFTwister SurfaceFolder=FXTwister_MFT ZoneFolder=FXTwister_MFT FXZoneFolder=FXTwister_MFT StartChannel=0
+	Surface=MFTwister_iPad SurfaceFolder=FXTwister_iPAD ZoneFolder=FXTwister_MFT FXZoneFolder=FXTwister_MFT StartChannel=0
 ```
 
 ```
-Page "HomePage"
+PageName=Home PageFollowsMCP=Yes SynchPages=No ScrollLink=Yes ScrollSynch=Yes
 ```
-...is the name of the page.
+The page name is "Home", visibility follows the MCP, we're not syncing pages, scroll link is enabled, and scroll synchronization is enabled.
 
 ```
-"X-Touch" 8 0 "X-Touch.mst" "X-Touch" "X-Touch" 
-"MFTwister" 8 0 "MIDIFighterTwisterEncoder.mst" "FXTwister_MFT" "FXTwisterFXZones" 
-"iPad" 8 0 "FXTwister.ost" "FXTwister_iPAD" "FXTwisterFXZones" 
+	Surface=X_Touch_One SurfaceFolder=X_Touch_One ZoneFolder=X_Touch_One FXZoneFolder=X_Touch_One StartChannel=0
 ```
 
-This says the X-Touch surface gets included in the HomePage, has 8 channels, a channel offset of 0, and uses the X-Touch.mst and "X-Touch" zone folder. The MFTwister and iPad definitions follow the same format but you'll notice they use a shared FXZone folder called "FXTwisterFXZones"
+This says the X-Touch One surface gets included in the Home Page and uses the X_Touch_One folder for the Surface, Zone, and FX Zone folders. And it starts on channel 0.
 
-If you had multiple pages defined, they would follow this same format as shown here...
-```
-Version 3.0
-
-MidiSurface "XTouchOne" 7 9
-MidiSurface "MFTwister" 6 8 
-OSCSurface "iPad Pro" 8003 9003 10.0.0.146 
-
-Page "HomePage" 
-"XTouchOne" 1 0 "X-Touch_One.mst" "X-Touch_One_SelectedTrack"
-"MFTwister" 8 0 "MIDIFighterTwisterEncoder.mst" "FXTwisterMenu"
-"iPad Pro" 8 0 "FXTwister.ost" "FXTwisterMenu"
-
-Page "FocusedFXPage" 
-"XTouchOne" 1 0 "X-Touch_One.mst" "X-Touch_One_SelectedTrack"
-"MFTwister" 8 0 "MIDIFighterTwisterEncoder.mst" "FXTwisterFocusedFX"
-"iPad Pro" 8 0 "FXTwister.ost" "FXTwisterFocusedFX"
-```
+If you had multiple pages defined, they would follow this same format and simply repeat.
 
 Broadcasters and Listeners are also defined in the csi.ini as shown below. Each Broadcaster is it's own group, as shown in the top line. Immediately below this, are the listeners that belong to that Broadcast group and which of the checkbox items they are listening to.
 ```
-	Broadcaster "MFTwister"
-		Listener "MFTwister" "GoHome FocusedFX Learn AutoMap FXMenu "
-		Listener "iPad" "GoHome FocusedFX Learn AutoMap FXMenu "
-		Listener "Desktop" "GoHome FocusedFX Learn AutoMap FXMenu "
+	Broadcaster=MFTwister
+	Listener=MFTwister GoHome=Yes SelectedTrackSends=No SelectedTrackReceives=No FXMenu=Yes Modifiers=No SelectedTrackFX=Yes 
+	Listener=MFTwister_iPad GoHome=Yes SelectedTrackSends=No SelectedTrackReceives=No FXMenu=Yes Modifiers=No SelectedTrackFX=Yes 
 
-	Broadcaster "iPad"
-		Listener "MFTwister" "GoHome FocusedFX Learn AutoMap FXMenu "
-		Listener "iPad" "GoHome Learn AutoMap "
-		Listener "Desktop" "GoHome Learn AutoMap "
+	Broadcaster=MFTwister_iPad
+	Listener=MFTwister_iPad GoHome=Yes SelectedTrackSends=No SelectedTrackReceives=No FXMenu=Yes Modifiers=No SelectedTrackFX=Yes 
+	Listener=MFTwister GoHome=Yes SelectedTrackSends=No SelectedTrackReceives=No FXMenu=Yes Modifiers=No SelectedTrackFX=Yes 
 
-	Broadcaster "Desktop"
-		Listener "MFTwister" "GoHome FocusedFX Learn AutoMap FXMenu "
-		Listener "iPad" "GoHome Learn AutoMap "
-		Listener "Desktop" "GoHome Learn AutoMap "
+	Broadcaster=X_Touch_One
+	Listener=MFTwister GoHome=Yes SelectedTrackSends=No SelectedTrackReceives=No FXMenu=No Modifiers=No SelectedTrackFX=No 
+	Listener=MFTwister_iPad GoHome=Yes SelectedTrackSends=No SelectedTrackReceives=No FXMenu=No Modifiers=No SelectedTrackFX=No 
+	Listener=X_Touch_One GoHome=Yes SelectedTrackSends=Yes SelectedTrackReceives=Yes FXMenu=Yes Modifiers=No SelectedTrackFX=Yes 
+	Listener=X_Touch GoHome=Yes SelectedTrackSends=No SelectedTrackReceives=No FXMenu=No Modifiers=No SelectedTrackFX=No 
 
+	Broadcaster=X_Touch
+	Listener=MFTwister GoHome=Yes SelectedTrackSends=No SelectedTrackReceives=No FXMenu=No Modifiers=No SelectedTrackFX=No 
+	Listener=MFTwister_iPad GoHome=Yes SelectedTrackSends=No SelectedTrackReceives=No FXMenu=No Modifiers=No SelectedTrackFX=No 
+	Listener=X_Touch GoHome=Yes SelectedTrackSends=Yes SelectedTrackReceives=Yes FXMenu=Yes Modifiers=No SelectedTrackFX=Yes 
+	Listener=X_Touch_One GoHome=Yes SelectedTrackSends=No SelectedTrackReceives=No FXMenu=No Modifiers=No SelectedTrackFX=No 
 ```
-
-Lastly, the Page Options will appear in the csi.ini as...
-
-* **FollowTCP** - By default CSI follows the track visibility of Reaper's MCP view. Use Follow TCP to override the default functionality.
-* **UseScrollLink** - This turns on scroll linking between the surface and Reaper (Reaper follows CSI). The default is off.
-* **NoSynchPages** - With this disabled, each page will have independent banking. The default is on.
