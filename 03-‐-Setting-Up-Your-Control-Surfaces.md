@@ -82,7 +82,7 @@ In CSI, a Page is the highest hierarchy level, with each Page containing one or 
 
 ### Page Settings
 - **Page Name** - Name of the Page.
-- **CSI Follows Track Manager Show/Hide** - Set MCP or TCP visibility tracking.
+- **CSI Follows Track Manager Show/Hide** - Set CSI to follow Reaper's Mixer Control Panel (MCP) or Track Control Panel (TCP) track visibility.
 - **Bank with Other Surfaces** - Enable to apply banking across all Pages.
 - **Ensure Selected Track Visible in Both CSI and Reaper** - Ensures track visibility synchronization between CSI and Reaper.
 - **Surface and Reaper Mixer Scroll Together** - Synchronizes scrolling between CSI and Reaper.
