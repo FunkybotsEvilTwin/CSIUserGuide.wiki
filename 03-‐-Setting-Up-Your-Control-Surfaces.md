@@ -1,3 +1,5 @@
+**PAGE UNDER CONSTRUCTION FOR CSI V7**
+
 This page will explain how to use the CSI Control Surface Settings screen within Reaper. This screen is where you will configure your MIDI and OSC devices for use within CSI, as well as setting up some device preferences and advanced Broadcast/Listen options.
 
 This page can be accessed via the following steps:
@@ -15,6 +17,8 @@ Use the links below to jump to a specific topic on this page.
 * [[Assignments|Control Surface Settings#assignments]] 
 * [[Advanced Settings (Broadcast and Listen)|Control Surface Settings#advanced-settings-broadcast-and-listen]] 
 * [[CSI.ini|Control Surface Settings#csiini]]
+
+---
 
 ## Surfaces
 The **Surfaces** section on the left is where you will add MIDI and OSC surfaces to your CSI setup. This is where you will define the MIDI ports, and/or OSC IP address and ports. Before adding any surfaces, be sure to have at least one Page under the Pages section.
@@ -51,6 +55,8 @@ When you Add or Edit an OSC surface, the below window will appear.
 
 If you have a problem with two-way communication between CSI and your OSC device, ensure that you've got the IP address set correctly in both CSI and the OSC device and you've got your send/receive ports setup correctly on both as well. If everything is setup correctly, you may need to try different receive and send ports on both devices.
 
+---
+
 ## Pages
 In CSI, a Page is the highest level of the hierarchy - with each Page containing one or more surfaces, and each surface having an .mst (if MIDI/MCU) or .ost (if OSC) file which describes the surface properties as well as a zone folder defining what exactly that surface will do in Reaper. CSI requires that at least one page exist (called "HomePage" by default) before surfaces can be added. 
 
@@ -86,6 +92,8 @@ See [[Installation|Installation-and-Setup]] for instructions on how to setup a s
 
 The last thing needed for Pages to work are the required [[Navigation Actions|Navigation-Actions#gopage-nextpage-pagenamedisplay]] on your surface to change between Pages in CSI.
 
+---
+
 ## Assignments
 The **Assignments** section of the **Control Surface Settings** window is where you select which surface will appear on each Page, and which set of .mst and .zon files they will use on that Page. 
 
@@ -100,6 +108,8 @@ When you Add a new surface to the selected Page via the Assignment section, the 
 * **Surface Selector** - select from the available surfaces using this dropdown.
 * **Channel Offset** - when using multiple surfaces, this value is used to allow CSI to span more than one surface. For a single surface setup, or a setup where you don't want CSI to span multiple surfaces, keep this value at 0. In a setup such as an MCU and an Extender, the surface on the left would have a Channel Start Position of 0, while the surface to the right have a value of 8.
 * **Zone Selector** - select the Surface folder with the zones for this device
+
+---
 
 ## Advanced Settings (Broadcast and Listen)
 The **Advanced** button on the Control Surface Settings screen contains features for dictating how multiple surfaces talk to each other and behave within CSI. Each surface can be set to "Broadcast" specific commands to other surfaces, and each surface can be set to listen to some or all of those broadcasted commands. 
@@ -125,6 +135,8 @@ Clicking the Advanced button opens the below window:
 * **ModSquad** - used to create Modifer groups between one or more surfaces
 
 If you wanted two or more surfaces to mirror each other and act as a single unit, you would need to add all surfaces as broadcasters AND listeners, making sure they were all listening to the same checkbox items from the list above. 
+
+---
 
 ## CSI.ini
 All of the Page, Surface, Assignment, and Broadcast/Listen settings are ultimately stored in a file called csi.ini stored within the CSI sub-folder inside the Reaper Resource Path. The CSI.ini gets created when you setup CSI for the first time and shouldn't require direct user editing, however, if you want to understand how the csi.ini works, or need to troubleshoot, read on! 
