@@ -105,7 +105,7 @@ When you add a surface, the window below appears.
 
 - **Surface Selector** - Dropdown to select available surfaces.
 - **Channel Offset** - Adjust for multi-surface setups (e.g., MCU + Extender).
-- **Zone Selector** - Assign a Zone folder for the surface.
+- **Surface Folder Selector** - Assigns the surface folder to be used within the page.
 
 ---
 
