@@ -1,133 +1,125 @@
-**PAGE UNDER CONSTRUCTION FOR CSI V7**
+# CSI Control Surface Settings
 
-This page will explain how to use the CSI Control Surface Settings screen within Reaper. This screen is where you will configure your MIDI and OSC devices for use within CSI, as well as setting up some device preferences and advanced Broadcast/Listen options.
+This page explains how to use the CSI Control Surface Settings screen within Reaper. This screen is where you will configure your MIDI and OSC devices for use within CSI, as well as set up device preferences and advanced Broadcast/Listen options.
 
-This page can be accessed via the following steps:
+## Accessing the CSI Control Surface Settings
 
-1. Open Reaper
-2. Go to **Preferences>Control/OSC/web**
-3. If you've already setup CSI, you should see an option for **Control Surface Integrator**, highlight this row. If you have not setup CSI, please see the [[Installation and Folder Structure|02-‐-Installation-and-Folder Structure]] page first.
-4. Click the **Edit** button. The below window should appear (Note: your surface setup will differ).
+1. Open Reaper.
+2. Navigate to **Preferences > Control/OSC/Web**.
+3. If you've already set up CSI, you should see an option for **Control Surface Integrator**. Highlight this row. If you have not set up CSI, please see the [[Installation and Folder Structure|02--Installation-and-Folder-Structure]] page first.
+4. Click the **Edit** button. The window below should appear (Note: your surface setup may differ).
 
-![CSI Preferences Screen Print](https://i.imgur.com/Uq4IsIm.png)
+![CSI Preferences Screen](https://i.imgur.com/Uq4IsIm.png)
 
-Use the links below to jump to a specific topic on this page.
-* [[Surfaces|03-‐-Setting-Up-Your-Control-Surfaces#surfaces]] 
-* [[Pages|03-‐-Setting-Up-Your-Control-Surfaces#pages]] 
-* [[Assignments|03-‐-Setting-Up-Your-Control-Surfaces#assignments]] 
-* [[Advanced Settings (Broadcast and Listen)|03-‐-Setting-Up-Your-Control-Surfaces#advanced-settings-broadcast-and-listen]] 
-* [[CSI.ini|03-‐-Setting-Up-Your-Control-Surfaces#csiini]]
+### Quick Navigation
+- [[Surfaces|03--Setting-Up-Your-Control-Surfaces#surfaces]] 
+- [[Pages|03--Setting-Up-Your-Control-Surfaces#pages]] 
+- [[Assignments|03--Setting-Up-Your-Control-Surfaces#assignments]] 
+- [[Advanced Settings (Broadcast and Listen)|03--Setting-Up-Your-Control-Surfaces#advanced-settings-broadcast-and-listen]] 
+- [[CSI.ini|03--Setting-Up-Your-Control-Surfaces#csiini]] 
 
 ---
 
 ## Surfaces
-The **Surfaces** section on the left is where you will add MIDI and OSC surfaces to your CSI setup. This is where you will define the MIDI ports, and/or OSC IP address and ports. Before adding any surfaces, be sure to have at least one Page under the Pages section.
 
-* **Add MIDI** - click this button to add a MIDI or MCU surface.
-* **Add OSC** - click this button to add an OSC device (can be a phone, tablet, or even the local PC)
-* **Edit** - With a surface selected, click Edit to make changes to the surface
-* **Remove** - With a surface selected, click Remove to remove the surface from CSI
+The **Surfaces** section on the left is where you add MIDI and OSC surfaces to your CSI setup. This is where you define the MIDI ports and/or OSC IP address and ports. Before adding any surfaces, ensure you have at least one Page under the Pages section.
+
+### Surface Buttons
+- **Add MIDI** - Adds a MIDI or MCU surface.
+- **Add OSC** - Adds an OSC device (e.g., a phone, tablet, or the local PC).
+- **Edit** - Edits the selected surface.
+- **Remove** - Removes the selected surface.
 
 ### MIDI Surface Settings
-When you Add or Edit a MIDI surface, the below window will appear. Note: in order for CSI to access your device's MIDI ports, the device's in and out ports must be disabled in Reaper's **Preferences>MIDI Devices**.
+When you add or edit a MIDI surface, the window below appears.  
+*Note: To enable CSI access to your device's MIDI ports, the device's input and output ports must be disabled in Reaper's **Preferences > MIDI Devices**.*
 
-![Add MIDI Device Screen Print](https://i.imgur.com/Rih0CP2.png)
+![Add MIDI Device Screen](https://i.imgur.com/Rih0CP2.png)
 
-* **Name** - enter a name for your MIDI device as you want it to appear within CSI.
-* **MIDI In** - select the MIDI in port for your device.
-* **MIDI Out** - select the MIDI out port for your device.
-* **Number of Channels** - sets the number of channels that exist on the surface
-* **Display Refresh Rate** - controls the refresh rate of the surface in Hz (default is 15Hz)
-* **Max Messages Per Run** - adjust this setting if MIDI messages are getting dropped (default is 200)
+- **Name** - Name for your MIDI device as it will appear in CSI.
+- **MIDI In** - MIDI input port for your device.
+- **MIDI Out** - MIDI output port for your device.
+- **Number of Channels** - Number of channels on the surface.
+- **Display Refresh Rate** - Surface refresh rate in Hz (default: 15 Hz).
+- **Max Messages Per Run** - Adjust if MIDI messages are dropped (default: 200).
 
 ### OSC Surface Settings
-When you Add or Edit an OSC surface, the below window will appear.
+When you add or edit an OSC surface, the window below appears.
 
-![Add OSC Device Screen print](https://i.imgur.com/rD1IwJq.png)
+![Add OSC Device Screen](https://i.imgur.com/rD1IwJq.png)
 
-* **Name** - enter a name for your MIDI device as you want it to appear within CSI.
-* **Type** - select between a generic OSC device or the Behringer X32
-* **Number of Channels** - enter the number of channels on your OSC device
-* **Remote device IP** - enter the IP address for your OSC device. This can be a phone, tablet, or even the local PC's IP address in the case of running TouchOSC on the same laptop or PC as Reaper.
-* **CSI receives on port** - enter the port number that CSI should be listening for OSC messages on. This must match the port number that the OSC surface is sending on.
-* **CSI sends on port** - enter the port number that CSI should be sending OSC messages to. This must match the port number that the OSC surface is receiving on.
-* **Maximum Packets** - keep it at the default value of 0. If you begin to experience dropped OSC messages, experiment with different settings (e.g. 10, 80, 200). 
+- **Name** - Name for your OSC device as it will appear in CSI.
+- **Type** - Select between a generic OSC device or the Behringer X32.
+- **Number of Channels** - Number of channels on your OSC device.
+- **Remote Device IP** - IP address for your OSC device (e.g., phone, tablet, or local PC running TouchOSC).
+- **CSI Receives on Port** - Port number CSI listens to for OSC messages. Must match the sending port of the OSC device.
+- **CSI Sends on Port** - Port number CSI sends OSC messages to. Must match the receiving port of the OSC device.
+- **Maximum Packets** - Default: 0. Adjust to troubleshoot dropped OSC messages (e.g., 10, 80, 200).
 
-If you have a problem with two-way communication between CSI and your OSC device, ensure that you've got the IP address set correctly in both CSI and the OSC device and you've got your send/receive ports setup correctly on both as well. If everything is setup correctly, you may need to try different receive and send ports on both devices.
-
----
-> **Note:** Setting up or making changes to an OSC device requires a full restart of Reaper. The "Refresh all surfaces" action is not enough to refresh OSC setup changes.
----
+> **Note:** Setting up or changing an OSC device requires a full restart of Reaper. The "Refresh all surfaces" action does not refresh OSC setup changes.
 
 ---
 
 ## Pages
-In CSI, a Page is the highest level of the hierarchy - with each Page containing one or more surfaces, and each surface having an .mst (if MIDI/MCU) or .ost (if OSC) file which describes the surface properties as well as a zone folder defining what exactly that surface will do in Reaper. CSI requires that at least one page exist (called "HomePage" by default) before surfaces can be added. 
 
-But CSI also allows you to create multiple Pages, with each Page containing the configuration information for whatever Surfaces and Actions you want CSI to recognize. Only one Page can be active in Reaper at any time, but you can switch between Pages easily and instantaneously similar to activating a zone. 
+In CSI, a Page is the highest hierarchy level, with each Page containing one or more surfaces. Each surface has an `.mst` (for MIDI/MCU) or `.ost` (for OSC) file that describes the surface properties and a zone folder defining its functionality in Reaper.
 
-Pages allow you to have....
+### Why Use Pages?
+- Enable/disable different surfaces depending on tasks.
+- Assign different actions or zone folders per Page.
+- Define surface capabilities uniquely for each Page.
 
-* Different surfaces enabled/disabled depending on what you're doing - i.e. different surfaces enabled on each Page
-* Different actions assigned to your surface depending on what your doing - i.e. different zone folders for one or more surfaces on each Page
-* Surface capabilities defined differently on each page - i.e. different .mst and/or files for one or more on each Page
+**Important Notes:**
+- The current Page is saved within your Reaper project. Example: If you save a project with CSI on your "MixPage," CSI will reopen on the "MixPage" instead of the default "HomePage."
+- CSI includes a default Page called "HomePage." If missing, create a "HomePage" for consistency.
 
-**Note:** The current Page is saved within your Reaper project. Example: if you save a project while CSI is on your "MixPage", upon reopening said project, CSI will start out on your "MixPage" instead of the default "HomePage".
+### Page Buttons
+- **Add** - Creates a new Page. At least one Page is required.
+- **Edit** - Edits settings for the selected Page.
+- **Remove** - Removes the selected Page.
 
-* **Add** - click this button to add a new page. You are required to have at least one page in CSI, typically a Homepage.
-* **Edit** - click this button to edit the Page settings (more on these below) for the selected page
-* **Remove** - with a Page selected, click Remove to remove the page from CSI
+![CSI Settings Add Page](https://i.imgur.com/sTeeYJ3.png)
 
 ### Page Settings
-Clicking the Add or Edit buttons, opens the page settings dialog.
-![CSI Settings Add Page Image](https://i.imgur.com/sTeeYJ3.png)
-
-* **Page Name** - this is where you would edit the name of the page
-* **CSI Follows Track Manager Show/Hide** - select MCP if you want CSI to follow the track visibility based on Reaper's Mixer Control Panel (MCP). Select TCP if you want CSI to follow the track visibility of the Track Control Panel (TCP)
-* **Bank with Other Surfaces** - check this box if you'd like banking to impact all pages. 
-* **Ensure Selected Track Visible in Both CSI and Reaper** - this option will keep the selected track visible on both the surface and Reaper. Leaving this unchecked, the CSI will not automatically bank your surface to the selected track.
-* **Surface and Reaper Mixer Scroll Together** - If you would like Reaper and your Control Surface to scroll together, select this option. However, it's important to note that if there are more tracks visible on screen than you have surface channels for, you may not be able to bank your surface to all tracks. For this reason, I'd suggest keeping this off by default.
-
-CSI's included support files should already have a page called "HomePage" created for you to make first-time setup easy. If not there, as a best practice, your first page should be called "HomePage" (if anything just for consistency). Any pages you create beyond that can be named whatever you'd like.
-
-Now you can begin adding surfaces (Add MIDI or Add OSC buttons) and selecting which .mst/.osc and Zone folder each Page will utilize. Remember: you can use completely different .mst files and/or Zone folders for each Page, completely changing how each surface will work on each Page. 
-
-See [[Installation|Installation-and-Setup]] for instructions on how to setup a surface.
-
-The last thing needed for Pages to work are the required [[Navigation Actions|Navigation-Actions#gopage-nextpage-pagenamedisplay]] on your surface to change between Pages in CSI.
+- **Page Name** - Name of the Page.
+- **CSI Follows Track Manager Show/Hide** - Set MCP or TCP visibility tracking.
+- **Bank with Other Surfaces** - Enable to apply banking across all Pages.
+- **Ensure Selected Track Visible in Both CSI and Reaper** - Ensures track visibility synchronization between CSI and Reaper.
+- **Surface and Reaper Mixer Scroll Together** - Synchronizes scrolling between CSI and Reaper.
 
 ---
 
 ## Assignments
-The **Assignments** section of the **Control Surface Settings** window is where you select which surface will appear on each Page, and which set of .mst and .zon files they will use on that Page. 
 
-* **Add** - click this button to add a new surface to the selected Page.
-* **Edit** - with a surface selected, click this button to Edit that surface.
-* **Remove** - with a surface selected, click this button to Edit that surface.
+The **Assignments** section assigns surfaces to Pages and selects which `.mst` and `.zon` files they will use.
 
-### Surface Assignment Screen
-When you Add a new surface to the selected Page via the Assignment section, the below window will appear.
-![CSI Surface Assignment Page Image](https://i.imgur.com/fIpr3E6.png)
+### Assignment Buttons
+- **Add** - Adds a new surface to the selected Page.
+- **Edit** - Edits the selected surface.
+- **Remove** - Removes the selected surface.
 
-* **Surface Selector** - select from the available surfaces using this dropdown.
-* **Channel Offset** - when using multiple surfaces, this value is used to allow CSI to span more than one surface. For a single surface setup, or a setup where you don't want CSI to span multiple surfaces, keep this value at 0. In a setup such as an MCU and an Extender, the surface on the left would have a Channel Start Position of 0, while the surface to the right have a value of 8.
-* **Zone Selector** - select the Surface folder with the zones for this device
+### Surface Assignment
+When you add a surface, the window below appears.
+
+![CSI Surface Assignment](https://i.imgur.com/fIpr3E6.png)
+
+- **Surface Selector** - Dropdown to select available surfaces.
+- **Channel Offset** - Adjust for multi-surface setups (e.g., MCU + Extender).
+- **Zone Selector** - Assign a Zone folder for the surface.
 
 ---
 
 ## Advanced Settings (Broadcast and Listen)
-The **Advanced** button on the Control Surface Settings screen contains features for dictating how multiple surfaces talk to each other and behave within CSI. Each surface can be set to "Broadcast" specific commands to other surfaces, and each surface can be set to listen to some or all of those broadcasted commands. 
 
-By default, surfaces in CSI operate at the page level. When you designate a Surface a Broadcaster, it Broadcasts everything, all the time, to all of its Listeners (including itself, if it is in the Listeners Surface list). And it's important to note that once a surface is setup as a "Broadcaster", it stops listening to itself unless specifically told to. This is intentional and designed for one surface to fire off commands to other surfaces, without executing that command/action itself.
+The **Advanced** button configures how multiple surfaces communicate and behave in CSI. Surfaces can be set as "Broadcasters" to send commands or "Listeners" to receive commands.
 
-Clicking the Advanced button opens the below window:
-![CSI Broadcast and Listen Setup Screen](https://i.imgur.com/s5DzDnd.png)
+### Advanced Settings Window
+![CSI Broadcast and Listen](https://i.imgur.com/s5DzDnd.png)
 
-* **Broadcasters** - Broadcasters are surfaces which will send commands to other surfaces. Use this dropdown to select the surface you'd like to define as a Broadcaster, then click the **Add** button to add it to the list. With a Broadcaster selected, the **Remove** button will remove it from the list.
+- **Broadcasters** - Surfaces sending commands. Add or remove surfaces from the Broadcasters list.
+- **Listeners** - Surfaces receiving commands. Add or remove surfaces from the Listeners list.
 
-* **Listeners** - Listeners are surfaces which have been designated to receive commands from Broadcasters. Use this dropdown to select the surface you'd like to define as a Listener, then click the **Add** button to add it to the list. With a Listener selected, the **Remove** button will remove it from the list.
-
-* **"Listens to"** - with a Listener surface selected, the various checkboxes here will define what the listener does in response to actions/commands from any Broadcast surfaces. 
+By default, surfaces broadcast at the Page level, and a Broadcaster will not listen to itself unless explicitly set to.
 
 ### Listen To Checkbox Options
 
