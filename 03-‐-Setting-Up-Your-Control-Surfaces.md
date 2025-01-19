@@ -241,7 +241,7 @@ PageName=Home PageFollowsMCP=Yes SynchPages=No ScrollLink=Yes ScrollSynch=Yes
 ```
 
 ### Notes
-- Modify `CSI.ini` only when necessary.
+- Modify the `CSI.ini` only when necessary.
 - Ensure configurations match the connected devices and expected behaviors.
-- Backup `CSI.ini` before making changes.
+- Backup the `CSI.ini` before making changes.
 - You can manually edit the CSI.ini to share a set of Zone or FXZones folders between one or more surface folders. This can be handy when you have an OSC device that mirrors a MIDI device and you'd like to share the Zones and FXZones between them. Note: changing the CSI Surface Assignments will reset these back to default.
