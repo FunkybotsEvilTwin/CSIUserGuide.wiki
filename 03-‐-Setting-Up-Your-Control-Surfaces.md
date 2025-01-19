@@ -7,7 +7,7 @@ This page can be accessed via the following steps:
 3. If you've already setup CSI, you should see an option for **Control Surface Integrator**, highlight this row. If you have not setup CSI, please see the [[Installation and Setup|Installation-and-Setup]] page first.
 4. Click the **Edit** button. The below window should appear (Note: your surface setup will differ).
 
-![CSI Preferences Screen Print](https://i.imgur.com/axvvJML.png)
+![CSI Preferences Screen Print](https://i.imgur.com/Uq4IsIm.png)
 
 Use the links below to jump to a specific topic on this page.
 * [[Surfaces|Control Surface Settings#surfaces]] 
@@ -26,20 +26,28 @@ The **Surfaces** section on the left is where you will add MIDI and OSC surfaces
 
 ### MIDI Surface Settings
 When you Add or Edit a MIDI surface, the below window will appear. Note: in order for CSI to access your device's MIDI ports, the device's in and out ports must be disabled in Reaper's **Preferences>MIDI Devices**.
-![Add MIDI Device Screen Print](https://i.imgur.com/2ZCR4Dn.png)
+
+![Add MIDI Device Screen Print](https://i.imgur.com/Rih0CP2.png)
 
 * **Name** - enter a name for your MIDI device as you want it to appear within CSI.
 * **MIDI In** - select the MIDI in port for your device.
 * **MIDI Out** - select the MIDI out port for your device.
+* **Number of Channels** - sets the number of channels that exist on the surface
+* **Display Refresh Rate** - controls the refresh rate of the surface in Hz (default is 15Hz)
+* **Max Messages Per Run** - adjust this setting if MIDI messages are getting dropped (default is 200)
 
 ### OSC Surface Settings
 When you Add or Edit an OSC surface, the below window will appear.
-![Add OSC Device Screen print](https://i.imgur.com/Xok9pae.png)
+
+![Add OSC Device Screen print](https://i.imgur.com/rD1IwJq.png)
 
 * **Name** - enter a name for your MIDI device as you want it to appear within CSI.
+* **Type** - select between a generic OSC device or the Behringer X32
+* **Number of Channels** - enter the number of channels on your OSC device
 * **Remote device IP** - enter the IP address for your OSC device. This can be a phone, tablet, or even the local PC's IP address in the case of running TouchOSC on the same laptop or PC as Reaper.
 * **CSI receives on port** - enter the port number that CSI should be listening for OSC messages on. This must match the port number that the OSC surface is sending on.
 * **CSI sends on port** - enter the port number that CSI should be sending OSC messages to. This must match the port number that the OSC surface is receiving on.
+* **Maximum Packets** - keep it at the default value of 0. If you begin to experience dropped OSC messages, experiment with different settings (e.g. 10, 80, 200). 
 
 If you have a problem with two-way communication between CSI and your OSC device, ensure that you've got the IP address set correctly in both CSI and the OSC device and you've got your send/receive ports setup correctly on both as well. If everything is setup correctly, you may need to try different receive and send ports on both devices.
 
@@ -62,7 +70,7 @@ Pages allow you to have....
 
 ### Page Settings
 Clicking the Add or Edit buttons, opens the page settings dialog.
-![CSI Settings Add Page Image](https://i.imgur.com/ya2puC8.png)
+![CSI Settings Add Page Image](https://i.imgur.com/sTeeYJ3.png)
 
 * **Page Name** - this is where you would edit the name of the page
 * **CSI Follows Track Manager Show/Hide** - select MCP if you want CSI to follow the track visibility based on Reaper's Mixer Control Panel (MCP). Select TCP if you want CSI to follow the track visibility of the Track Control Panel (TCP)
@@ -87,14 +95,11 @@ The **Assignments** section of the **Control Surface Settings** window is where 
 
 ### Surface Assignment Screen
 When you Add a new surface to the selected Page via the Assignment section, the below window will appear.
-![CSI Surface Assignment Page Image](https://i.imgur.com/INsHYyw.png)
+![CSI Surface Assignment Page Image](https://i.imgur.com/fIpr3E6.png)
 
 * **Surface Selector** - select from the available surfaces using this dropdown.
-* **Number of Channels** - enter the number of channels on your surface (example: an MCU is an 8-channel surface, and X-Touch One is a 1-channel surface)
-* **Channel Start Position** - when using multiple surfaces, this value is used to allow CSI to span more than one surface. For a single surface setup, or a setup where you don't want CSI to span multiple surfaces, keep this value at 0. In a setup such as an MCU and an Extender, the surface on the left would have a Channel Start Position of 0, while the surface to the right have a value of 8.
-* **Surface** - select the .mst/.ost file for the surface you want used on this Page.
-* **Zone Folder** - select the zone folder for the surface you want used on this Page.
-* **FXZone Folder** - CSI allows you to have a common FX Zone Folder that can be shared across multiple surfaces. If this doesn't apply to your setup, simply use the same surface Zone folder you setup above. However, if you'd like to have multiple surfaces sharing an FX Zone folder, you would need to have a standalone folder within your CSI\Zones\ folder for the FX. You would select that option here when setting up the various devices that will point to that folder.
+* **Channel Offset** - when using multiple surfaces, this value is used to allow CSI to span more than one surface. For a single surface setup, or a setup where you don't want CSI to span multiple surfaces, keep this value at 0. In a setup such as an MCU and an Extender, the surface on the left would have a Channel Start Position of 0, while the surface to the right have a value of 8.
+* **Zone Selector** - select the Surface folder with the zones for this device
 
 ## Advanced Settings (Broadcast and Listen)
 The **Advanced** button on the Control Surface Settings screen contains features for dictating how multiple surfaces talk to each other and behave within CSI. Each surface can be set to "Broadcast" specific commands to other surfaces, and each surface can be set to listen to some or all of those broadcasted commands. 
@@ -102,7 +107,7 @@ The **Advanced** button on the Control Surface Settings screen contains features
 By default, surfaces in CSI operate at the page level. When you designate a Surface a Broadcaster, it Broadcasts everything, all the time, to all of its Listeners (including itself, if it is in the Listeners Surface list). And it's important to note that once a surface is setup as a "Broadcaster", it stops listening to itself unless specifically told to. This is intentional and designed for one surface to fire off commands to other surfaces, without executing that command/action itself.
 
 Clicking the Advanced button opens the below window:
-![CSI Broadcast and Listen Setup Screen](https://i.imgur.com/pLrLjT0.png)
+![CSI Broadcast and Listen Setup Screen](https://i.imgur.com/s5DzDnd.png)
 
 * **Broadcasters** - Broadcasters are surfaces which will send commands to other surfaces. Use this dropdown to select the surface you'd like to define as a Broadcaster, then click the **Add** button to add it to the list. With a Broadcaster selected, the **Remove** button will remove it from the list.
 
@@ -112,18 +117,12 @@ Clicking the Advanced button opens the below window:
 
 ### Listen To Checkbox Options
 
-* **GoHome** - the Listener will respond to **GoHome** actions from the Broadcaster surface(s).
+* **SelectedTrackFX** - the Listener will respond to the **GoAssociatedZone SelectedTrackFX** action.
 * **SelectedTrackSends** - the Listener will respond to the **GoAssociatedZone SelectedTrackSend** action.
 * **SelectedTrackReceives** - the Listener will respond to the **GoAssociatedZone SelectedTrackReceive** action.
-* **Custom** - the Listener will respond to the **GoAssociatedZone Custom** action.
-* **Learn** - the Listener will respond to the **GoAssociatedZone LearnFXParams** action.
-* **AutoMap** - the Listener will respond to the **AutoMapFX** action.
 * **FXMenu** - the Listener will respond to the **GoAssociatedZone SelectedTrackFXMenu** and **GoFXSlot** actions.
-* **LocalFXSlot** - the Listener will only respond to local mapping of the **GoFXSlot** action. Use this if you want to have two different FX mapped on the same surfaces, but otherwise broadcasting/lsitening to one another.
-* **SelectedTrackFX** - the Listener will respond to the **GoAssociatedZone SelectedTrackFX** action.
-* **FocusedFX** - the Listener will map FocusedFX based on the broadcast surface.
-* **FocusedFXParam** - the Listener will map FocusedFXParam based on the broadcaster.
-* **Modifiers** - the Listener will respond to Modifiers set on the broadcast surface.
+* **GoHome** - the Listener will respond to **GoHome** actions from the Broadcaster surface(s).
+* **ModSquad** - used to create Modifer groups between one or more surfaces
 
 If you wanted two or more surfaces to mirror each other and act as a single unit, you would need to add all surfaces as broadcasters AND listeners, making sure they were all listening to the same checkbox items from the list above. 
 
