@@ -56,6 +56,10 @@ When you Add or Edit an OSC surface, the below window will appear.
 If you have a problem with two-way communication between CSI and your OSC device, ensure that you've got the IP address set correctly in both CSI and the OSC device and you've got your send/receive ports setup correctly on both as well. If everything is setup correctly, you may need to try different receive and send ports on both devices.
 
 ---
+> **Note:** Setting up or making changes to an OSC device requires a full restart of Reaper. The "Refresh all surfaces" action is not enough to refresh OSC setup changes.
+---
+
+---
 
 ## Pages
 In CSI, a Page is the highest level of the hierarchy - with each Page containing one or more surfaces, and each surface having an .mst (if MIDI/MCU) or .ost (if OSC) file which describes the surface properties as well as a zone folder defining what exactly that surface will do in Reaper. CSI requires that at least one page exist (called "HomePage" by default) before surfaces can be added. 
