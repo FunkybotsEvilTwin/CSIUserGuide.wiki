@@ -6,7 +6,7 @@ This page can be accessed via the following steps:
 
 1. Open Reaper
 2. Go to **Preferences>Control/OSC/web**
-3. If you've already setup CSI, you should see an option for **Control Surface Integrator**, highlight this row. If you have not setup CSI, please see the [[Installation and Setup|Installation-and-Setup]] page first.
+3. If you've already setup CSI, you should see an option for **Control Surface Integrator**, highlight this row. If you have not setup CSI, please see the [[Installation and Folder Structure|02-‐-Installation-and-Folder Structure]]] page first.
 4. Click the **Edit** button. The below window should appear (Note: your surface setup will differ).
 
 ![CSI Preferences Screen Print](https://i.imgur.com/Uq4IsIm.png)
