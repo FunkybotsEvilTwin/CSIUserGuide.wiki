@@ -12,7 +12,7 @@ This page can be accessed via the following steps:
 ![CSI Preferences Screen Print](https://i.imgur.com/Uq4IsIm.png)
 
 Use the links below to jump to a specific topic on this page.
-* [[Surfaces|Control Surface Settings#surfaces]] 
+* [[Surfaces|03-%E2%80%90-Setting-Up-Your-Control-Surfaces#surfaces]] 
 * [[Pages|Control Surface Settings#pages]] 
 * [[Assignments|Control Surface Settings#assignments]] 
 * [[Advanced Settings (Broadcast and Listen)|Control Surface Settings#advanced-settings-broadcast-and-listen]] 
