@@ -135,9 +135,10 @@ If you wanted two or more surfaces to mirror each other and act as a single unit
 ---
 
 ## CSI.ini
-All of the Page, Surface, Assignment, and Broadcast/Listen settings are ultimately stored in a file called csi.ini stored within the CSI sub-folder inside the Reaper Resource Path. The CSI.ini gets created when you setup CSI for the first time and shouldn't require direct user editing, however, if you want to understand how the csi.ini works, or need to troubleshoot, read on! 
 
-Below is an example CSI.ini.
+The `CSI.ini` file contains all the Page, Surface, Assignment, and Broadcast/Listen settings for CSI. This file resides within the `CSI` sub-folder in the Reaper Resource Path. It is generated automatically when CSI is first set up and typically does not require manual editing. However, understanding its structure is useful for troubleshooting.
+
+Below is an example `CSI.ini` file:
 ```
 Version=7.0
 
@@ -174,23 +175,36 @@ PageName=Home PageFollowsMCP=Yes SynchPages=No ScrollLink=Yes ScrollSynch=Yes
 
 ```
 
-The CSI version number is included in the first row. If missing, CSI will throw up an error when Reaper starts.
 
-Next, you see...
+### Key Elements of `CSI.ini`
+
+1. **Version**  
+   - Specifies the CSI version. CSI will show an error if this is missing.
+
+```
+Version 7.0
+```
+
+2. **Surfaces**  
+   - Each surface configuration includes:
+     - `SurfaceType` (e.g., MIDI or OSC)
+     - `SurfaceName`
+     - `SurfaceChannelCount`
+     - `MidiInput` and `MidiOutput` (for MIDI surfaces)
+     - `ReceiveOnPort` and `TransmitToPort` (for OSC surfaces)
+     - Additional parameters such as `MIDISurfaceRefreshRate` and `MaxMIDIMesssagesPerRun`.
+
 ```
 SurfaceType=MIDI SurfaceName=X_Touch_One SurfaceChannelCount=1 MidiInput=7 MidiOutput=9 MIDISurfaceRefreshRate=15 MaxMIDIMesssagesPerRun=200 
-```
-
-This tells CSI that the user has configured a MIDI surface, named this device "X-TouchOne", it's got a channel count of 1, that device uses MIDI in port 7 for incoming messages and MIDI out port 9 for outbound messages, a surface refresh rate of 15hz, and 200 Max MIDI messages per run. All of the data we configured in the MIDI device setup above.
-
-There's also an OSC device in this setup.
-```
 SurfaceType=OSC SurfaceName=MFTwister_iPad SurfaceChannelCount=8 ReceiveOnPort=8008 TransmitToPort=9009 TransmitToIPAddress=192.168.1.168 MaxPacketsPerRun=0 
 ```
 
-This is telling CSI that there is an OSC surface that the user has named "MFTwister_iPad", the channel count is 8, that receives on port 8008, transmits to port 9009, and that iPad has an IP Address of 192.168.1.168.
-
-Next, each Page in CSI is defined, with the surface, zone, and FX zone folders that will be used.
+3. **Pages**  
+   - Defines how surfaces and zones are grouped.
+   - `PageName` specifies the name of the page.
+   - Parameters include:
+     - `PageFollowsMCP`, `SynchPages`, `ScrollLink`, `ScrollSynch`.
+     - Specific surfaces are linked to folders for Surface, Zone, and FX Zone definitions.
 ```
 PageName=Home PageFollowsMCP=Yes SynchPages=No ScrollLink=Yes ScrollSynch=Yes
 	Surface=X_Touch_One SurfaceFolder=X_Touch_One ZoneFolder=X_Touch_One FXZoneFolder=X_Touch_One StartChannel=0
@@ -199,20 +213,11 @@ PageName=Home PageFollowsMCP=Yes SynchPages=No ScrollLink=Yes ScrollSynch=Yes
 	Surface=MFTwister_iPad SurfaceFolder=FXTwister_iPAD ZoneFolder=FXTwister_MFT FXZoneFolder=FXTwister_MFT StartChannel=0
 ```
 
-```
-PageName=Home PageFollowsMCP=Yes SynchPages=No ScrollLink=Yes ScrollSynch=Yes
-```
-The page name is "Home", visibility follows the MCP, we're not syncing pages, scroll link is enabled, and scroll synchronization is enabled.
+4. **Broadcasters and Listeners**  
+   - These define communication groups:
+     - Each `Broadcaster` has associated `Listener` entries.
+     - Listeners specify behaviors such as `GoHome`, `SelectedTrackSends`, and `FXMenu`.
 
-```
-	Surface=X_Touch_One SurfaceFolder=X_Touch_One ZoneFolder=X_Touch_One FXZoneFolder=X_Touch_One StartChannel=0
-```
-
-This says the X-Touch One surface gets included in the Home Page and uses the X_Touch_One folder for the Surface, Zone, and FX Zone folders. And it starts on channel 0.
-
-If you had multiple pages defined, they would follow this same format and simply repeat.
-
-Broadcasters and Listeners are also defined in the csi.ini as shown below. Each Broadcaster is it's own group, as shown in the top line. Immediately below this, are the listeners that belong to that Broadcast group and which of the checkbox items they are listening to.
 ```
 	Broadcaster=MFTwister
 	Listener=MFTwister GoHome=Yes SelectedTrackSends=No SelectedTrackReceives=No FXMenu=Yes Modifiers=No SelectedTrackFX=Yes 
@@ -234,3 +239,9 @@ Broadcasters and Listeners are also defined in the csi.ini as shown below. Each 
 	Listener=X_Touch GoHome=Yes SelectedTrackSends=Yes SelectedTrackReceives=Yes FXMenu=Yes Modifiers=No SelectedTrackFX=Yes 
 	Listener=X_Touch_One GoHome=Yes SelectedTrackSends=No SelectedTrackReceives=No FXMenu=No Modifiers=No SelectedTrackFX=No 
 ```
+
+### Notes
+- Modify `CSI.ini` only when necessary.
+- Ensure configurations match the connected devices and expected behaviors.
+- Backup `CSI.ini` before making changes.
+- You can manually edit the CSI.ini to share a set of Zone or FXZones folders between one or more surface folders. This can be handy when you have an OSC device that mirrors a MIDI device and you'd like to share the Zones and FXZones between them. Note: changing the CSI Surface Assignments will reset these back to default.
