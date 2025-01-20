@@ -164,7 +164,7 @@ LearnFocusedFX                  LearnFocusedFX
 
 ## Custom Zones
 
-You can create custom zones in CSI for whatever purposes you'd like. Custom zones can have any name (no spaces), and must be defined in your GoZones.zon. 
+You can create custom zones in CSI for whatever purposes you'd like. Custom zones can have any name, and must be defined in your GoZones.zon. **Note:** the Zone name can contain spaces, however, if it does, the name must be wrapped in quotes.
 
 ```
 Zone GoZones
@@ -179,7 +179,7 @@ Zone GoZones
     VCA
     Folder
     SelectedTrackTCPFX
-    Custom_Metronome SelectedTrackNavigator
+    "Custom Zoom" SelectedTrackNavigator
     Trackzone_alternate TrackNavigator
 ZoneEnd
 ```
@@ -188,7 +188,7 @@ In addition, Custom zones allow you to choose the "Navigator Type" you'd like to
 
 Don't forget to create GoZone assignments to activate these zones.
 ```
-    F7    GoZone Custom_Metronome
+    F7    GoZone "Custom Zoom"
     F8    GoZone Trackzone_Alternate
 ```
 
