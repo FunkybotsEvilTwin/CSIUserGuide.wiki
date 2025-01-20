@@ -93,7 +93,7 @@ Zone Home
         Zoom
     SubZonesEnd
      Marker                             GoSubZone Marker
-     Zoom                               GoSubZone "Zoom"
+     Zoom                               GoSubZone Zoom
 ```
 
 The SubZone itself would look like any other standalone .zon file. Also note that once we are in one of those custom SubZones, we need a way to exit the SubZone. You may want to use the same button you used to activate the SubZone in order for it to behave like a toggle. See the example below from the Marker SubZone.
@@ -120,14 +120,14 @@ On my Home page, I may want to utilize the "Channel" button on my surface to ent
 
 ````
 Zone Home
-        Channel         GoPage "Mix"  // Activates the Mix page
+        Channel         GoPage Mix  // Activates the Mix page
 ZoneEnd
 ````
 
 But in order to get back to the HomePage, I probably want to make sure I have the opposite happening when the Mix page is active. 
 ````
 Zone Home
-        Channel         GoPage "HomePage"  // Activates the Home page
+        Channel         GoPage HomePage  // Activates the Home page
 ZoneEnd
 ````
 
