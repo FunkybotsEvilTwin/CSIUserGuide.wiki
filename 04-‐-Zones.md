@@ -101,11 +101,11 @@ ZoneEnd
 
 On the other hand, here's an example of a home.zon where the Track zone, SelectedTrackFXMenu, and SelectedTrackSend zones are all activate in the home.zon itself. For this particular device/use-case, RowA of the surface covers the Track zone, RowB covers the SelectedTrackFXMenu, and RowC covers SelectedTrackSend and I wanted all 3 active simultaneously which is why we have all 3 listed as IncludedZones in the Home.zon versus AssociatedZones in the prior example.
 ```
-Zone "Home"
+Zone Home
     IncludedZones
-        "Track"
-        "SelectedTrackFXMenu"
-        "SelectedTrackSend"
+        Track
+        SelectedTrackFXMenu
+        SelectedTrackSend
     IncludedZonesEnd
 ZoneEnd
 ```
@@ -209,7 +209,7 @@ SubZones are custom zones that can be called up from their parent zone. They hav
 
 First, the SubZones need to be defined and within the parent zone (lines 2-4 below). You also need a way to activate the SubZone using the [[GoSubZone|Navigation-Actions#gosubzone-leavesubzone]] action (in this case, the Zoom button). Here is one example where a "Zoom" subzone is being called from the Home.zon:
 ```
-Zone "Home"
+Zone Home
     IncludedZones
         Track
        	MasterTrack
@@ -218,13 +218,13 @@ Zone "Home"
         Zoom
     SubZonesEnd
 
-    Zoom        GoSubZone "Zoom"
+    Zoom        GoSubZone Zoom
 ZoneEnd
 ```
 
 The SubZone itself would look like any other standalone .zon file. Below is our Zoom.zon example. Also note that once we are in one of those custom SubZones, we need a way to exit the SubZone. You may want to use the same button you used to activate the SubZone and assign that to the [[LeaveSubZone|Navigation-Actions#gosubzone-leavesubzone]] action in order for it to behave like a toggle. 
 ```
-Zone "Zoom"
+Zone Zoom
      Up                      Reaper 40111     // Zoom in vertical
      Down                    Reaper 40112     // Zoom out vertical
      Left                    Reaper 1011      // Zoom out horizontal
@@ -406,7 +406,7 @@ ZoneEnd
 
 As another example, this is what a typical track.zon may look like
 ````
-Zone "Track"
+Zone Track
     VUMeter|                 TrackOutputMeterMaxPeakLR
     DisplayUpper|            TrackNameDisplay
     Fader|                   TrackVolume
@@ -471,7 +471,7 @@ When triggering custom actions or using actions whose meanings may otherwise not
 Here is an example from a .zon file that uses both types of comments.
 
 ````
-Zone "Home"
+Zone Home
 
 / Using the GlobalView button to activate the Home zone and then run the actions to close the floating FX windows.
     GlobalView                  GoHome
