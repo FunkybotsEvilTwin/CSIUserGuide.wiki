@@ -69,8 +69,7 @@ In CSI, a Page is the highest hierarchy level, with each Page containing one or 
 - Assign different actions or zone folders per Page.
 - Define surface capabilities uniquely for each Page.
 
-**Important Notes:**
-- The current Page is saved within your Reaper project. Example: If you save a project with CSI on your "MixPage," CSI will reopen on the "MixPage" instead of the default "HomePage."
+**Important Note:**
 - CSI includes a default Page called "HomePage." If missing, create a "HomePage" or "Home" page.
 
 ### Page Buttons
@@ -123,10 +122,10 @@ By default, surfaces broadcast at the Page level, and a Broadcaster will not lis
 
 ### Listen To Checkbox Options
 
-* **SelectedTrackFX** - the Listener will respond to the **GoAssociatedZone SelectedTrackFX** action.
-* **SelectedTrackSends** - the Listener will respond to the **GoAssociatedZone SelectedTrackSend** action.
-* **SelectedTrackReceives** - the Listener will respond to the **GoAssociatedZone SelectedTrackReceive** action.
-* **FXMenu** - the Listener will respond to the **GoAssociatedZone SelectedTrackFXMenu** and **GoFXSlot** actions.
+* **SelectedTrackFX** - the Listener will respond to the **GoZone SelectedTrackFX** action.
+* **SelectedTrackSends** - the Listener will respond to the **GoZone SelectedTrackSend** action.
+* **SelectedTrackReceives** - the Listener will respond to the **GoZone SelectedTrackReceive** action.
+* **FXMenu** - the Listener will respond to the **GoZone SelectedTrackFXMenu** and **GoFXSlot** actions.
 * **GoHome** - the Listener will respond to **GoHome** actions from the Broadcaster surface(s).
 * **ModSquad** - used to create Modifer groups between one or more surfaces
 
