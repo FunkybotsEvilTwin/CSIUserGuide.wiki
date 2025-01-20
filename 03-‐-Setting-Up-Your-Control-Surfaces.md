@@ -70,6 +70,7 @@ In CSI, a Page is the highest hierarchy level, with each Page containing one or 
 - Define surface capabilities uniquely for each Page.
 
 **Important Note:**
+- Page names cannot contain spaces.
 - CSI includes a default Page called "HomePage." If missing, create a "HomePage" or "Home" page.
 
 ### Page Buttons
