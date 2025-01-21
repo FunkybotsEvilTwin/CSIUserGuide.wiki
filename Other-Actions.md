@@ -11,10 +11,6 @@
 * [[SpeakFXMenuName|Other Actions#speakfxmenuname-speaktracksenddestination-speaktrackreceivesource]]
 * [[SpeakTrackSendDestination|Other Actions#speakfxmenuname-speaktracksenddestination-speaktrackreceivesource]]
 * [[SpeakTrackReceiveSource|Other Actions#speakfxmenuname-speaktracksenddestination-speaktrackreceivesource]]
-* [[MetronomePrimaryVolumeDisplay|Other Actions#metronome-actions]]
-* [[MetronomeSecondaryVolumeDisplay|Other Actions#metronome-actions]]
-* [[MetronomePrimaryVolume|Other Actions#metronome-actions]]
-* [[MetronomeSecondaryVolume|Other Actions#metronome-actions]]
 * [[ToggleRestrictTextLength|Other Actions#togglerestricttextlength]]
 * [[ToggleUseLocalModifiers|Other Actions#toggleuselocalmodifiers]]
 * [[ToggleUseLocalFXSlot|Other Actions#toggleuselocalfxslot]]
@@ -429,72 +425,6 @@ Zone SelectedTrackSend
 Zone SelectedTrackReceive
     RecArm     SpeakTrackReceiveSource
 
-```
-
-## Metronome Actions
-CSI has actions to control the volume of the Metronome's Primary beat, as well as the secondary beats, with display actions for each. This is useful if you wanted to create a Custom "Metronome" Zone to set the volume of each from your Control surface.
-
-First, create your Metronome zone. **MetronomePrimaryVolume** and **MetronomePrimaryVolumeDisplay** are the actions to set the volume of the primary beat. **MetronomeSecondaryVolume** and **MetronomeSecondaryVolumeDisplay** are the actions to set the volume of the Secondary beat.
-```
-Zone Metronome
-    DisplayUpper1    FixedTextDisplay "Metro P"
-    DisplayLower1    MetronomePrimaryVolumeDisplay   "P" // "P"rimary
-    Fader1           MetronomePrimaryVolume
-
-    DisplayUpper2    FixedTextDisplay "Metro S"
-    DisplayLower2    MetronomeSecondaryVolumeDisplay "S" // "S"econdary
-    Fader2           MetronomeSecondaryVolume
-
-    DisplayUpper3     NoAction
-    DisplayLower3     NoAction
-    Fader3            NoAction
-
-    DisplayUpper4     NoAction
-    DisplayLower4     NoAction
-    Fader4            NoAction
-    
-    DisplayUpper5     NoAction
-    DisplayLower5     NoAction
-    Fader5            NoAction
-
-    DisplayUpper6     NoAction
-    DisplayLower6     NoAction
-    Fader6            NoAction
-
-    DisplayUpper7     NoAction
-    DisplayLower7     NoAction
-    Fader8            NoAction
-
-    DisplayUpper8     NoAction
-    DisplayLower8     NoAction
-    Fader8            NoAction    
-    
-    F3               LeaveSubZone
-ZoneEnd
-```
-
-Next, define your Metronome zone in your GoZones.zon file. Note: the SelectedTrackNavigator is meant to provide CSI some context for this custom zone type.
-```
-Zone GoZones
-    SelectedTracks
-    SelectedTrackSend
-    SelectedTrackReceive
-    SelectedTrackFXMenu
-    MasterTrackFXMen
-    TrackSend
-    TrackReceive
-    TrackFXMenu
-    VCA
-    Folder
-    SelectedTrackTCPFX
-    Metronome SelectedTrackNavigator
-ZoneEnd
-```
-
-Lastly, we'd assign this custom Metronome GoZone to a button.
-```
-Zone Home
-        F8     GoZone Metronome
 ```
 
 ## ToggleRestrictTextLength
