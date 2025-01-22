@@ -23,5 +23,5 @@ The Redo action will redo the last action in Reaper (as long as an action captur
 ```
 Zone Home
     Shift+Undo     Redo
-ZoneEnd
+
 ```
