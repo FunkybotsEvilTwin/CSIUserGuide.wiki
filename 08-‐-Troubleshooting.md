@@ -1,5 +1,7 @@
 Here are some steps in Troubleshooting common CSI problems.
 
+---
+
 ## CSI Doesn't Appear in the Dropdown in Reaper's Preferences -> Control/OSC/Web
 If you're not seeing CSI in the dropdown when you go to add a surface in Reaper...
 
@@ -10,12 +12,16 @@ If you're not seeing CSI in the dropdown when you go to add a surface in Reaper.
 
 If none of these apply to your situation and you're still having trouble, please post in the [the main CSI thread](https://forum.cockos.com/showthread.php?t=183143) in the Reaper Control Surface's sub-forum.
 
+---
+
 ## I can't find surface files for my MIDI device
 First, check the CSI Support Files to check if your device is one of the included files. The CSI support files can be found [here.](https://stash.reaper.fm/v/44740/CSI%20Support%20Files.zip)
 
 If your device is not included, does it support MCU? If yes, the MCU or X-Touch support files may work and could be considered good starting points.
 
 If your device is not included in that list, you have two options: 1) post in the [CSI Device Setup thread](https://forum.cockos.com/showthread.php?t=245280) in the Reaper forums and ask if anyone else with the surface has files they can share or 2) read the [[Message Generators]] and [[Feedback Processors]] pages and create your own .mst file for your surface. It's a one-time job. Once you've mapped all the controls on your surface, read the [[Zones]] page for information on how to map those controls. Post in the [CSI Device Setup thread](https://forum.cockos.com/showthread.php?t=245280) if you need additional help.
+
+---
 
 ## My device is setup in CSI but is still not being recognized
 This is a big topic with a lot of possible solutions, but the first thing to check is to make sure that CSI and your control surface are talking to each other. To do that...
@@ -52,6 +58,46 @@ WidgetEnd
 
 If that all seems in order: 1) make sure your .zon files are up to date, and 2) make sure your csi.ini is up to date (you can always delete your CSI.ini and create a new one from scratch). If you're still having trouble, post in the [CSI Device Setup thread](https://forum.cockos.com/showthread.php?t=245280) for additional help. 
 
+---
+
+## Not All Tracks Showing on the Surface
+
+If not all tracks in your Reaper project are appearing on your control surface, there are several potential causes and solutions:
+
+## 1. **CSI Visibility Following TCP or MCP**
+#### Cause:
+- CSI is set to follow the Track Control Panel (TCP) or Mixer Control Panel (MCP) in Reaper, and the track is hidden in the selected panel.
+
+#### Solution:
+- **Option 1**: Change CSI to follow the other panel (TCP or MCP).
+- **Option 2**: Adjust track visibility settings within Reaper to ensure the desired tracks are visible in the chosen panel.
+
+
+### 2. **"Surface and Mixer Scroll Together" Enabled**
+#### Cause:
+- This setting is enabled, and the Reaper mixer has reached its scrolling limit, preventing CSI from displaying additional channels on the surface.
+
+#### Workaround:
+- Enable **"Ensure Selected Track Visible in Both CSI and Reaper"** in CSI settings.
+- Modify the `home.zon` file to include `SelectedTrackBank` actions in your banking buttons to align CSI with Reaper’s track focus.
+
+### 3. **"Scroll View When Tracks Activated" Enabled in Reaper**
+#### Cause:
+- This setting can cause Reaper’s mixer to scroll in unexpected ways, leading to mismatches between Reaper and the surface.
+
+#### Solution:
+- Disable **"Scroll view when tracks activated"** in Reaper’s mixer settings:
+  1. Open **Reaper Preferences**.
+  2. Navigate to **Mixer Settings**.
+  3. Uncheck **"Scroll view when tracks activated"**.
+
+#### Reference Image
+![Scroll View When Tracks Activated](https://i.imgur.com/qVUJeUg.png)
+
+Disabling this option ensures better synchronization between Reaper and CSI, allowing all intended tracks to display correctly on your surface.
+
+---
+
 ## Some of the new CSI features are not working
 If you see something in the CSI Changelog page here but it's not working on your system, the first thing to be sure of is: does that feature exist in a "production build" of CSI or does it exist in the Exp (Experimental) builds? The Exp builds contain all of the latest features but should be considered betas. 
 
@@ -59,8 +105,12 @@ The Exp builds can be found [here](https://stash.reaper.fm/v/42044/CSI%20Exp.zip
 
 If you are running an Exp build, and a brand-new feature still isn't working as expected, please post in the main CSI thread in the Reaper Control Surface's sub-forum. You may have found a bug.
 
+---
+
 ## I'm Seeing Strange Behavior With Button Lights on My Surface
 If you're seeing strange behavior with button lights, like blinking lights, or lights remaining on when you don't expect them to, but you've confirmed everything else looks good, then see the [[Widget Modes]] page for information on how to turn Feedback off for a particular action or actions.  
+
+---
 
 ## Other Troubleshooting Tips
 Some additional troubleshooting tips...
