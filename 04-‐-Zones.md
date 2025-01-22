@@ -87,9 +87,9 @@ ZoneEnd
 
 ## Home Zone, IncludedZones
 
-Every surface requires a Home zone as the default state. This zone initializes the surface by including other zones and defining GoZones for additional functionality. Place all of the .zon files that will be included in your Home zone within the CSI\HomeZones\ folder.
+Every surface requires a Home zone as the default state. This zone initializes the surface by defining buttons and `IncludedZones`. Place all of the .zon files that will be included in your Home zone within the `CSI\HomeZones\` folder.
 
-Below is an example of a typical MCU-style home.zon. The "Track" zone will use the displays and widgets when the Home zone is active, but if you want to call up an FX menu, Sends, or Receives to then takeover over some of the widgets, they need to be listed as AssociatedZones as shown below. When configured like this, the AssociatedZones function as "radio-button" style zones, where only one can be active at a given time (example: SelectedTrackSends or SelectedTrackReceives - not both simultaneously).
+Below is an example of a typical MCU-style home.zon. `IncludedZones`, like "Track" and "MasterTrack" in the below example, will be active within the home zone.
 ```
 Zone Home
     IncludedZones
@@ -99,7 +99,7 @@ Zone Home
 ZoneEnd
 ```
 
-On the other hand, here's an example of a home.zon where the Track zone, SelectedTrackFXMenu, and SelectedTrackSend zones are all activate in the home.zon itself. For this particular device/use-case, RowA of the surface covers the Track zone, RowB covers the SelectedTrackFXMenu, and RowC covers SelectedTrackSend and I wanted all 3 active simultaneously which is why we have all 3 listed as IncludedZones in the Home.zon versus AssociatedZones in the prior example.
+On the other hand, here's an example of a home.zon where the Track zone, SelectedTrackFXMenu, and SelectedTrackSend zones are all active in the home.zon itself. This can be useful in a multi-row, multi-channel surface like the C4. For this particular device/use-case, RowA of the surface covers the Track zone, RowB covers the SelectedTrackFXMenu, and RowC covers SelectedTrackSend, and we want all 3 active simultaneously, which is why we have all 3 listed as IncludedZones in the Home.zon.  
 ```
 Zone Home
     IncludedZones
@@ -110,7 +110,7 @@ Zone Home
 ZoneEnd
 ```
 
-The Home.zon is also a great place to define actions assigned to [[Virtual Widgets]] to set the starting state of your surface. Example: you can use it to disable FocusedFXMapping on initialization.
+The Home.zon is also a great place to define actions assigned to [[Virtual Widgets]] to set the starting state of your surface. Example: you can use it to disable FocusedFXMapping on initialization.  
 ```
 Zone Home
     OnInitialization     DisableFocusedFXMapping
@@ -119,7 +119,187 @@ Zone Home
        Track
        MasterTrack
     IncludedZonesEnd
+```
 
+Lastly, the Home zone is where button assignments are encouraged as you'd typically want a standard set of button assignments active within the Home zone.  
+```
+Zone Home
+    OnInitialization     ToggleRestrictTextLength 7
+    OnInitialization     ToggleEnableFocusedFXMapping
+    OnInitialization     SetLatchTime 100
+    IncludedZones
+       Track
+       MasterTrack
+    IncludedZonesEnd
+
+   
+//  Encoder Assign Buttons
+
+    Track                       GoZone SelectedTracks 
+    Global+Track                GoZone MasterTrackFXMenu
+    Pan                         GoZone Folder
+    Global+Pan                  GoZone VCA
+    EQ                          GoZone SelectedTrackReceive
+    Global+EQ                   GoZone TrackReceive
+    Send                        GoZone SelectedTrackSend
+    Global+Send                 GoZone TrackSend
+    Plugin                      GoZone SelectedTrackFXMenu
+    Global+Plugin               GoZone TrackFXMenu
+    Instrument                  LearnFocusedFX
+ 
+//  Display Section
+
+    nameValue                   GoHome
+    nameValue                   Reaper _S&M_WNCLS4          // Closes all FX chain windows
+    nameValue                   Reaper _S&M_WNCLS3          // Closes all floating FX windows  
+    AssignmentDisplay           GlobalModeDisplay 
+    TimeDisplay                 MCUTimeDisplay
+    smpteBeats                  CycleTimeDisplayModes
+
+ 
+//  View Buttons
+ 
+    GlobalView                  Global
+    MidiTracks                  ToggleEnableFocusedFXParamMapping
+    Inputs                      ToggleEnableFocusedFXMapping
+    AudioTracks                 ToggleScrollLink
+    AudioInstrument             GoZone SelectedTrackFX
+    Aux                         ClearSelectedTrackFX
+    Busses                      GoZone SelectedTrackTCPFX
+    Outputs                     Reaper 41827          // Show crossfade editor window
+    User                        Reaper 42678          // View: Show envelope manager window
+           
+// Function Buttons
+    F1                          Reaper 40605          // Show Actions List
+    F2                          Reaper 40271          // Show FX Browser window
+    F3                          Reaper 40078          // Toggle Mixer visible
+    F4                          Reaper 41157          // Show project bay window
+    F5                          Reaper 50124          // Media explorer: Show/hide media explorer
+    F6                          Reaper 40906          // Show track manager window
+    F7                          Reaper 40268          // Show navigator window
+    F8                          Reaper 41050          // Toggle show master track and tempo envelope
+
+  
+//  Modifiers
+
+    Flip                        Flip
+    Shift                       Shift
+    Option                      Option
+    Control                     Control
+    Alt                         Alt     
+
+// Automation Buttonsg
+
+    Read                        TrackAutoMode 1
+    Write                       TrackAutoMode 3
+    Trim                        TrackAutoMode 0
+    Touch                       TrackAutoMode 2
+    Latch                       TrackAutoMode 4
+    Group                       TrackAutoMode 5
+    
+    Global+Read                 GlobalAutoMode 1
+    Global+Write                GlobalAutoMode 3
+    Global+Trim                 GlobalAutoMode 0
+    Global+Touch                GlobalAutoMode 2
+    Global+Latch                GlobalAutoMode 4  
+    Global+Group                GlobalAutoMode 5   
+
+//  Utility Buttons
+
+    Save                        SaveProject Feedback=No
+    Undo                        Undo Feedback=No
+    Shift+Undo                  Redo Feedback=No
+    Option+Undo                 Reaper 40072                // View: Show undo history window
+    Cancel                      ClearModifiers         
+    Enter                       Reaper 40021                // File: Project settings...
+    
+//  Transport Section
+
+    Marker                      Marker
+    Nudge                       Nudge
+    Cycle                       CycleTimeline
+    Drop                        Reaper 1157                 // Toggle snapping
+    Replace                     Reaper 1155                 // Cycle ripple editing mode
+    Click                       Reaper 40364                // Toggle metronome
+    Shift+Click                 Reaper _SWS_AWCOUNTRECTOG   // Toggle count-in before recording
+    Option+Click                Reaper 40363                // Show metronome settings
+    Rewind                      Rewind   
+    FastForward                 FastForward
+    Stop                        Stop
+    Hold+Stop                   Reaper 40042 Feedback=No    // Go to start of project
+    Play                        Play
+    Record                      Record    
+    Solo                        ClearAllSolo
+    Option+Solo                 Reaper 40745                // Solo in front (dim solo)  
+
+//  Banking 
+
+    BankLeft                    Bank Track -8
+    BankLeft                    Bank SelectedTrack -8
+    BankRight                   Bank Track 8
+    BankRight                   Bank SelectedTrack 8
+
+    ChannelLeft                 Bank Track -1
+    ChannelLeft                 Bank SelectedTrack -1
+    ChannelRight                Bank Track 1
+    ChannelRight                Bank SelectedTrack 1
+
+    Shift+ChannelLeft           Bank Track -999
+    Shift+ChannelLeft           Bank SelectedTrack -999
+    Shift+ChannelRight          Bank Track 999
+    Shift+ChannelRight          Bank SelectedTrack 999
+    
+    
+//  Navigation and Zoom
+    
+    Zoom                        Zoom
+    
+    Up                          Reaper _XENAKIOS_TVPAGEUP   // Xenakios/SWS: Scroll track view up (page)
+    Down                        Reaper _XENAKIOS_TVPAGEDOWN // Xenakios-SWS: Scroll track view down 
+    Left                        Reaper 40842                // Move edit cursor back one beat (no seek)
+    Right                       Reaper 40841                // Move edit cursor forward one beat (no seek)
+    
+    Zoom+Up                     Reaper 40111                // Zoom in vertical                                            
+    Zoom+Down                   Reaper 40112                // Zoom out vertical                                                       
+    Zoom+Right                  Reaper 1012                 // Zoom in horizontal                                      
+    Zoom+Left                   Reaper 1011                 // Zoom out horizontal                                     
+
+    Marker+Up                   Reaper 40613                // Delete marker near cursor                                    
+    Marker+Down                 Reaper 40157                // Insert marker at current or edit position                                      
+    Marker+Right                Reaper 40173                // Go to next marker or project end                                      
+    Marker+Left                 Reaper 40172                // Go to previous marker or project start           
+
+    Nudge+Up                    Reaper 41925                // Item: Nudge items volume +1dB
+    Nudge+Down                  Reaper 41924                // Item: Nudge items volume -1dB
+    Nudge+Left                  Reaper 41279                // Item edit: Nudge left by saved nudge dialog settings 1
+    Nudge+Right                 Reaper 41275                // Item edit: Nudge right by saved nudge dialog settings 1
+
+    Scrub                       Scrub
+
+//  JogWheel
+
+    Decrease+JogWheel                MoveEditCursor Bar          
+    Increase+JogWheel                MoveEditCustor Bar                                                 
+    Shift+Decrease+JogWheel          Reaper 40286                // Track: Go to previous track       
+    Shift+Increase+JogWheel          Reaper 40285                // Track: Go to next track                     
+    
+    Zoom+Decrease+JogWheel           Reaper 40112           // Zoom out vertical 
+    Zoom+Increase+JogWheel           Reaper 40111           // Zoom in vertical          
+    Zoom+Shift+Decrease+JogWheel     Reaper 1011            // Zoom out horizontal
+    Zoom+Shift+Increase+JogWheel     Reaper 1012            // Zoom in horizontal   
+  
+    Marker+Decrease+JogWheel         MoveEditCursor Marker       
+    Marker+Increase+JogWheel         MoveEditCusror Marker       
+                                     
+    Scrub+Decrease+Jogwheel          Reaper 40084                // Transport: Rewind a little bit
+    Scrub+Increase+Jogwheel          Reaper 40085                // Transport: Fast forward a little bit
+
+// Footswitches
+
+    Footswitch1                 Reaper 40003                // Transport: Start/stop recording at next measure
+    Footswitch2                 Reaper 40328                // Transport: Play/stop (move edit cursor on stop)
+
+ZoneEnd
 ```
 
 ## GoZones
@@ -205,7 +385,7 @@ FocusedFXNavigator
 FX Zones are covered extensively in the [[FX Zones|05-‐-FX-Zones]] portion of the documentation.
 
 ## SubZones
-SubZones are custom zones that can be called up from their parent zone. They have no fixed naming convention like the AssociatedZones. If your SubZone name includes a space, wrapping the name in quotes is required (e.g. if your zone name is "Mix Zone"), however, it's a common CSI practice to include quotes in all zone names, though technically not required. 
+SubZones are custom zones that can be called up from their parent zone. If your SubZone name includes a space, wrapping the name in quotes is required (e.g. if your zone name is "Mix Zone"), however, it's a common CSI practice to include quotes in all zone names, though technically not required. 
 
 First, the SubZones need to be defined and within the parent zone (lines 2-4 below). You also need a way to activate the SubZone using the [[GoSubZone|Navigation-Actions#gosubzone-leavesubzone]] action (in this case, the Zoom button). Here is one example where a "Zoom" subzone is being called from the Home.zon:
 ```
