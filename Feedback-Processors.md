@@ -1,8 +1,8 @@
-Feedback Processors allow you to define how your Widget will display feedback from CSI to the user. A simple example may be lighting up an LED to indicate the Mute/Solo state of a track. Another may be positioning a motorised fader to the correct position for Track Volume. 
+# Feedback Processors
 
-It is important to understand how this works in practice.
+Feedback Processors in CSI are used to control how a widget (such as a button, LED, or motorized fader) displays feedback from Reaper. This ensures that user actions on the control surface reflect the current state of Reaper.
 
-Let's say we have a button defined in our [[MST file|Defining Control Surface Capabilities]] that has an LED light to indicate its status.    
+Let's say we have a button defined in our [[surface.txt|06-‐-Surface.txt-Files]] which has an LED light to indicate its status.    
 ```
 Widget Mute1 
   Press 90 20 7f
@@ -10,7 +10,7 @@ Widget Mute1
 WidgetEnd
 ```
 
-Then in our [[Zone file|Defining Control Surface Behavior]], we bind it to our [[TrackMute|Track Actions#TrackMute]] action.     
+Then in our [[Zone|04-‐-Zones]] file, we bind it to our TrackMute action.     
 ```
 Zone "SelectedTrack"
      Mute1      TrackMute
@@ -24,7 +24,7 @@ Here's the best-case flow of what happens when we press the button on the surfac
 * CSI then queries Reaper to see if the track is currently muted (eg. if the attempt to mute it worked)
 * Assuming it is muted, it then sends the 90 20 7f message back to the surface, instructing it to turn the light on
 
-At some point in the future, the track becomes unmuted (either by pressing the button again as above, or through the Reaper GUI)
+At some point in the future, the track becomes unmuted (either by pressing the button again as above or through the Reaper GUI)
 
 * CSI sends the 90 20 00 message back to the surface, instructing it to turn the light off
 
