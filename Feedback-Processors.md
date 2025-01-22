@@ -30,7 +30,7 @@ At some point in the future, the track becomes unmuted (either by pressing the b
 
 **Note:** It's important to understand it's not the surface deciding when to turn the light on or off. It's doing it in response to a message from CSI. We don't want the surface managing the state of the buttons, that responsibility belongs to Reaper/CSI.
 
-# Feedback Processors 
+# Feedback Processor Types 
 
 * [[FB_TwoState|Feedback-Processors#FB_TwoState]]
 * [[FB_Fader14Bit|Feedback-Processors#FB_Fader14Bit]]
