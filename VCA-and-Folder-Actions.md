@@ -1,4 +1,4 @@
-Control Surface Integrator (CSI) allows for controlling and navigating Folder and VCA tracks from your surface. Both workflows are designed to simplify navigation for large projects by focusing on hierarchical relationships within your tracks.
+CSI allows for controlling and navigating Folder and VCA tracks from your surface. Both workflows are designed to simplify navigation for large projects by focusing on hierarchical relationships within your tracks.
 
 ## Quick Navigation
 
