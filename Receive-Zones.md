@@ -26,7 +26,7 @@ Unmapping is a simple as triggering the action a second time or using the GoHome
 ## Activating a Receive Map
 You can activate the Receive map one of three ways. First, you can assign the mapping action above to a button like this...
 ```
-Zone "Home"
+Zone Home
       Instrument            GoZone SelectedTrackReceive
       Global+Instrument     GoZone TrackReceive
 ZoneEnd
@@ -47,12 +47,12 @@ ZoneEnd
 
 Here's an example of a typical MCU Receive zone.
 ```
-Zone "SelectedTrackReceive"
+Zone SelectedTrackReceive
         DisplayUpper|               TrackReceiveNameDisplay
         DisplayLower|               TrackReceivePanDisplay
         Control+DisplayLower|       TrackReceivePrePostDisplay
         Control+RotaryPush|         TrackReceivePrePost
-        Touch+DisplayLower|   TrackReceiveVolumeDisplay
+        Touch+DisplayLower|         TrackReceiveVolumeDisplay
         Mute|                       TrackReceiveMute
         Rotary|                     TrackReceivePan        
         Fader|                      TrackReceiveVolume
@@ -66,7 +66,7 @@ ZoneEnd
 
 Here's an example of a typical TrackReceive zone.
 ```
-Zone "TrackReceive"
+Zone TrackReceive
         DisplayUpper|               TrackNameDisplay
         DisplayLower|               TrackReceiveNameDisplay
         FaderTouch+DisplayLower|    TrackReceiveVolumeDisplay
@@ -99,67 +99,67 @@ The available Receive zone actions are shown below.
 ## TrackReceiveNameDisplay
 Use the TrackReceiveNameDisplay action in a "TrackReceive" or "SelectedTrackReceive" zone to display the name of the Receive channel.
 ```
-Zone "TrackReceive"
+Zone TrackReceive
 	DisplayLower| 		    TrackReceiveNameDisplay
-ZoneEnd
+
 ```
 
 ## TrackReceiveVolume, TrackReceiveVolumeDisplay
 Use the TrackReceiveVolume action in a "TrackReceive" or "SelectedTrackReceive" zone to control the Receive level. TrackReceiveVolumeDisplay can be used in a display widget to show the volume level.
 ```
-Zone "TrackReceive"
+Zone TrackReceive
     	Touch+DisplayLower|   TrackReceiveVolumeDisplay
     	Fader|                      TrackReceiveVolume
-ZoneEnd
+
 ```
 
 ## TrackReceivePan, TrackReceivePanDisplay
 Use the TrackReceivePan action in a "TrackReceive" or "SelectedTrackReceive" zone to control the Receive panning. TrackReceivePanDisplay can be used in a display widget to show the pan position.
 ```
-Zone "TrackReceive"
+Zone TrackReceive
     	DisplayLower|               TrackReceivePanDisplay
     	Rotary|                     TrackReceivePan
-ZoneEnd
+
 ```
 
 ## TrackReceivePrePost, TrackReceivePrePostDisplay
 Use the TrackReceivePrePost action in a "TrackReceive" or "SelectedTrackReceive" zone to cycle through whether the Receive is 1) Post-Fader (Post-Pan), 2) Pre-Fader (Post-FX), or 3) Pre-FX. TrackReceivePrePostDisplay can be used in a display widget to show the current value.
 ```
-Zone "TrackReceive"
+Zone TrackReceive
     	Shift+DisplayLower|         TrackReceivePrePostDisplay
     	Shift+RotaryPush|           TrackReceivePrePost
-ZoneEnd
+
 ```
 
 ## TrackReceiveMute
 Use the TrackReceiveMute action in a "TrackReceive" or "SelectedTrackReceive" zone to toggle muting the Receive.
 ```
-Zone "TrackReceive"
+Zone TrackReceive
     	Mute|                       TrackReceiveMute
-ZoneEnd
+
 ```
 
 ## TrackReceiveStereoMonoToggle
 Use the TrackReceiveStereoMonoToggle action in a "TrackReceive" or "SelectedTrackReceive" zone to toggle between a stereo (default) and mono Receive.
 ```
-Zone "TrackReceive"
+Zone TrackReceive
     	Shift+Mute|                 TrackReceiveStereoMonoToggle
-ZoneEnd
+
 ```
 
 ## TrackReceiveInvertPolarity
 Use the TrackReceiveInvertPolarity action in a "TrackReceive" or "SelectedTrackReceive" zone to invert the polarity of the Receive.
 ```
-Zone "TrackReceive"
+Zone TrackReceive
     	Alt+Mute|                   TrackReceiveInvertPolarity
-ZoneEnd
+
 ```
 
 ## TrackReceiveVolumeDB, TrackReceivePanPercent
 TrackReceiveVolumeDB exists in case someone wanted to develop an OSC surface that used literal DB values for the fader postion. TrackReceivePanPercent works similarly, only expecting literal percentage values.
 ```
-Zone "SelectedTrackReceive"
+Zone SelectedTrackReceive
     Fader|               TrackReceiveVolumeDB
     PanEncoder|          TrackReceivePanPercent
-ZoneEnd
+
 ````
