@@ -1,7 +1,5 @@
 CSI allows for controlling and navigating Folder and VCA tracks from your surface. Both workflows are designed to simplify navigation for large projects by focusing on hierarchical relationships within your tracks.
 
-## Quick Navigation
-
 * [[TrackToggleFolderSpill|VCA-and-Folder-Actions#tracktogglefolderspill-trackfolderparentdisplay]]
 * [[TrackFolderParentDisplay|VCA-and-Folder-Actions#tracktogglefolderspill-trackfolderparentdisplay]]
 * [[TrackToggleVCASpill|VCA-and-Folder-Actions#tracktogglevcaspill-trackvcaleaderdisplay]]
