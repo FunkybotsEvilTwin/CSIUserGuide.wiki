@@ -1,3 +1,7 @@
+Control Surface Integrator (CSI) allows for controlling and navigating Folder and VCA tracks from your surface. Both workflows are designed to simplify navigation for large projects by focusing on hierarchical relationships within your tracks.
+
+## Quick Navigation
+
 * [[TrackToggleFolderSpill|VCA-and-Folder-Actions#tracktogglefolderspill-trackfolderparentdisplay]]
 * [[TrackFolderParentDisplay|VCA-and-Folder-Actions#tracktogglefolderspill-trackfolderparentdisplay]]
 * [[TrackToggleVCASpill|VCA-and-Folder-Actions#tracktogglevcaspill-trackvcaleaderdisplay]]
@@ -5,10 +9,10 @@
 
 ---
 
-# Folders
+## Folders
 If you prefer to work with Reaper's Folder tracks, which have the advantage of passing audio and acting as a bus for further processing, then CSI offers a Folder mode. 
 
-## How to Activate a Folder Zone
+### How to Activate a Folder Zone
 The process is basically: 1) press a button you've assigned on your surface to activate the Folder Zone, where your surface will only show Folder tracks, then 2) press another button to "spill" (expand) the tracks feeding a particular Folder out to the rest of the surface.
 ```
 Zone Home
@@ -16,7 +20,7 @@ Zone Home
 
 ```
 
-## TrackToggleFolderSpill, TrackFolderParentDisplay
+### TrackToggleFolderSpill, TrackFolderParentDisplay
 When the Folder Zone is active, only Folder "Parent" tracks in Reaper will be visible on your surface. In the example below, the DisplayLower widgets will show the name of the Folder Parent via the **TrackFolderParentDisplay** action. If you want to spill the Folder Parent to see the Child tracks, you'd press the Channel Select buttons which are assigned to the **TrackToggleFolderSpill** action.
 
 ```
@@ -87,18 +91,18 @@ Folder navigation helps keep your track organization clear and ensures only the 
 
 ---
 
-# VCA's 
+## VCA's 
 
 CSI offers the ability to spill VCA's onto your multi-fader surfaces. We won't get into how to create VCA's in Reaper other than to say there are plenty of videos and other resources on that topic like this one:
 
 https://www.youtube.com/watch?v=JZzR7-KSQMU&t
 
-## What is VCA spill? 
+### What is VCA spill? 
 One common mixing workflow involves creating multiple VCA faders to control the levels of entire groups of tracks. For instance, you may have VCA faders for each of your orchestral sections, or maybe one for drums, another for bass tracks, another for guitars, lead vocals, background vocals, etc. VCA's can be a great way to manage projects with large track counts and simplify mixing by minimizing the visible number of channels on your control surface.
 
 But let's say you're mixing using VCA's and you've got your Drum VCA but you still want to tweak the relative levels of the kick and snare drums, how do you quickly make those tweaks? You can use the VCA Spill feature of CSI to "spill out" the tracks feeding that VCA to the other channels on the surface, similar to opening and closing a folder.
 
-## How to Activate a VCA Zone
+### How to Activate a VCA Zone
 The process is basically: 1) press a button you've assigned on your surface to activate the VCA Go Zone, where your surface will only show VCA tracks, then 2) press another button to "spill" (expand) the tracks feeding a particular VCA fader out to the rest of the surface.
 ```
 Zone Home
@@ -106,7 +110,7 @@ Zone Home
 
 ```
 
-## TrackToggleVCASpill, TrackVCALeaderDisplay
+### TrackToggleVCASpill, TrackVCALeaderDisplay
 When the VCA Zone is active, only VCA Leader tracks in Reaper will be visible on your surface. In the example below, the DisplayLower widgets will show the name of the VCA Leader via the **TrackVCALeaderDisplay** action. If you want to spill the VCA Leader to see the Follower tracks, you'd press the Channel Select buttons which are assigned to the **TrackToggleVCASpill** action.
 
 ```
