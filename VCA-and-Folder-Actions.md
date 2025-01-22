@@ -160,7 +160,7 @@ VCA navigation allows you to easily organize and access tracks by navigating thr
    - Sub-VCAs within a VCA will appear to the right of the parent track.  
    - **Example:** Within the "Drum Bus" VCA, you have a "Tom VCA" sub-VCA controlling the "Tom Floor", "Tom Mid", and "Tom Hi" channels.  
    - To view these child tracks, press Select on the sub-VCA (e.g., "Tom VCA").  
-   - **Result:** The sub-VCA's parent track (e.g., "TOm VCA") will appear on the left, and its child tracks (e.g., "Tom Floor", "Tom Mid", and "Tom Hi") will appear on the right. All other tracks outside of this sub-VCA will be hidden.
+   - **Result:** The sub-VCA's parent track (e.g., "Tom VCA") will appear on the left, and its child tracks (e.g., "Tom Floor", "Tom Mid", and "Tom Hi") will appear on the right. All other tracks outside of this sub-VCA will be hidden.
 
 4. **Navigating Backwards**  
    - To move back up the VCA hierarchy, press Select on the parent track shown to the left.  
