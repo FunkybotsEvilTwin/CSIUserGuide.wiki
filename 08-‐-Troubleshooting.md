@@ -64,7 +64,7 @@ If that all seems in order: 1) make sure your .zon files are up to date, and 2) 
 
 If not all tracks in your Reaper project are appearing on your control surface, there are several potential causes and solutions:
 
-## 1. **CSI Visibility Following TCP or MCP**
+## Potential Cause #1. **CSI Visibility Following TCP or MCP**
 #### Cause:
 - CSI is set to follow the Track Control Panel (TCP) or Mixer Control Panel (MCP) in Reaper, and the track is hidden in the selected panel.
 
@@ -73,7 +73,7 @@ If not all tracks in your Reaper project are appearing on your control surface, 
 - **Option 2**: Adjust track visibility settings within Reaper to ensure the desired tracks are visible in the chosen panel.
 
 
-### 2. **"Surface and Mixer Scroll Together" Enabled**
+### Potential Cause #2. **"Surface and Mixer Scroll Together" Enabled**
 #### Cause:
 - This setting is enabled, and the Reaper mixer has reached its scrolling limit, preventing CSI from displaying additional channels on the surface.
 
@@ -81,7 +81,7 @@ If not all tracks in your Reaper project are appearing on your control surface, 
 - Enable **"Ensure Selected Track Visible in Both CSI and Reaper"** in CSI settings.
 - Modify the `home.zon` file to include `SelectedTrackBank` actions in your banking buttons to align CSI with Reaper’s track focus.
 
-### 3. **"Scroll View When Tracks Activated" Enabled in Reaper**
+### Potential Cause #3. **"Scroll View When Tracks Activated" Enabled in Reaper**
 #### Cause:
 - This setting can cause Reaper’s mixer to scroll in unexpected ways, leading to mismatches between Reaper and the surface.
 
