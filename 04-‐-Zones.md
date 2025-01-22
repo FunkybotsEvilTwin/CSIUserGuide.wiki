@@ -80,7 +80,7 @@ ZoneEnd
 * **TrackFXMenu**- Used for activating FX.zon files - shows the same FX Slot across multiple channels.
 * **TrackSend**- Used for controlling the same Send slot across multiple channels.
 * **TrackReceive**- Used for controlling the same Receive slot across multiple channels.
-* **SelectedTrackFX**- This AssociatedZone does not need to be defined in the AssociatedZone list in the Home zone. It works to enable any FX on the selected track you have a mapping for and relies on the fx.zon.
+* **SelectedTrackFX**- This works to enable any FX on the selected track you have a mapping for and relies on the FX Zone. You can have multiple plugins on the selected track mapped simultaneously with careful planning of your FX zones.
 * **Folder**- Used to map folder tracks to the surface. Hides non-folder tracks.
 * **VCA**- Used to map VCA tracks to the surface. Hides non-VCA tracks.
 * **Custom** - Users can create custom zones.
