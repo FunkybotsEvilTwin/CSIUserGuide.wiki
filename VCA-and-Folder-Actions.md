@@ -173,4 +173,7 @@ VCA navigation allows you to easily organize and access tracks by navigating thr
    - To return to viewing only the top-level VCA tracks, press Select again on the parent VCA track (e.g., "Drums").  
    - **Result:** The view now shows only the top-level VCA tracks.
 
+6. **To Deactivate the VCA Zone**
+   - To return to return home you can either press the button assigned to GoZone VCA again (this toggles it off) or GoHome  
+
 VCA navigation helps keep your track organization clear and ensures only the relevant tracks for your current workflow are visible.
