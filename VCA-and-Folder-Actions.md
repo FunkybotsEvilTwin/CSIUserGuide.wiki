@@ -139,7 +139,7 @@ Folder navigation allows you to easily organize and access tracks by navigating 
    - To return to viewing only the top-level folder tracks, press Select again on the parent folder track (e.g., "Drum Bus").  
    - **Result:** The view now shows only the top-level folder tracks.
 
-6. **To Deactivate the Folder Zone*
+6. **To Deactivate the Folder Zone**
    - To return to return home you can either press the button assigned to GoZone Folder again (this toggles it off) or GoHome  
 
 Folder navigation helps keep your track organization clear and ensures only the relevant tracks for your current workflow are visible.
