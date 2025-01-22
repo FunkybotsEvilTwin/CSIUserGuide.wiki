@@ -111,3 +111,35 @@ Zone "Folder"
     ChannelRight                Bank Folder 1
 ZoneEnd
 ```
+
+### Folder Navigation in CSI
+
+Folder navigation allows you to easily organize and access tracks by navigating through folder hierarchies on your surface. Assuming your `TrackToggleFolderSpill` action is assigned to the Select button in your folder zone, here's how it works:
+
+1. **Activate the Folder Zone**  
+   - Activating the Folder Zone on your surface displays all top-level folder parent tracks.
+
+2. **Accessing Child Tracks**  
+   - Press the Select button on a folder parent track
+   - **Example:** Press Select on the "Drum Bus" folder track.  
+   - **Result:** The parent folder track (e.g., "Drum Bus") will appear on the left, and its child tracks will be displayed on the right. All other tracks outside this folder will be hidden.
+
+3. **Navigating Sub-Folders**  
+   - Sub-folders within a folder will appear to the right of the parent track.  
+   - **Example:** Within the "Drum Bus" folder, you have a "Kick Bus" sub-folder containing "Kick In" and "Kick Out" tracks.  
+   - To view these child tracks, press Select on the sub-folder (e.g., "Kick Bus").  
+   - **Result:** The sub-folder's parent track (e.g., "Kick Bus") will appear on the left, and its child tracks (e.g., "Kick In" and "Kick Out") will appear on the right. All other tracks outside of this sub-folder will be hidden.
+
+4. **Navigating Backwards**  
+   - To move back up the folder hierarchy, press Select on the parent track shown to the left.  
+   - **Example:** Press Select on the "Kick Bus" parent track.  
+   - **Result:** You will navigate back to the "Drum Bus" folder level.
+
+5. **Returning to Top-Level Folders**  
+   - To return to viewing only the top-level folder tracks, press Select again on the parent folder track (e.g., "Drum Bus").  
+   - **Result:** The view now shows only the top-level folder tracks.
+
+6. **To Deactivate the Folder Zone*
+   - To return to return home you can either press the button assigned to GoZone Folder again (this toggles it off) or GoHome  
+
+Folder navigation helps keep your track organization clear and ensures only the relevant tracks for your current workflow are visible.
