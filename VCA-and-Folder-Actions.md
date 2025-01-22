@@ -14,7 +14,7 @@ If you prefer to work with Reaper's Folder tracks, which have the advantage of p
 The process is basically: 1) press a button you've assigned on your surface to activate the Folder Zone, where your surface will only show Folder tracks, then 2) press another button to "spill" (expand) the tracks feeding a particular Folder out to the rest of the surface.
 ```
 Zone Home
-    EQ                          GoZone Folder
+    Pan    GoZone Folder
 
 ```
 
@@ -104,7 +104,7 @@ But let's say you're mixing using VCA's and you've got your Drum VCA but you sti
 The process is basically: 1) press a button you've assigned on your surface to activate the VCA Go Zone, where your surface will only show VCA tracks, then 2) press another button to "spill" (expand) the tracks feeding a particular VCA fader out to the rest of the surface.
 ```
 Zone Home
-    Pan                         GoZone VCA
+    Global+Pan    GoZone VCA
 
 ```
 
