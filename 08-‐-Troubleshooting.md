@@ -86,7 +86,7 @@ If you're still experiencing issues, post in the Reaper forum's [CSI thread](htt
 
 If not all tracks in your Reaper project are appearing on your control surface, there are several potential causes and solutions:
 
-## Potential Cause #1. **CSI Visibility Following TCP or MCP**
+### Potential Cause #1. **CSI Visibility Following TCP or MCP**
 #### Cause:
 - CSI is set to follow the Track Control Panel (TCP) or Mixer Control Panel (MCP) in Reaper, and the track is hidden in the selected panel.
 
@@ -103,7 +103,14 @@ If not all tracks in your Reaper project are appearing on your control surface, 
 - Enable **"Ensure Selected Track Visible in Both CSI and Reaper"** in CSI settings.
 - Modify the `home.zon` file to include `SelectedTrackBank` actions in your banking buttons to align CSI with Reaper’s track focus.
 
-### Potential Cause #3. **"Scroll View When Tracks Activated" Enabled in Reaper**
+### Potential Cause #3. **Track Zones on Multiple Surfaces**
+#### Cause:
+- If you have multiple surfaces that use Track Zones, they all count towards the CSI track count. Example: an SSL UF1 configured to use a Track zone combined with a UF8. In that case, the UF1 will get either the first or last track in the bank depending on how it's configured in CSI, which may not be desired.
+
+#### Fix:
+- If that's not the desired behavior, you could use a SelectedTrack zone for the single-fader surface rather than a Track zone.
+
+### Potential Cause #4. **"Scroll View When Tracks Activated" Enabled in Reaper**
 #### Cause:
 - This setting can cause Reaper’s mixer to scroll in unexpected ways, leading to mismatches between Reaper and the surface.
 
