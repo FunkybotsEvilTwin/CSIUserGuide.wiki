@@ -1,5 +1,18 @@
-Here are some steps in Troubleshooting common CSI problems.
+# Troubleshooting Common CSI Problems
+This troubleshooting guide provides solutions to common issues encountered when using the Control Surface Integrator (CSI) with Reaper. Whether you're setting up for the first time or encountering unexpected behavior, the following steps can help resolve your problem efficiently.
 
+## Table of Contents
+1. [CSI Doesn't Appear in the Dropdown in Reaper's Preferences -> Control/OSC/Web](#csi-doesnt-appear-in-the-dropdown-in-reapers-preferences--controloscweb)
+2. [I Can't Find Surface Files for My MIDI Device](#i-cant-find-surface-files-for-my-midi-device)
+3. [My Device Is Setup in CSI But Is Still Not Being Recognized](#my-device-is-setup-in-csi-but-is-still-not-being-recognized)
+4. [Not All Tracks Showing on the Surface](#not-all-tracks-showing-on-the-surface)
+5. [Some of the New CSI Features Are Not Working](#some-of-the-new-csi-features-are-not-working)
+6. [I'm Seeing Strange Behavior With Button Lights on My Surface](#im-seeing-strange-behavior-with-button-lights-on-my-surface)
+7. [Report a Potential Bug](#report-a-potential-bug)
+8. [Other Troubleshooting Tips](#other-troubleshooting-tips)
+9. [Something I Saw on This Wiki Isn't Accurate or Isn't Working](#something-i-saw-on-this-wiki-isnt-accurate-or-isnt-working)
+
+---
 ---
 
 ## CSI Doesn't Appear in the Dropdown in Reaper's Preferences -> Control/OSC/Web
@@ -8,7 +21,7 @@ If you're not seeing CSI in the dropdown when you go to add a surface in Reaper.
 1. Make sure the .dll or .dylib is installed in your Reaper resource path's "UserPlugins" folder
 2. Are you running an older Reaper build? Try updating to the latest version.
 3. Mac Users: the minimum version of MacOS supported is 10.15 (Catalina). Apple Silicon is natively supported.
-4. Windows Users: the Microsoft Visual C++ 2019 runtime is required. You may already have this installed on your system, but if you successfully install CSI and do not see the CSI option in Reaper's control surface preferences you will need to [download and install the 64bit version of the C++ runtime.](https://aka.ms/vs/16/release/VC_redist.x64.exe)
+4. Windows Users: the Microsoft Visual C++ 2005 runtime is required. You may already have this installed on your system, but if you successfully install CSI and do not see the CSI option in Reaper's control surface preferences you will need to download and install the [Microsoft Visual C++ 2005 Redistributable Package](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170#2005-version).
 
 If none of these apply to your situation and you're still having trouble, please post in the [the main CSI thread](https://forum.cockos.com/showthread.php?t=183143) in the Reaper Control Surface's sub-forum.
 
@@ -19,44 +32,53 @@ First, check the CSI Support Files to check if your device is one of the include
 
 If your device is not included, does it support MCU? If yes, the MCU or X-Touch support files may work and could be considered good starting points.
 
-If your device is not included in that list, you have two options: 1) post in the [CSI Device Setup thread](https://forum.cockos.com/showthread.php?t=245280) in the Reaper forums and ask if anyone else with the surface has files they can share or 2) read the [[Message Generators]] and [[Feedback Processors]] pages and create your own .mst file for your surface. It's a one-time job. Once you've mapped all the controls on your surface, read the [[Zones]] page for information on how to map those controls. Post in the [CSI Device Setup thread](https://forum.cockos.com/showthread.php?t=245280) if you need additional help.
+If your device is not included in that list, you have two options: 1) post in the [CSI Device Setup thread](https://forum.cockos.com/showthread.php?t=245280) in the Reaper forums and ask if anyone else with the surface has files they can share or 2) read the [[Message Generators]] and [[Feedback Processors]] pages and create your own .mst file for your surface. It's a one-time job. Once you've mapped all the controls on your surface, read the [[Zones|04-‐-Zones]] page for information on how to map those controls. Post in the [CSI Device Setup thread](https://forum.cockos.com/showthread.php?t=245280) if you need additional help.
 
 ---
 
-## My device is setup in CSI but is still not being recognized
-This is a big topic with a lot of possible solutions, but the first thing to check is to make sure that CSI and your control surface are talking to each other. To do that...
+## My device is set up in CSI but is still not being recognized
 
-1. Open Reaper
-2. Run the action "CSI Toggle Show Input from Surfaces" AND...
-3. Run the action "CSI Toggle Show Raw Input from Surfaces"
-4. Move some knobs on your control surface and/or press some buttons.
+This is a big topic with a lot of possible solutions, but the first thing to check is to ensure that CSI and your control surface are communicating. To do that:
 
-Expected Result: 
+1. Open Reaper's Preferences > Control/OSC/Web > then double-click Control Surface Integrator
+2. Go to CSI's **Settings** and click the **Advanced** button.
+3. Enable the checkboxes for:  
+   - **Show Input from Surfaces**  
+   - **Show Raw Input from Surfaces**  
+4. Press ok
+5. Move some knobs on your control surface and/or press some buttons.
 
-a. You should see a Reaconsole window open up as soon as you move something on the control surface. If Reaconsole doesn't open, that points to a problem with CSI's ability to receive input from the hardware. First, **make sure your device is DISABLED in Reaper's Preferences -> Audio -> MIDI Devices**. That may sound counter-intuitive but CSI needs to be able to access your MIDI ports and if Reaper is using them, CSI cannot access them. Also, make sure some other program isn't already using the ports and they're available. 
+### Expected Result
 
-b. If you _do_ see the Reaconsole window, you're hoping to see something like this...
+**a.** You should see a Reaconsole window open as soon as you move something on the control surface. If the Reaconsole window does not open, this indicates a problem with CSI's ability to receive input from the hardware.  
+- First, **ensure your device is DISABLED in Reaper's Preferences -> Audio -> MIDI Devices**. This may seem counter-intuitive, but CSI requires direct access to your MIDI ports. If Reaper is using them, CSI cannot access them.  
+- Additionally, check that no other programs are using the MIDI ports and that they are available.  
+
+**b.** If you _do_ see the Reaconsole window, you should see something like this:  
 ```
 IN <- MFTwister RotaryA1 -0.001000
 IN <- MFTwister b0  00  3f 
 ```
 
-...the first line is showing that the .mst works because you can see the widget name. The second line is showing the raw input from surface. If you're only seeing the second line and not the first, then that points to a problem in the .mst file or the surface itself. Things to check: does the surface have different modes? Maybe you're in the wrong one for the .mst.
+- The first line indicates that the `surface.txt` file is functioning because the widget name is displayed.  
+- The second line shows raw input from the surface.  
 
-Worst case, you may have to create/edit the .mst file. If all I saw was this...
+If you only see the second line and not the first, this suggests an issue with the `surface.txt` file or the control surface itself. Things to check:  
+- Does the surface have different modes? Ensure it is in the correct mode for the `surface.txt` file.  
+
+If necessary, you may need to create or edit the `surface.txt` file. For example, if all you see is this:  
+
 ```
 IN <- MFTwister b0  00  3f 
 ```
 
-...I'd have have to go into the .mst file and create a widget from that like this (see [[Message Generators]] for more details)...
-```
-Widget RotaryA1 RotaryWidgetClass
-    Encoder b0 00 7f
-    FB_Fader7Bit b0 00 00
-WidgetEnd
-```
+...you would need to update the `surface.txt` file to define a widget for that input. Refer to the [[Surface.txt|06-‐-Surface.txt-Files]] section for more details.  
 
-If that all seems in order: 1) make sure your .zon files are up to date, and 2) make sure your csi.ini is up to date (you can always delete your CSI.ini and create a new one from scratch). If you're still having trouble, post in the [CSI Device Setup thread](https://forum.cockos.com/showthread.php?t=245280) for additional help. 
+If everything in the `surface.txt` file seems in order:  
+1. Verify that your `.zon` files are up to date.  
+2. Ensure your `csi.ini` is current. If needed, delete the existing `csi.ini` and create a new one from scratch.  
+
+If you're still experiencing issues, post in the Reaper forum's [CSI thread](https://forum.cockos.com/showthread.php?t=183143) for additional help.  
 
 ---
 
@@ -109,6 +131,24 @@ If you are running an Exp build, and a brand-new feature still isn't working as 
 
 ## I'm Seeing Strange Behavior With Button Lights on My Surface
 If you're seeing strange behavior with button lights, like blinking lights, or lights remaining on when you don't expect them to, but you've confirmed everything else looks good, then see the [[Widget Modes]] page for information on how to turn Feedback off for a particular action or actions.  
+
+---
+
+## Report a Potential Bug
+
+If you think you've found a potential bug, or you're seeing some unexpected behavior:
+
+1. Go to the CSI thread in the Reaper Forums - `MIDI Hardware, Control Surfaces and OSC` subforum.
+2. Post the details of your issue with a description of the problem, bulleted steps to reproduce, and expected results vs. actual
+3. It's also helpful to see the surface folder - zip it up and attach it
+4. If the issue is in a specific zone, you can also post a copy of your zone in the forum by wrapping it code as shown below
+
+```
+[code]
+Your sample zone.
+[/code]
+
+```
 
 ---
 
