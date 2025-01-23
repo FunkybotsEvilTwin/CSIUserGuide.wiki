@@ -125,7 +125,7 @@ If you see something in the CSI Changelog page here but it's not working on your
 
 The Exp builds can be found [here](https://stash.reaper.fm/v/42044/CSI%20Exp.zip).
 
-If you are running an Exp build, and a brand-new feature still isn't working as expected, please post in the main CSI thread in the Reaper Control Surface's sub-forum. You may have found a bug.
+If you are running an Exp build, and a brand-new feature still isn't working as expected, please post in the main [CSI thread](https://forum.cockos.com/showthread.php?t=183143) in the Reaper Control Surface's sub-forum. You may have found a bug.
 
 ---
 
@@ -138,7 +138,7 @@ If you're seeing strange behavior with button lights, like blinking lights, or l
 
 If you think you've found a potential bug, or you're seeing some unexpected behavior:
 
-1. Go to the CSI thread in the Reaper Forums - `MIDI Hardware, Control Surfaces and OSC` subforum.
+1. Go to the [CSI thread](https://forum.cockos.com/showthread.php?t=183143) in the Reaper Forums - `MIDI Hardware, Control Surfaces and OSC` subforum.
 2. Post the details of your issue with a description of the problem, bulleted steps to reproduce, and expected results vs. actual
 3. It's also helpful to see the surface folder - zip it up and attach it
 4. If the issue is in a specific zone, you can also post a copy of your zone in the forum by wrapping it code as shown below
