@@ -87,40 +87,40 @@ If you're still experiencing issues, post in the Reaper forum's [CSI thread](htt
 If not all tracks in your Reaper project are appearing on your control surface, there are several potential causes and solutions:
 
 ### Potential Cause #1. **CSI Visibility Following TCP or MCP**
-#### Cause:
+**Cause:**
 - CSI is set to follow the Track Control Panel (TCP) or Mixer Control Panel (MCP) in Reaper, and the track is hidden in the selected panel.
 
-#### Solution:
+**Solution:**
 - **Option 1**: Change CSI to follow the other panel (TCP or MCP).
 - **Option 2**: Adjust track visibility settings within Reaper to ensure the desired tracks are visible in the chosen panel.
 
 
 ### Potential Cause #2. **"Surface and Mixer Scroll Together" Enabled**
-#### Cause:
+**Cause:**
 - This setting is enabled, and the Reaper mixer has reached its scrolling limit, preventing CSI from displaying additional channels on the surface.
 
-#### Workaround:
+**Workaround:**
 - Enable **"Ensure Selected Track Visible in Both CSI and Reaper"** in CSI settings.
 - Modify the `home.zon` file to include `SelectedTrackBank` actions in your banking buttons to align CSI with Reaper’s track focus.
 
 ### Potential Cause #3. **Track Zones on Multiple Surfaces**
-#### Cause:
+**Cause:**
 - If you have multiple surfaces that use Track Zones, they all count towards the CSI track count. Example: an SSL UF1 configured to use a Track zone combined with a UF8. In that case, the UF1 will get either the first or last track in the bank depending on how it's configured in CSI, which may not be desired.
 
-#### Fix:
+**Solution:**
 - If that's not the desired behavior, you could use a SelectedTrack zone for the single-fader surface rather than a Track zone.
 
 ### Potential Cause #4. **"Scroll View When Tracks Activated" Enabled in Reaper**
-#### Cause:
+**Cause**
 - This setting can cause Reaper’s mixer to scroll in unexpected ways, leading to mismatches between Reaper and the surface.
 
-#### Solution:
+**Solution:**
 - Disable **"Scroll view when tracks activated"** in Reaper’s mixer settings:
   1. Open **Reaper Preferences**.
   2. Navigate to **Mixer Settings**.
   3. Uncheck **"Scroll view when tracks activated"**.
 
-#### Reference Image
+**Reference Image**
 ![Scroll View When Tracks Activated](https://i.imgur.com/qVUJeUg.png)
 
 Disabling this option ensures better synchronization between Reaper and CSI, allowing all intended tracks to display correctly on your surface.
