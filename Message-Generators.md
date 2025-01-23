@@ -284,7 +284,7 @@ WidgetEnd
 ## Default Encoder Customization
 CSI allows you to store default encoder customization curves, as well as default "tick" sizes (the step size for each encoder "tick") in your surface.txt file rather than being required to define this in each zone file. This approach is recommended to cut down on the complexity required for smooth acceleration curves in FX.zon files, which cuts down on the complexity and the amount of syntax required. 
 
-These settings are global. You can also further customize the encoder response for individual parameters/actions within your zone files as outlined in [[Encoder Customization|Encoder-Customization]].
+These settings are global. You can also further customize the encoder response for individual parameters/actions within your zone files as outlined in [[Encoder Customization|Encoder-&-Paramater-Customization]].
 
 ### RotaryWidgetClass and JogWheelWidgetClass
 RotaryWidgetClass is designed to help streamline how encoders are defined in surface.txt files and tell CSI which widgets are encoders. There are multiple elements to how this is used in an surface.txt file. 
