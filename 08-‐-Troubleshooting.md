@@ -114,15 +114,15 @@ If some tracks from your Reaper project are not appearing on your control surfac
 **Cause**
 - This setting can cause Reaper’s mixer to scroll in unexpected ways, leading to mismatches between Reaper and the surface.
 
-**Solution:**
+**Potential Solution:**
 - Disable **"Scroll view when tracks activated"** in Reaper’s mixer settings:
-  1. Open **Reaper Preferences**.
-  2. Navigate to **Mixer Settings**.
+  1. Open **Reaper's Mixer**.
+  2. Right-click in some empty space
   3. Uncheck **"Scroll view when tracks activated"**.
 
-![Scroll View When Tracks Activated](https://i.imgur.com/qVUJeUg.png)
+Disabling this option can ensure better synchronization between Reaper and CSI, allowing all intended tracks to display correctly on your surface.
 
-Disabling this option ensures better synchronization between Reaper and CSI, allowing all intended tracks to display correctly on your surface.
+![Scroll View When Tracks Activated](https://i.imgur.com/qVUJeUg.png)
 
 ---
 
