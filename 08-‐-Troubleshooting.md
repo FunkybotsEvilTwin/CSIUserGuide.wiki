@@ -120,7 +120,6 @@ If not all tracks in your Reaper project are appearing on your control surface, 
   2. Navigate to **Mixer Settings**.
   3. Uncheck **"Scroll view when tracks activated"**.
 
-**Reference Image**
 ![Scroll View When Tracks Activated](https://i.imgur.com/qVUJeUg.png)
 
 Disabling this option ensures better synchronization between Reaper and CSI, allowing all intended tracks to display correctly on your surface.
