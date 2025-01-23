@@ -11,7 +11,7 @@ Message Generators allow you to define what MIDI messages the surface sends to C
 * [[MotorizedFaderWithoutTouch|Message-Generators#motorizedfaderwithouttouch]] - added for the Behringer X32/xAir/MIDAS series consoles which have motirized faders with no touch sensitivity
 * [[FaderportClassicFader14Bit|Message-Generators#faderportclassicfader14bit]] - for use with the Faderport Classic by Presonus
 
-Additionally, the [[Default Encoder Customization|Message-Generators#default_encoder_customization]] and [[Custom Encoder Customization|Encoder-&-Paramater-Customization]] sections of this Wiki describe some additional features around how to set defaults and otherwise customize encoders.
+Additionally, the [[Default Encoder Customization|Message-Generators#default-encoder-customization]] and [[Custom Encoder Customization|Encoder-&-Paramater-Customization]] sections of this Wiki describe some additional features around how to set defaults and otherwise customize encoders.
 
 ## Widgets, What Are They, How To Create One
 A "widget" is the CSI catch-all term for a control. In CSI, we name the controls on the surface, define what they're capable of, what type of control they are, and what address they use. This bundle of information is a "widget" and what will be used in our [[Zones]] for defining the mapping. MIDI widgets go in an surface.txt file. OSC widgets would exist in an .ost file.
