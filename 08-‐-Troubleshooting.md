@@ -84,7 +84,7 @@ If you're still experiencing issues, post in the Reaper forum's [CSI thread](htt
 
 ## Not All Tracks Showing on the Surface
 
-If not all tracks in your Reaper project are appearing on your control surface, there are several potential causes and solutions:
+If some tracks from your Reaper project are not appearing on your control surface, there are several potential causes and solutions:
 
 ### Potential Cause #1. **CSI Visibility Following TCP or MCP**
 **Cause:**
