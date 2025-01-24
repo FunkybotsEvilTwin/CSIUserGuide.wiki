@@ -1,24 +1,26 @@
-* [[NoAction|Other Actions#NoAction]]
-* [[FixedTextDisplay|Other Actions#FixedTextDisplay]]
-* [[FixedRGBColorDisplay|Other Actions#FixedRGBColorDisplay]]
-* [[ClearAllSolo|Other Actions|ClearAllSolo]]
-* [[ToggleChannel|Other Actions#togglechannel]]
-* [[SendMIDIMessage|Other Actions#sendmidimessage]]
-* [[SendOSCMessage|Other Actions#sendoscmessage]]
-* [[SetXTouchDisplayColors|Other Actions#setxtouchdisplaycolors-restorextouchdisplaycolors]]
-* [[RestoreXTouchDisplayColors|Other Actions#setxtouchdisplaycolors-restorextouchdisplaycolors]]
-* [[Speak|Other Actions#speak]]
-* [[SpeakFXMenuName|Other Actions#speakfxmenuname-speaktracksenddestination-speaktrackreceivesource]]
-* [[SpeakTrackSendDestination|Other Actions#speakfxmenuname-speaktracksenddestination-speaktrackreceivesource]]
-* [[SpeakTrackReceiveSource|Other Actions#speakfxmenuname-speaktracksenddestination-speaktrackreceivesource]]
-* [[ToggleRestrictTextLength|Other Actions#togglerestricttextlength]]
-* [[ToggleUseLocalModifiers|Other Actions#toggleuselocalmodifiers]]
-* [[ToggleUseLocalFXSlot|Other Actions#toggleuselocalfxslot]]
-* [[SetHoldTime|Other Actions#setholdtime]]
-* [[SetLatchTime|Other Actions#setlatchtime]]
-* [[CSINameDisplay|Other Actions#csinamedisplay-csiversiondisplay]]
-* [[CSIVersionDisplay|Other Actions#csinamedisplay-csiversiondisplay]]
+* [[NoAction|Other Actions#noaction]]  
+* [[FixedTextDisplay|Other Actions#fixedtextdisplay]]  
+* [[ToggleFollowMCP|Other Actions#togglefollowmcp]]  
+* [[FixedRGBColorDisplay|Other Actions#fixedrgbcolordisplay]]  
+* [[ClearAllSolo|Other Actions#clearallsolo]]  
+* [[ToggleChannel|Other Actions#togglechannel]]  
+* [[SendMIDIMessage|Other Actions#sendmidimessage]]  
+* [[SendOSCMessage|Other Actions#sendoscmessage]]  
+* [[SetXTouchDisplayColors|Other Actions#setxtouchdisplaycolors-restorextouchdisplaycolors]]  
+* [[RestoreXTouchDisplayColors|Other Actions#setxtouchdisplaycolors-restorextouchdisplaycolors]]  
+* [[Speak|Other Actions#speak]]  
+* [[SpeakFXMenuName|Other Actions#speakfxmenuname-speaktracksenddestination-speaktrackreceivesource]]  
+* [[SpeakTrackSendDestination|Other Actions#speakfxmenuname-speaktracksenddestination-speaktrackreceivesource]]  
+* [[SpeakTrackReceiveSource|Other Actions#speakfxmenuname-speaktracksenddestination-speaktrackreceivesource]]  
+* [[ToggleRestrictTextLength|Other Actions#togglerestricttextlength]]  
+* [[ToggleUseLocalModifiers|Other Actions#toggleuselocalmodifiers]]  
+* [[ToggleUseLocalFXSlot|Other Actions#toggleuselocalfxslot]]  
+* [[SetHoldTime|Other Actions#setholdtime]]  
+* [[SetLatchTime|Other Actions#setlatchtime]]  
+* [[CSINameDisplay|Other Actions#csinamedisplay-csiversiondisplay]]  
+* [[CSIVersionDisplay|Other Actions#csinamedisplay-csiversiondisplay]]  
 
+---
 
 ## NoAction
 The cunningly named NoAction action, does nothing. I'll just pause for a second while that sinks in. Now, contrary to what you might be thinking, this can be really useful. 
@@ -75,10 +77,16 @@ ZoneEnd
 ## FixedTextDisplay
 Use the FixedTextDisplay action when you want to show static text within one of your displays. For instance, in this example, holding Shift and pressing RotaryPushA1 will reset (center) FXParam 1 on a particular fx.zon. But I want to leave myself a reminder of this functionality, so I added a message that will say "Press to Reset" on the lower display for that widget as soon as I engage the Shift modifier.
 ```
-     Shift+RotaryPushA1        FXParam 1 [ 0.5 ]
-     Shift+DisplayLowerA1      FixedTextDisplay "Press to Reset"
+    Shift+RotaryPushA1        FXParam 1 [ 0.5 ]
+    Shift+DisplayLowerA1      FixedTextDisplay "Press to Reset"
 ```
 
+## ToggleFollowMCP
+ToggleFollowMCP allows you to dynamically toggle between CSI's track visibility following Reaper's Mixer Control Panel (MCP) or the Track Control Panel (TCP).
+```
+Zone Home
+    Outputs    ToggleFollowMCP
+```
 
 ## FixedRGBColorDisplay
 Use this if you want to have a supported display widget [Select buttons on FaderPort8/16] change color in a particular zone. The values in the squiggly brackets represent the RGB (red, green, blue) color values. 
