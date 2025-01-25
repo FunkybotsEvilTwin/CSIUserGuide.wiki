@@ -186,7 +186,8 @@ Used with `FB_SCE24Encoder` to customize encoder functionality and LED rings.
 
 - **LEDRingColors**  
   Allows a range of colors for multi-colored LED rings.  
-  **Example:** `LEDRingColors=#ff0000ff,#00ff00ff,#0000ffff`
+  **Example (one color):** `LEDRingColors=#0000ffff`
+  **Example (multiple colors):** `LEDRingColors="3-7-#00ff00ff+8-12-#ffff00ff+13-18-#ff0000ff"`
 
 - **Push**  
   Defines the button press action for the encoder.  
