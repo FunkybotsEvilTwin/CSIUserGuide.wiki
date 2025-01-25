@@ -134,7 +134,8 @@ When using **FB_FP8ScribbleLine1**, **FB_FP8ScribbleLine2**, etc., the following
 - `TextInvert=Yes`  
 - `TextInvert=No`  
 
-Zone "Track"
+```
+Zone Track
   ScribbleStripMode Mode=0 // default mode -> 3 lines + valuebar
   
   ScribbleLine1_|          TrackNameDisplay   TextAlign=Left
@@ -144,6 +145,7 @@ Zone "Track"
   ValueBar|                TrackPanAutoLeft   BarStyle=BiPolar
   Alt+ValueBar|            TrackPanAutoRight  BarStyle=Fill
   Toggle+ValueBar|         TrackPanAutoRight  BarStyle=Fill
+```
   
 ---
 
