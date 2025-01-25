@@ -1,6 +1,6 @@
 ## Widget Properties
 
-Widget Properties are used to send additional, specific instructions to a widget. These properties are defined in zone files and appear after the action command. The syntax for defining widget properties is `[PropertyName]=[PropertyValue]`.
+Widget Properties are used to send additional, specific instructions to a widget. These properties are defined in Zone files and appear after, but on the same row as, the action. The syntax for defining widget properties is `[PropertyName]=[PropertyValue]`.
 
 For example, on an MCU-style device, you can set the feedback of a rotary encoder to vary between modes such as **Dot**, **BoostCut**, **Fill**, and **Spread**. Alternatively, you can disable feedback for a particular action.
 
