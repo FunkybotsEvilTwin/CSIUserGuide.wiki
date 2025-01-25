@@ -918,6 +918,6 @@ Zone "Track"
     Display3A|              NoAction
     Display4A|              NoAction
                            
-    RotaryA|                TrackVolumeWithMeterAverageLR RingStyle=Fill LEDRingColor=#0000ffff PushColor=#003f00ff
+    RotaryA|                TrackVolumeWithMeterAverageLR RingStyle=Fill LEDRingColor=#0000ffff
     RotaryPushA|            TrackVolume [ 0.716 ]
 ```
