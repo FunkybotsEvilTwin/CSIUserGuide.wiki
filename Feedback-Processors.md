@@ -860,13 +860,13 @@ Widget RotaryA1 RotaryWidgetClass
 WidgetEnd
 ```
 
-**Supported Widget Properties:** `RingStyle`, `LEDRingColor`, `LEDRingColors`, `Push`, `PushColor`
+**Supported Widget Properties:** `RingStyle`, `LEDRingColor`, `LEDRingColors`
 
 **Zone Example:** One LEDRingColor...
 ```
 Zone Track
                            
-    RotaryA|                TrackVolumeWithMeterAverageLR RingStyle=Fill LEDRingColor=#0000ffff PushColor=#003f00ff
+    RotaryA|                TrackVolumeWithMeterAverageLR RingStyle=Fill LEDRingColor=#0000ffff
     RotaryPushA|            TrackVolume [ 0.716 ]
 ```
 
