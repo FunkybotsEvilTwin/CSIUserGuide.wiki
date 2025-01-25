@@ -862,12 +862,20 @@ WidgetEnd
 
 **Supported Widget Properties:** `RingStyle`, `LEDRingColor`, `LEDRingColors`, `Push`, `PushColor`
 
-**Zone Example:**
+**Zone Example:** One LEDRingColor...
 ```
 Zone Track
                            
     RotaryA|                TrackVolumeWithMeterAverageLR RingStyle=Fill LEDRingColor=#0000ffff PushColor=#003f00ff
     RotaryPushA|            TrackVolume [ 0.716 ]
+```
+
+**Zone Example:** Green, Yellow, Red LEDRingColors. You can also tweak the individual ring colors of the SCE24's Encoders as shown below. 
+```
+Zone Track
+                           
+    RotaryA|        TrackVolumeWithMeterAverageLR RingStyle=Fill LEDRingColors="3-7-#00ff00ff+8-12-#ffff00ff+13-18-#ff0000ff"
+    RotaryPushA|    TrackVolume [ 0.716 ]
 ```
 
 ## FB_SCE24EncoderText
