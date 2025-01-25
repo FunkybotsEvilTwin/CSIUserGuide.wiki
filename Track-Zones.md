@@ -240,10 +240,10 @@ The following CSI actions are available for controlling Reaper's track controls.
 * [[TrackOutputMeter|Track-Zones#trackoutputmeter]]
 * [[TrackOutputMeterAverageLR|Track-Zones#trackoutputmeteraveragelr]]
 * [[TrackOutputMeterMaxPeakLR|Track-Zones#trackoutputmetermaxpeaklr]]
-* [[TrackRecordInputDisplay|Track-Zones#trackrecordinputdisplay]]
-* [[TrackVolumeDB|Track-Zones#trackvolumedb]]
 * [[TrackVolumeWithMeterAverageLR|Track-Zones#trackvolumewithmeteraveragelr-trackvolumewithmetermaxpeaklr]]
 * [[TrackVolumeWithMeterMaxPeakLR|Track-Zones#trackvolumewithmeteraveragelr-trackvolumewithmetermaxpeaklr]]
+* [[TrackRecordInputDisplay|Track-Zones#trackrecordinputdisplay]]
+* [[TrackVolumeDB|Track-Zones#trackvolumedb]]
 * [[TrackPanPercent|Track-Zones#trackpanpercent-trackpanwidthpercent-trackpanlpercent-trackpanrpercent]]
 * [[TrackPanWidthPercent|Track-Zones#trackpanpercent-trackpanwidthpercent-trackpanlpercent-trackpanrpercent]]
 * [[TrackPanLPercent|Track-Zones#trackpanpercent-trackpanwidthpercent-trackpanlpercent-trackpanrpercent]]
@@ -472,23 +472,6 @@ Zone Track
 ZoneEnd
 ```
 
-## TrackRecordInputDisplay
-The TrackRecordInputDisplay option is meant to show you which input a given channel in a track or selected track zone is set to. Examples: Mno 1 = Mono 1, 1+2 = Stereo inputs 1 and 2, MD All = MIDI All, etc.
-```
-Zone Track
-    Option+DisplayLower|     TrackRecordInputDisplay    
-ZoneEnd
-```
-
-## TrackVolumeDB
-TrackVolumeDB can be used for any network-based (e.g. OSC) surfaces that would expect literal db values on a fader widget.
-
-```
-Zone Track
-    Fader|     TrackVolumeDB
-ZoneEnd
-```
-
 ## TrackVolumeWithMeterAverageLR, TrackVolumeWithMeterMaxPeakLR
 These actions are designed for surfaces where you may want to repurpose LED encoder rings to function as meters when audio is playing, or track volume displays when no audio is playing. TrackVolumeWithMeterAverageLR is an average meter, whereas TrackVolumeWithMeterMaxPeakLR is a peak meter. For this to work, the LED encoder rings must be defined as their own standalone widgets.
 
@@ -507,6 +490,23 @@ Zone Track
 
     LEDRingA| TrackVolumeWithMeterMaxPeakLR
 
+ZoneEnd
+```
+
+## TrackRecordInputDisplay
+The TrackRecordInputDisplay option is meant to show you which input a given channel in a track or selected track zone is set to. Examples: Mno 1 = Mono 1, 1+2 = Stereo inputs 1 and 2, MD All = MIDI All, etc.
+```
+Zone Track
+    Option+DisplayLower|     TrackRecordInputDisplay    
+ZoneEnd
+```
+
+## TrackVolumeDB
+TrackVolumeDB can be used for any network-based (e.g. OSC) surfaces that would expect literal db values on a fader widget.
+
+```
+Zone Track
+    Fader|     TrackVolumeDB
 ZoneEnd
 ```
 
