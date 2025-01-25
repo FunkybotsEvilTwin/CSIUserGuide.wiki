@@ -117,6 +117,13 @@ Used with `FB_SCE24LEDButton` to control LED button behavior.
   Specifies the color of the LED button when it is in the "On" state.  
   **Example:** `OnColor=#2f0f0000` (semi-transparent red)
 
+```
+    LEDButton1            Shift         OnColor=#2f0f0000 OffColor=#00000000
+    LEDButton2            Option        OnColor=#2f0f0000 OffColor=#00000000
+    LEDButton3            Control       OnColor=#2f0f0000 OffColor=#00000000
+    LEDButton4            Alt           OnColor=#2f0f0000 OffColor=#00000000
+```
+
 ## SCE24 OLED Button Properties
 Used with `FB_SCE24OLEDButton` to define the text, margins, fonts, and colors for OLED button displays.
 
@@ -134,7 +141,7 @@ Used with `FB_SCE24OLEDButton` to define the text, margins, fonts, and colors fo
   **Example:** `BottomMargin=63`
 
 - **Font**  
-  Specifies the font style or size used for the text.  
+  Specifies the font size used for the text.  
   **Example:** `Font=6`
 
 - **TextColorOff**  
@@ -152,6 +159,16 @@ Used with `FB_SCE24OLEDButton` to define the text, margins, fonts, and colors fo
 - **BackgroundColorOn**  
   Specifies the background color when the OLED button is "On."  
   **Example:** `BackgroundColorOn=#ffff0000` (red)
+
+```
+Zone Home
+
+    OLEDButton1           Stop
+    OLEDButtonDisplay11   Stop           DisplayText=STOP TopMargin=0 BottomMargin=63 Font=6 TextColorOn=#0000ff00 BackgroundColorOn=#ffff0000 TextColorOff=#ffffffff BackgroundColorOff=#000000ff
+    OLEDButtonDisplay21   NoAction
+    OLEDButtonDisplay31   NoAction
+    OLEDButtonDisplay41   NoAction
+```
 
 ## SCE24 Encoder Properties
 Used with `FB_SCE24Encoder` to customize encoder functionality and LED rings.
@@ -177,6 +194,22 @@ Used with `FB_SCE24Encoder` to customize encoder functionality and LED rings.
   Specifies the color for the encoder button when pressed.  
   **Example:** `PushColor=#003f00ff` (green)
 
+One LED Ring Color...
+```
+Zone Track
+                           
+    RotaryA|                TrackVolumeWithMeterAverageLR RingStyle=Fill LEDRingColor=#0000ffff PushColor=#003f00ff
+    RotaryPushA|            TrackVolume [ 0.716 ]
+```
+
+Multiple LED Ring Colors...
+```
+Zone Track
+                           
+    RotaryA|        TrackVolumeWithMeterAverageLR RingStyle=Fill LEDRingColors="3-7-#00ff00ff+8-12-#ffff00ff+13-18-#ff0000ff"
+    RotaryPushA|    TrackVolume [ 0.716 ]
+```
+
 ## SCE24 Encoder Display Properties
 Used with `FB_SCE24EncoderText` to control the text and appearance of encoder displays.
 
@@ -190,7 +223,7 @@ Used with `FB_SCE24EncoderText` to control the text and appearance of encoder di
   **Example:** `BottomMargin=63`
 
 - **Font**  
-  Specifies the font style or size used for the text.  
+  Specifies the font size used for the text.  
   **Example:** `Font=2`
 
 - **TextColor**  
@@ -200,3 +233,15 @@ Used with `FB_SCE24EncoderText` to control the text and appearance of encoder di
 - **BackgroundColor**  
   Specifies the background color for the encoder display.  
   **Example:** `BackgroundColor=#000000ff` (blue)
+
+```
+Zone "Track"
+
+    Display1A|              TrackNameDisplay TopMargin=0 BottomMargin=31 Font=2 TextColor=#ffffffff BackgroundColor=#000000ff
+    Display2A|              TrackVolumeDisplay TopMargin=32 BottomMargin=63 Font=4 TextColor=#ffffffff BackgroundColor=#000000ff
+    Display3A|              NoAction
+    Display4A|              NoAction
+                           
+    RotaryA|                TrackVolumeWithMeterAverageLR RingStyle=Fill LEDRingColor=#0000ffff PushColor=#003f00ff
+    RotaryPushA|            TrackVolume [ 0.716 ]
+```
