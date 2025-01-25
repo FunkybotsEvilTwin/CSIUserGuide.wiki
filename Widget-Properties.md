@@ -155,10 +155,6 @@ Used with `FB_SCE24Encoder` to customize encoder functionality and LED rings.
   **Example (one color):** `LEDRingColors=#0000ffff`
   **Example (multiple colors):** `LEDRingColors="3-7-#00ff00ff+8-12-#ffff00ff+13-18-#ff0000ff"`
 
-- **Push**  
-  Defines the button press action for the encoder.  
-  **Example:** `Push=TrackVolume`
-
 - **PushColor**  
   Specifies the color for the encoder button when pressed.  
   **Example:** `PushColor=#003f00ff` (green)
