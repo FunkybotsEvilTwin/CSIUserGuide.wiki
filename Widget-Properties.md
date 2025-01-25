@@ -70,8 +70,36 @@ RingStyle=Fill
 RingStyle=Spread
 
 ---
+
 # FaderPort8/16 Properties
 The properties described in this section are specific to the Faderport8 and Faderport16 displays.
+
+## FaderPort Scribble Strip Mode Properties
+
+When using **FB_FP8ScribbleStripMode**, the following `Mode` options are available:
+
+- `Mode=0`  
+- `Mode=1`  
+- `Mode=2` 
+- `Mode=3`  
+- `Mode=4`  
+- `Mode=5`
+- `Mode=6`
+- `Mode=7` 
+- `Mode=8`  
+
+```
+Zone Track
+  ScribbleStripMode Mode=0  // default mode -> 3 lines + valuebar
+  
+  ScribbleLine1_|          TrackNameDisplay
+  ScribbleLine2_|          TrackVolumeDisplay
+  ScribbleLine3_|          NoAction
+  ScribbleLine4_|          TrackPanDisplay
+  ValueBar|                TrackPanAutoLeft   BarStyle=BiPolar
+  Alt+ValueBar|            TrackPanAutoRight  BarStyle=Fill
+  Toggle+ValueBar|         TrackPanAutoRight  BarStyle=Fill
+```
 
 ## FaderPort Value Bar Properties
 
@@ -82,14 +110,18 @@ When using the **FB_FaderportValueBar**, the following `BarStyle` options are av
 - `BarStyle=Fill`  
 - `BarStyle=Spread`  
 
-## FaderPort Scribble Strip Mode Properties
-
-When using **FB_FP8ScribbleStripMode**, the following `Mode` options are available:
-
-- `Mode=0`  
-- `Mode=1`  
-- `Mode=2`  
-- `Mode=8`  
+```
+Zone Track
+  ScribbleStripMode Mode=0  // default mode -> 3 lines + valuebar
+  
+  ScribbleLine1_|          TrackNameDisplay
+  ScribbleLine2_|          TrackVolumeDisplay
+  ScribbleLine3_|          NoAction
+  ScribbleLine4_|          TrackPanDisplay
+  ValueBar|                TrackPanAutoLeft   BarStyle=BiPolar
+  Alt+ValueBar|            TrackPanAutoRight  BarStyle=Fill
+  Toggle+ValueBar|         TrackPanAutoRight  BarStyle=Fill
+```
 
 ## FaderPort Scribble Strip Text Properties
 
@@ -102,6 +134,17 @@ When using **FB_FP8ScribbleLine1**, **FB_FP8ScribbleLine2**, etc., the following
 - `TextInvert=Yes`  
 - `TextInvert=No`  
 
+Zone "Track"
+  ScribbleStripMode Mode=0 // default mode -> 3 lines + valuebar
+  
+  ScribbleLine1_|          TrackNameDisplay   TextAlign=Left
+  ScribbleLine2_|          TrackVolumeDisplay TextAlign=Center
+  ScribbleLine3_|          NoAction
+  ScribbleLine4_|          TrackPanDisplay
+  ValueBar|                TrackPanAutoLeft   BarStyle=BiPolar
+  Alt+ValueBar|            TrackPanAutoRight  BarStyle=Fill
+  Toggle+ValueBar|         TrackPanAutoRight  BarStyle=Fill
+  
 ---
 
 # SCE24 Properties
