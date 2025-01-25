@@ -1,4 +1,14 @@
-Widget Properties are designed to send additional, specific, instructions to a given widget and are added after the action in a zone file. For instance, on a typical MCU-style device, you can set the Rotary encoder feedback to vary between Dot, BoostCut, Fill, and Spread modes, or turn off feedback for a given action.
+## Widget Properties
+
+Widget Properties are used to send additional, specific instructions to a widget. These properties are defined in zone files and appear after the action command. The syntax for defining widget properties is `[PropertyName]=[PropertyValue]`.
+
+For example, on an MCU-style device, you can set the feedback of a rotary encoder to vary between modes such as **Dot**, **BoostCut**, **Fill**, and **Spread**. Alternatively, you can disable feedback for a particular action.
+
+Widget Properties can be surface-specific, meaning some properties only apply to certain devices or surfaces. Others work across multiple surfaces and feedback processor types. This page organizes the properties into three categories:
+
+1. **General Properties**: These properties work across various devices and surfaces.
+2. **SCE-24-Specific Properties**: Properties specific to the Sinicon SCE-24 surface.
+3. **FaderPort8/16-Specific Properties**: Properties specific to the Presonus FaderPort 8 and 16 surfaces.
 
 ---
 
