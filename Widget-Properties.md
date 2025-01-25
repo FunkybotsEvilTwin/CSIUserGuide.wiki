@@ -1,6 +1,13 @@
 ## Widget Properties
 Widget Properties are designed to send additional, specific, instructions to a given widget and added after the action in a zone file. For instance, on a typical MCU-style device, you can set the Rotary encoder feedback to vary between Dot, BoostCut, Fill, and Spread modes. Or turning off feedback for a given action.
 
+ * [[Feedback|Widget Properties#feedback]]
+ * [[RingStyle|Widget Properties#ringstyle]]
+ * [[BarStyle|Widget Properties#barstyle]] 
+ * [[BarStyle|Widget Properties#barstyle]]
+ * [[Faderport Display Mode|Widget Properties#faderport_display_mode]]
+ * [[Faderport Text Align|Widget Properties#text_align]]
+
 ### Feedback
 CSI will automatically attempt to display feedback for all actions. However, there may be use-cases where you want to disable feedback (example: you have a button that's constantly lit because the action does not report a toggle state), or where you want CSI to report the feedback state of anything other than the first action in a macro list.
 
@@ -78,3 +85,43 @@ TextAlign=Right
 TextInvert=Yes
 TextInvert=No
 ```
+
+## SCE24 Off Color
+
+## SCE24 On Color
+
+## SCE24 DisplayText
+
+## SCE24 TopMargin
+
+## SCE24 BottomMargin
+
+## SCE24 Font
+
+## SCE24 TextColorOff
+
+## SCE24 TextColorOn
+
+## SCE24 BackgroundColorOff
+
+## SCE24 BackgroundColorOn
+
+## SCE24 RingStyle
+
+## SCE24 LEDRingColor
+
+## SCE24 LEDRingColors
+
+## SCE24 Push
+
+## SCE24 PushColor
+
+## SCE24 TopMargin
+
+## SCE24 BottomMargin
+
+## SCE24 Font
+
+## SCE24 TextColor
+
+## SCE24 BackgroundColor
