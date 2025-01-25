@@ -7,6 +7,27 @@ Widget Properties are designed to send additional, specific, instructions to a g
  * [[BarStyle|Widget Properties#barstyle]]
  * [[Faderport Display Mode|Widget Properties#faderport_display_mode]]
  * [[Faderport Text Align|Widget Properties#text_align]]
+ * [[SCE24 Off Color|Widget Properties#sce24_off_color]]
+ * [[SCE24 On Color|Widget Properties#sce24_on_color]]
+ * [[SCE24 DisplayText|Widget Properties#sce24_displaytext]]
+ * [[SCE24 TopMargin|Widget Properties#sce24_topmargin]]
+ * [[SCE24 BottomMargin|Widget Properties#sce24_bottommargin]]
+ * [[SCE24 Font|Widget Properties#sce24_font]]
+ * [[SCE24 TextColorOff|Widget Properties#sce24_textcoloroff]]
+ * [[SCE24 TextColorOn|Widget Properties#sce24_textcoloron]]
+ * [[SCE24 BackgroundColorOff|Widget Properties#sce24_backgroundcoloroff]]
+ * [[SCE24 BackgroundColorOn|Widget Properties#sce24_backgroundcoloron]]
+ * [[SCE24 RingStyle|Widget Properties#sce24_ringstyle]]
+ * [[SCE24 LEDRingColor|Widget Properties#sce24_ledringcolor]]
+ * [[SCE24 LEDRingColors|Widget Properties#sce24_ledringcolors]]
+ * [[SCE24 Push|Widget Properties#sce24_push]]
+ * [[SCE24 PushColor|Widget Properties#sce24_pushcolor]]
+ * [[SCE24 TopMargin|Widget Properties#sce24_topmargin]]
+ * [[SCE24 BottomMargin|Widget Properties#sce24_bottommargin]]
+ * [[SCE24 Font|Widget Properties#sce24_font]]
+ * [[SCE24 TextColor|Widget Properties#sce24_textcolor]]
+ * [[SCE24 BackgroundColor|Widget Properties#sce24_backgroundcolor]]
+
 
 ## Feedback
 CSI will automatically attempt to display feedback for all actions. However, there may be use-cases where you want to disable feedback (example: you have a button that's constantly lit because the action does not report a toggle state), or where you want CSI to report the feedback state of anything other than the first action in a macro list.
