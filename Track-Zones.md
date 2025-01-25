@@ -447,7 +447,7 @@ Zone Track
 ZoneEnd
 ```
 
-If you have a surface where the meter has right and left channels, you would break those up into two widgets in your .mst and in your Track zone, append the channel number (0=Left, 1=Right) to the end of the TrackOutputMeter action as shown below.
+If you have a surface where the meter has right and left channels, you would break those up into two widgets in your surface.txt and in your Track zone, append the channel number (0=Left, 1=Right) to the end of the TrackOutputMeter action as shown below.
 ```
 Zone Track
      VUMeterLeft|      TrackOutputMeter 0
