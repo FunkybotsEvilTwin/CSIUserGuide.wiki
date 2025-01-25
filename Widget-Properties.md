@@ -22,51 +22,62 @@ Widget Properties are designed to send additional, specific, instructions to a g
 The properties outlined in this section are not specific or unique to any one surface.
 
 ## Feedback
-CSI will automatically attempt to display feedback for all actions. However, there may be use-cases where you want to disable feedback (example: you have a button that's constantly lit because the action does not report a toggle state), or where you want CSI to report the feedback state of anything other than the first action in a macro list.
 
-Example 1. I've got a single action assigned to a widget, but want to disable feedback on an action:
+CSI automatically provides feedback for all actions by default. However, there may be situations where you want to disable feedback. For example, if you have a button that stays lit continuously because the action does not report a toggle state, disabling feedback would prevent that. Additionally, you may want CSI to report the feedback state for actions beyond just the first action in a macro list.
 
+We can use the `Feedback` property to control the feedback behavior.
+
+### Example 1: Disabling feedback for a single action
+
+If you have a single action assigned to a widget but want to disable feedback for that action:
+```
     SomeButton SomeAction Feedback=No
+```
 
+### Example 2: Feedback only on the first action
 
-Example 2. I only want feedback on the first action:
-
+If you want feedback only on the first action, you can disable feedback for the subsequent actions:
+```
     SomeButton SomeAction
     SomeButton AnotherAction Feedback=No
     SomeButton YetAnotherAction Feedback=No
+```
 
 
-Example 3. I want feedback on the middle action only; so I use the new Feedback widget Property to specify which action gets it:
+### Example 3: Feedback only on the middle action
 
+If you want feedback on the middle action only, use the `Feedback` property to disable feedback for the others:
+```
     SomeButton SomeAction Feedback=No
     SomeButton AnotherAction
     SomeButton YetAnotherAction Feedback=No
+```
 
 
-Example 4. I want feedback on the last action only:
+### Example 4: Feedback only on the last action
 
+If you want feedback on the last action only, disable feedback for the earlier actions:
+```
     SomeButton SomeAction Feedback=No
     SomeButton AnotherAction Feedback=No
     SomeButton YetAnotherAction
-
+```
 
 ## RingStyle
+The `RingStyle` property defines the visual feedback behavior of "encoder rings" based on the assigned parameter's value. The available RingStyle options are:
 
+ * **Dot:** A single dot appears on the ring to indicate the current value.
+ * **BoostCut:** The encoder ring will fill to the left or right of the center line, depending on the value.
+ * **Fill:** The ring will be progressively filled from low to high values.
+ * **Spread:** The ring will fill outward from the center in both directions.
+
+```
     Rotary|                     TrackPan RingStyle=Dot
     DisplayLower|      		TrackPanDisplay
 
     Toggle+Rotary|              TrackPanWidth RingStyle=BoostCut
     Toggle+DisplayLower| 	TrackPanWidthDisplay
-
-
-The new functionality is similarly dependent on the type of feedback processor used in your .mst for a given widget.
-
-If using **FB_Encoder**, then the available options are:
-
-RingStyle=Dot
-RingStyle=BoostCut
-RingStyle=Fill
-RingStyle=Spread
+```
 
 ---
 
