@@ -20,6 +20,7 @@ Widget Properties are designed to send additional, specific, instructions to a g
 ---
 
 # General Widget Properties
+The properties outlined in this section are not specific or unique to any one surface.
 
 ## Feedback
 CSI will automatically attempt to display feedback for all actions. However, there may be use-cases where you want to disable feedback (example: you have a button that's constantly lit because the action does not report a toggle state), or where you want CSI to report the feedback state of anything other than the first action in a macro list.
@@ -70,7 +71,7 @@ RingStyle=Spread
 
 ---
 # FaderPort8/16 Properties
-
+The properties described in this section are specific to the Faderport8 and Faderport16 displays.
 
 ## FaderPort Value Bar Properties
 
@@ -104,6 +105,7 @@ When using **FB_FP8ScribbleLine1**, **FB_FP8ScribbleLine2**, etc., the following
 ---
 
 # SCE24 Properties
+The properties outlined in this section are specific to the Sinicon SCE-24.
 
 ## SCE24 LED Button Properties
 Used with `FB_SCE24LEDButton` to control LED button behavior.
