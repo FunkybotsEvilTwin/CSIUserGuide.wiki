@@ -412,7 +412,7 @@ ZoneEnd
 ```
 
 ## FB_MCUTimeDisplay
-FB_MCUTimeDisplay will display the time in Reaper, according to whichever mode Reaper is currently set to display time in. The below example shows what the MCU time display widget would look like in the mcu.mst file.
+FB_MCUTimeDisplay will display the time in Reaper, according to whichever mode Reaper is currently set to display time in. The below example shows what the MCU time display widget would look like in the surface.txt file.
 ```
 Widget TimeDisplay
 	FB_MCUTimeDisplay
@@ -556,12 +556,12 @@ Widget AllBtn
 	FB_FaderportRGB 90 42 7f
 WidgetEnd
 ```
-**Important:** previously named FB_FaderportRGB7Bit (please update any .mst files with the new name). 
+**Important:** previously named FB_FaderportRGB7Bit (please update any surface.txt files with the new name). 
 
 ## FB_FaderportTwoStateRGB 
 FB_FaderportTwoStateRGB is meant to allow the Select button colors of a Faderport8/16 to follow the track selection, but also show a dimmed state when the track is not currently selected. Thanks to [Navelpluisje](https://forum.cockos.com/member.php?u=139512) for contributing this processor!
 
-Here's what that would look like in a Faderport8 or Faderport16.mst file.
+Here's what that would look like in a Faderport8 or Faderport16 surface.txt file.
 ```
 Widget Select1
 	Press 90 4c 7f 90 4c 00
@@ -577,9 +577,9 @@ ZoneEnd
 ```
 
 ## FaderPort8 and FaderPort16 Displays
-CSI supports the Presonus FaderPort8 and FaderPort16 Displays. Each of the 4 display rows requires its own widget in the .mst file.
+CSI supports the Presonus FaderPort8 and FaderPort16 Displays. Each of the 4 display rows requires its own widget in the surface.txt file.
 
-For your .mst, here are the names for the FB generators that correspond to each line on the surface. 
+For your surface.txt, here are the names for the FB generators that correspond to each line on the surface. 
 
 ```
 FB_FP8DisplayUpper
@@ -601,7 +601,7 @@ FB_FP16DisplayLowerMiddle
 FB_FP16DisplayLower // DisplayLower not implemented as of Dec 18 2020 - do not use.
 ```
 
-And here is an example of how the .mst would be mapped out for Display 1 on the Faderport16.
+And here is an example of how the surface.txt would be mapped out for Display 1 on the Faderport16.
 ```
 Widget FPScribbleUpper1
 	FB_FP16DisplayUpper "0"
@@ -622,11 +622,11 @@ WidgetEnd
 
 Note: to change FaderPort Display, Scribbe, and ValueBar Modes see [[Widget Properties]].
 
-**Note:** FB_FP8Display and FB_FP16Display are legacy feedback processors that now correspond to FB_FP8DisplayUpper and FB_FP16DisplayUpper respectively. The legacy versions will continue working for any .mst files where they already exist, but if you're creating a new set of files, you are encouraged to use the newer feedback processors.
+**Note:** FB_FP8Display and FB_FP16Display are legacy feedback processors that now correspond to FB_FP8DisplayUpper and FB_FP16DisplayUpper respectively. The legacy versions will continue working for any surface.txt files where they already exist, but if you're creating a new set of files, you are encouraged to use the newer feedback processors.
 
 
 ## FB_FPVUMeter
-FB_FPVUMeter is a feedback processor designed for the VU meters on a Faderport8/Faderport16 surface. Thanks to [Navelpluisje](https://forum.cockos.com/member.php?u=139512) for contributing this processor! Here's an example of what those meters would look like in an .mst.
+FB_FPVUMeter is a feedback processor designed for the VU meters on a Faderport8/Faderport16 surface. Thanks to [Navelpluisje](https://forum.cockos.com/member.php?u=139512) for contributing this processor! Here's an example of what those meters would look like in an surface.txt.
 ```
 Widget VUMeter1
 	FB_FPVUMeter 0
@@ -702,7 +702,7 @@ WidgetEnd
 ## FB_QConProXMasterVUMeter
 Use this widget for Qcon Pro X|iCON master meters. 
 
-If you have one of these surfaces, your widgets should look like this in the .mst:
+If you have one of these surfaces, your widgets should look like this in the surface.txt:
 
 ```` 
 Widget MasterChannelMeterLeft
