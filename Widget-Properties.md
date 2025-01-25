@@ -1,4 +1,3 @@
-# Widget Properties
 Widget Properties are designed to send additional, specific, instructions to a given widget and are added after the action in a zone file. For instance, on a typical MCU-style device, you can set the Rotary encoder feedback to vary between Dot, BoostCut, Fill, and Spread modes, or turn off feedback for a given action.
 
 ---
