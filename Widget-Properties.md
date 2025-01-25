@@ -6,7 +6,7 @@ Widget Properties are designed to send additional, specific, instructions to a g
  * [[BarStyle|Widget Properties#barstyle]] 
  * [[BarStyle|Widget Properties#barstyle]]
  * [[Faderport Display Mode|Widget Properties#faderport_display_mode]]
- * [[Faderport Text Align|Widget Properties#text_align]]
+ * [[Faderport Text Align|Widget Properties#faderport_text_align]]
  * [[SCE24 Off Color|Widget Properties#sce24_off_color]]
  * [[SCE24 On Color|Widget Properties#sce24_on_color]]
  * [[SCE24 DisplayText|Widget Properties#sce24_displaytext]]
@@ -58,7 +58,7 @@ Example 4. I want feedback on the last action only:
     SomeButton YetAnotherAction
 ```
 
-## RingStyle (For Use With Encoders)
+## RingStyle
 ```
     Rotary|                     TrackPan RingStyle=Dot
     DisplayLower|      		TrackPanDisplay
@@ -77,7 +77,7 @@ RingStyle=Fill
 RingStyle=Spread
 ```
 
-## BarStyle (For Use With FaderPort8/16 Value Bars)
+## BarStyle
 If using **FB_FaderportValueBar**, then the available options are:
 ```
 BarStyle=Normal
@@ -86,7 +86,7 @@ BarStyle=Fill
 BarStyle=Spread
 ```
 
-## FaderPort Display Mode (For Use With FaderPort8/16 Stribble Strips)
+## FaderPort Display Mode
 If using **FB_FP8ScribbleStripMode**, then the available options are:
 ```
 Mode=0
@@ -96,7 +96,7 @@ Mode=2
 Mode=8
 ```
 
-## TextAlign (For Use With FaderPort8/16 Stribble Strips)
+## FaderPort TextAlign
 If using **FB_FP8ScribbleLine1**, etc., then the available options are:
 ```
 TextAlign=Center
