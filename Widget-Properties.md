@@ -28,6 +28,7 @@ Widget Properties are designed to send additional, specific, instructions to a g
  * [[SCE24 TextColor|Widget-Properties#sce24_textcolor]]
  * [[SCE24 BackgroundColor|Widget-Properties#sce24_backgroundcolor]]
 
+---
 
 ## Feedback
 CSI will automatically attempt to display feedback for all actions. However, there may be use-cases where you want to disable feedback (example: you have a button that's constantly lit because the action does not report a toggle state), or where you want CSI to report the feedback state of anything other than the first action in a macro list.
@@ -86,6 +87,8 @@ BarStyle=Fill
 BarStyle=Spread
 ```
 
+---
+
 ## FaderPort Display Mode
 If using **FB_FP8ScribbleStripMode**, then the available options are:
 ```
@@ -106,6 +109,8 @@ TextAlign=Right
 TextInvert=Yes
 TextInvert=No
 ```
+
+---
 
 ## SCE24 Off Color
 
