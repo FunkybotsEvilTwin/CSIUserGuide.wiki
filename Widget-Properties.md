@@ -1,153 +1,202 @@
 # Widget Properties
-Widget Properties are designed to send additional, specific, instructions to a given widget and added after the action in a zone file. For instance, on a typical MCU-style device, you can set the Rotary encoder feedback to vary between Dot, BoostCut, Fill, and Spread modes. Or turning off feedback for a given action.
-
- * [[Feedback|Widget-Properties#feedback]]
- * [[RingStyle|Widget-Properties#ringstyle]]
- * [[BarStyle|Widget-Properties#barstyle]] 
- * [[BarStyle|Widget-Properties#barstyle]]
- * [[Faderport Display Mode|Widget-Properties#faderport_display_mode]]
- * [[Faderport Text Align|Widget-Properties#faderport_text_align]]
- * [[SCE24 Off Color|Widget-Properties#sce24_off_color]]
- * [[SCE24 On Color|Widget-Properties#sce24_on_color]]
- * [[SCE24 DisplayText|Widget-Properties#sce24_displaytext]]
- * [[SCE24 TopMargin|Widget-Properties#sce24_topmargin]]
- * [[SCE24 BottomMargin|Widget-Properties#sce24_bottommargin]]
- * [[SCE24 Font|Widget-Properties#sce24_font]]
- * [[SCE24 TextColorOff|Widget-Properties#sce24_textcoloroff]]
- * [[SCE24 TextColorOn|Widget-Properties#sce24_textcoloron]]
- * [[SCE24 BackgroundColorOff|Widget-Properties#sce24_backgroundcoloroff]]
- * [[SCE24 BackgroundColorOn|Widget-Properties#sce24_backgroundcoloron]]
- * [[SCE24 RingStyle|Widget-Properties#sce24_ringstyle]]
- * [[SCE24 LEDRingColor|Widget-Properties#sce24_ledringcolor]]
- * [[SCE24 LEDRingColors|Widget-Properties#sce24_ledringcolors]]
- * [[SCE24 Push|Widget-Properties#sce24_push]]
- * [[SCE24 PushColor|Widget-Properties#sce24_pushcolor]]
- * [[SCE24 TopMargin|Widget-Properties#sce24_topmargin]]
- * [[SCE24 BottomMargin|Widget-Properties#sce24_bottommargin]]
- * [[SCE24 Font|Widget-Properties#sce24_font]]
- * [[SCE24 TextColor|Widget-Properties#sce24_textcolor]]
- * [[SCE24 BackgroundColor|Widget-Properties#sce24_backgroundcolor]]
+Widget Properties are designed to send additional, specific, instructions to a given widget and are added after the action in a zone file. For instance, on a typical MCU-style device, you can set the Rotary encoder feedback to vary between Dot, BoostCut, Fill, and Spread modes, or turn off feedback for a given action.
 
 ---
+
+## Table of Contents
+1. [General Widget Properties](#general-widget-properties)
+   - [Feedback](#feedback)
+   - [RingStyle](#ringstyle)
+2. [FaderPort8/16 Properties](#faderport816-properties)
+   - [FaderPort Value Bar Properties](#faderport-value-bar-properties)
+   - [FaderPort Scribble Strip Mode Properties](#faderport-scribble-strip-mode-properties)
+   - [FaderPort Scribble Strip Text Properties](#faderport-scribble-strip-text-properties)
+3. [SCE24 Properties](#sce24-properties)
+   - [SCE24 LED Button Properties](#sce24-led-button-properties)
+   - [SCE24 OLED Button Properties](#sce24-oled-button-properties)
+   - [SCE24 Encoder Properties](#sce24-encoder-properties)
+   - [SCE24 Encoder Display Properties](#sce24-encoder-display-properties)
+
+---
+
+# General Widget Properties
 
 ## Feedback
 CSI will automatically attempt to display feedback for all actions. However, there may be use-cases where you want to disable feedback (example: you have a button that's constantly lit because the action does not report a toggle state), or where you want CSI to report the feedback state of anything other than the first action in a macro list.
 
 Example 1. I've got a single action assigned to a widget, but want to disable feedback on an action:
-```
+
     SomeButton SomeAction Feedback=No
-```
+
 
 Example 2. I only want feedback on the first action:
-```
+
     SomeButton SomeAction
     SomeButton AnotherAction Feedback=No
     SomeButton YetAnotherAction Feedback=No
-```
+
 
 Example 3. I want feedback on the middle action only; so I use the new Feedback widget Property to specify which action gets it:
-```
+
     SomeButton SomeAction Feedback=No
     SomeButton AnotherAction
     SomeButton YetAnotherAction Feedback=No
-```
+
 
 Example 4. I want feedback on the last action only:
-```
+
     SomeButton SomeAction Feedback=No
     SomeButton AnotherAction Feedback=No
     SomeButton YetAnotherAction
-```
+
 
 ## RingStyle
-```
+
     Rotary|                     TrackPan RingStyle=Dot
     DisplayLower|      		TrackPanDisplay
 
     Toggle+Rotary|              TrackPanWidth RingStyle=BoostCut
     Toggle+DisplayLower| 	TrackPanWidthDisplay
-```
+
 
 The new functionality is similarly dependent on the type of feedback processor used in your .mst for a given widget.
 
 If using **FB_Encoder**, then the available options are:
-```
+
 RingStyle=Dot
 RingStyle=BoostCut
 RingStyle=Fill
 RingStyle=Spread
-```
 
-## BarStyle
-If using **FB_FaderportValueBar**, then the available options are:
-```
-BarStyle=Normal
-BarStyle=BiPolar
-BarStyle=Fill
-BarStyle=Spread
-```
+---
+# FaderPort8/16 Properties
+
+
+## FaderPort Value Bar Properties
+
+When using the **FB_FaderportValueBar**, the following `BarStyle` options are available:
+
+- `BarStyle=Normal`  
+- `BarStyle=BiPolar`  
+- `BarStyle=Fill`  
+- `BarStyle=Spread`  
+
+## FaderPort Scribble Strip Mode Properties
+
+When using **FB_FP8ScribbleStripMode**, the following `Mode` options are available:
+
+- `Mode=0`  
+- `Mode=1`  
+- `Mode=2`  
+- `Mode=8`  
+
+## FaderPort Scribble Strip Text Properties
+
+When using **FB_FP8ScribbleLine1**, **FB_FP8ScribbleLine2**, etc., the following text properties can be set:
+
+- `TextAlign=Center`  
+- `TextAlign=Left`  
+- `TextAlign=Right`  
+
+- `TextInvert=Yes`  
+- `TextInvert=No`  
 
 ---
 
-## FaderPort Display Mode
-If using **FB_FP8ScribbleStripMode**, then the available options are:
-```
-Mode=0
-Mode=1
-Mode=2
-....
-Mode=8
-```
+# SCE24 Properties
 
-## FaderPort TextAlign
-If using **FB_FP8ScribbleLine1**, etc., then the available options are:
-```
-TextAlign=Center
-TextAlign=Left
-TextAlign=Right
+## SCE24 LED Button Properties
+Used with `FB_SCE24LEDButton` to control LED button behavior.
 
-TextInvert=Yes
-TextInvert=No
-```
+### Properties
+- **OffColor**  
+  Specifies the color of the LED button when it is in the "Off" state.  
+  **Example:** `OffColor=#00000000` (fully transparent)
 
----
+- **OnColor**  
+  Specifies the color of the LED button when it is in the "On" state.  
+  **Example:** `OnColor=#2f0f0000` (semi-transparent red)
 
-## SCE24 Off Color
+## SCE24 OLED Button Properties
+Used with `FB_SCE24OLEDButton` to define the text, margins, fonts, and colors for OLED button displays.
 
-## SCE24 On Color
+### Properties
+- **DisplayText**  
+  Sets the text displayed on the OLED screen.  
+  **Example:** `DisplayText=STOP`
 
-## SCE24 DisplayText
+- **TopMargin**  
+  Adjusts the top margin (in pixels) of the displayed text.  
+  **Example:** `TopMargin=0`
 
-## SCE24 TopMargin
+- **BottomMargin**  
+  Adjusts the bottom margin (in pixels) of the displayed text.  
+  **Example:** `BottomMargin=63`
 
-## SCE24 BottomMargin
+- **Font**  
+  Specifies the font style or size used for the text.  
+  **Example:** `Font=6`
 
-## SCE24 Font
+- **TextColorOff**  
+  Specifies the color of the text when the OLED button is "Off."  
+  **Example:** `TextColorOff=#ffffffff` (white)
 
-## SCE24 TextColorOff
+- **TextColorOn**  
+  Specifies the color of the text when the OLED button is "On."  
+  **Example:** `TextColorOn=#0000ff00` (green)
 
-## SCE24 TextColorOn
+- **BackgroundColorOff**  
+  Specifies the background color when the OLED button is "Off."  
+  **Example:** `BackgroundColorOff=#000000ff` (blue)
 
-## SCE24 BackgroundColorOff
+- **BackgroundColorOn**  
+  Specifies the background color when the OLED button is "On."  
+  **Example:** `BackgroundColorOn=#ffff0000` (red)
 
-## SCE24 BackgroundColorOn
+## SCE24 Encoder Properties
+Used with `FB_SCE24Encoder` to customize encoder functionality and LED rings.
 
-## SCE24 RingStyle
+### Properties
+- **RingStyle**  
+  Defines the LED ring style for the encoder.  
+  **Example:** `RingStyle=Fill`
 
-## SCE24 LEDRingColor
+- **LEDRingColor**  
+  Specifies the color of the LED ring.  
+  **Example:** `LEDRingColor=#0000ffff` (blue)
 
-## SCE24 LEDRingColors
+- **LEDRingColors**  
+  Allows a range of colors for multi-colored LED rings.  
+  **Example:** `LEDRingColors=#ff0000ff,#00ff00ff,#0000ffff`
 
-## SCE24 Push
+- **Push**  
+  Defines the button press action for the encoder.  
+  **Example:** `Push=TrackVolume`
 
-## SCE24 PushColor
+- **PushColor**  
+  Specifies the color for the encoder button when pressed.  
+  **Example:** `PushColor=#003f00ff` (green)
 
-## SCE24 TopMargin
+## SCE24 Encoder Display Properties
+Used with `FB_SCE24EncoderText` to control the text and appearance of encoder displays.
 
-## SCE24 BottomMargin
+### Properties
+- **TopMargin**  
+  Adjusts the top margin (in pixels) of the displayed text.  
+  **Example:** `TopMargin=0`
 
-## SCE24 Font
+- **BottomMargin**  
+  Adjusts the bottom margin (in pixels) of the displayed text.  
+  **Example:** `BottomMargin=63`
 
-## SCE24 TextColor
+- **Font**  
+  Specifies the font style or size used for the text.  
+  **Example:** `Font=2`
 
-## SCE24 BackgroundColor
+- **TextColor**  
+  Specifies the color of the text.  
+  **Example:** `TextColor=#ffffffff` (white)
+
+- **BackgroundColor**  
+  Specifies the background color for the encoder display.  
+  **Example:** `BackgroundColor=#000000ff` (blue)
