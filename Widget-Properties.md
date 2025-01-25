@@ -236,10 +236,6 @@ When using **FB_FP8ScribbleStripMode**, the following `Mode` options are availab
 - `Mode=8`  
 - `Mode=9`
 
-From the [Faderport Owner's Manual](https://pae-web.presonusmusic.com/downloads/products/pdf/FaderPort_16-8_OwnersManual_V5_EN_28092021.pdf):
-
-![Faderport Display Modes](https://i.imgur.com/r3pPTKm.png)
-
 ```
 Zone Track
   ScribbleStripMode Mode=0  // default mode -> 3 lines + valuebar
@@ -252,6 +248,10 @@ Zone Track
   Alt+ValueBar|            TrackPanAutoRight  BarStyle=Fill
   Toggle+ValueBar|         TrackPanAutoRight  BarStyle=Fill
 ```
+
+From the [Faderport Owner's Manual](https://pae-web.presonusmusic.com/downloads/products/pdf/FaderPort_16-8_OwnersManual_V5_EN_28092021.pdf):
+
+![Faderport Display Modes](https://i.imgur.com/r3pPTKm.png)
 
 ## FaderPort Value Bar Properties
 
