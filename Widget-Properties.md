@@ -1,4 +1,4 @@
-## Widget Properties
+# Widget Properties
 Widget Properties are designed to send additional, specific, instructions to a given widget and added after the action in a zone file. For instance, on a typical MCU-style device, you can set the Rotary encoder feedback to vary between Dot, BoostCut, Fill, and Spread modes. Or turning off feedback for a given action.
 
  * [[Feedback|Widget Properties#feedback]]
@@ -8,7 +8,7 @@ Widget Properties are designed to send additional, specific, instructions to a g
  * [[Faderport Display Mode|Widget Properties#faderport_display_mode]]
  * [[Faderport Text Align|Widget Properties#text_align]]
 
-### Feedback
+## Feedback
 CSI will automatically attempt to display feedback for all actions. However, there may be use-cases where you want to disable feedback (example: you have a button that's constantly lit because the action does not report a toggle state), or where you want CSI to report the feedback state of anything other than the first action in a macro list.
 
 Example 1. I've got a single action assigned to a widget, but want to disable feedback on an action:
@@ -37,7 +37,7 @@ Example 4. I want feedback on the last action only:
     SomeButton YetAnotherAction
 ```
 
-### RingStyle (For Use With Encoders)
+## RingStyle (For Use With Encoders)
 ```
     Rotary|                     TrackPan RingStyle=Dot
     DisplayLower|      		TrackPanDisplay
@@ -56,7 +56,7 @@ RingStyle=Fill
 RingStyle=Spread
 ```
 
-### BarStyle (For Use With FaderPort8/16 Value Bars)
+## BarStyle (For Use With FaderPort8/16 Value Bars)
 If using **FB_FaderportValueBar**, then the available options are:
 ```
 BarStyle=Normal
@@ -65,7 +65,7 @@ BarStyle=Fill
 BarStyle=Spread
 ```
 
-### FaderPort Display Mode (For Use With FaderPort8/16 Stribble Strips)
+## FaderPort Display Mode (For Use With FaderPort8/16 Stribble Strips)
 If using **FB_FP8ScribbleStripMode**, then the available options are:
 ```
 Mode=0
@@ -75,7 +75,7 @@ Mode=2
 Mode=8
 ```
 
-### TextAlign (For Use With FaderPort8/16 Stribble Strips)
+## TextAlign (For Use With FaderPort8/16 Stribble Strips)
 If using **FB_FP8ScribbleLine1**, etc., then the available options are:
 ```
 TextAlign=Center
