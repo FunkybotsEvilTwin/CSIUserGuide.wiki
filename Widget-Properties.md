@@ -7,15 +7,15 @@ Widget Properties are designed to send additional, specific, instructions to a g
 1. [General Widget Properties](#general-widget-properties)
    - [Feedback](#feedback)
    - [RingStyle](#ringstyle)
-2. [FaderPort8/16 Properties](#faderport816-properties)
-   - [FaderPort Value Bar Properties](#faderport-value-bar-properties)
-   - [FaderPort Scribble Strip Mode Properties](#faderport-scribble-strip-mode-properties)
-   - [FaderPort Scribble Strip Text Properties](#faderport-scribble-strip-text-properties)
-3. [SCE24 Properties](#sce24-properties)
+2. [SCE24 Properties](#sce24-properties)
    - [SCE24 LED Button Properties](#sce24-led-button-properties)
    - [SCE24 OLED Button Properties](#sce24-oled-button-properties)
    - [SCE24 Encoder Properties](#sce24-encoder-properties)
    - [SCE24 Encoder Display Properties](#sce24-encoder-display-properties)
+3. [FaderPort8/16 Properties](#faderport816-properties)
+   - [FaderPort Value Bar Properties](#faderport-value-bar-properties)
+   - [FaderPort Scribble Strip Mode Properties](#faderport-scribble-strip-mode-properties)
+   - [FaderPort Scribble Strip Text Properties](#faderport-scribble-strip-text-properties)
 
 ---
 
@@ -69,84 +69,6 @@ RingStyle=BoostCut
 RingStyle=Fill
 RingStyle=Spread
 
----
-
-# FaderPort8/16 Properties
-The properties described in this section are specific to the Faderport8 and Faderport16 displays.
-
-## FaderPort Scribble Strip Mode Properties
-
-When using **FB_FP8ScribbleStripMode**, the following `Mode` options are available:
-
-- `Mode=0`  
-- `Mode=1`  
-- `Mode=2` 
-- `Mode=3`  
-- `Mode=4`  
-- `Mode=5`
-- `Mode=6`
-- `Mode=7` 
-- `Mode=8`  
-
-```
-Zone Track
-  ScribbleStripMode Mode=0  // default mode -> 3 lines + valuebar
-  
-  ScribbleLine1_|          TrackNameDisplay
-  ScribbleLine2_|          TrackVolumeDisplay
-  ScribbleLine3_|          NoAction
-  ScribbleLine4_|          TrackPanDisplay
-  ValueBar|                TrackPanAutoLeft   BarStyle=BiPolar
-  Alt+ValueBar|            TrackPanAutoRight  BarStyle=Fill
-  Toggle+ValueBar|         TrackPanAutoRight  BarStyle=Fill
-```
-
-## FaderPort Value Bar Properties
-
-When using the **FB_FaderportValueBar**, the following `BarStyle` options are available:
-
-- `BarStyle=Normal`  
-- `BarStyle=BiPolar`  
-- `BarStyle=Fill`  
-- `BarStyle=Spread`  
-
-```
-Zone Track
-  ScribbleStripMode Mode=0  // default mode -> 3 lines + valuebar
-  
-  ScribbleLine1_|          TrackNameDisplay
-  ScribbleLine2_|          TrackVolumeDisplay
-  ScribbleLine3_|          NoAction
-  ScribbleLine4_|          TrackPanDisplay
-  ValueBar|                TrackPanAutoLeft   BarStyle=BiPolar
-  Alt+ValueBar|            TrackPanAutoRight  BarStyle=Fill
-  Toggle+ValueBar|         TrackPanAutoRight  BarStyle=Fill
-```
-
-## FaderPort Scribble Strip Text Properties
-
-When using **FB_FP8ScribbleLine1**, **FB_FP8ScribbleLine2**, etc., the following text properties can be set:
-
-- `TextAlign=Center`  
-- `TextAlign=Left`  
-- `TextAlign=Right`  
-
-- `TextInvert=Yes`  
-- `TextInvert=No`  
-
-```
-Zone Track
-  ScribbleStripMode Mode=0 // default mode -> 3 lines + valuebar
-  
-  ScribbleLine1_|          TrackNameDisplay   TextAlign=Left
-  ScribbleLine2_|          TrackVolumeDisplay TextAlign=Center
-  ScribbleLine3_|          NoAction
-  ScribbleLine4_|          TrackPanDisplay
-  ValueBar|                TrackPanAutoLeft   BarStyle=BiPolar
-  Alt+ValueBar|            TrackPanAutoRight  BarStyle=Fill
-  Toggle+ValueBar|         TrackPanAutoRight  BarStyle=Fill
-```
-  
 ---
 
 # SCE24 Properties
@@ -292,4 +214,87 @@ Zone Track
                            
     RotaryA|        TrackVolumeWithMeterAverageLR RingStyle=Fill LEDRingColor=#0000ffff PushColor=#003f00ff
     RotaryPushA|    TrackVolume [ 0.716 ]
+```
+
+---
+
+# FaderPort8/16 Properties
+The properties described in this section are specific to the Faderport8 and Faderport16 displays.
+
+## FaderPort Scribble Strip Mode Properties
+
+When using **FB_FP8ScribbleStripMode**, the following `Mode` options are available:
+
+- `Mode=0`  
+- `Mode=1`  
+- `Mode=2` 
+- `Mode=3`  
+- `Mode=4`  
+- `Mode=5`
+- `Mode=6`
+- `Mode=7` 
+- `Mode=8`  
+- `Mode=9`
+
+From the Faderport Manual:
+
+![Faderport Display Modes](https://i.imgur.com/r3pPTKm.png)
+
+```
+Zone Track
+  ScribbleStripMode Mode=0  // default mode -> 3 lines + valuebar
+  
+  ScribbleLine1_|          TrackNameDisplay
+  ScribbleLine2_|          TrackVolumeDisplay
+  ScribbleLine3_|          NoAction
+  ScribbleLine4_|          TrackPanDisplay
+  ValueBar|                TrackPanAutoLeft   BarStyle=BiPolar
+  Alt+ValueBar|            TrackPanAutoRight  BarStyle=Fill
+  Toggle+ValueBar|         TrackPanAutoRight  BarStyle=Fill
+```
+
+## FaderPort Value Bar Properties
+
+When using the **FB_FaderportValueBar**, the following `BarStyle` options are available:
+
+- `BarStyle=Normal`  
+- `BarStyle=BiPolar`  
+- `BarStyle=Fill`  
+- `BarStyle=Spread`  
+
+```
+Zone Track
+  ScribbleStripMode Mode=0  // default mode -> 3 lines + valuebar
+  
+  ScribbleLine1_|          TrackNameDisplay
+  ScribbleLine2_|          TrackVolumeDisplay
+  ScribbleLine3_|          NoAction
+  ScribbleLine4_|          TrackPanDisplay
+  ValueBar|                TrackPanAutoLeft   BarStyle=BiPolar
+  Alt+ValueBar|            TrackPanAutoRight  BarStyle=Fill
+  Toggle+ValueBar|         TrackPanAutoRight  BarStyle=Fill
+```
+
+## FaderPort Scribble Strip Text Properties
+
+When using **FB_FP8ScribbleLine1**, **FB_FP8ScribbleLine2**, etc., the following text properties can be set:
+
+- `TextAlign=Center`  
+- `TextAlign=Left`  
+- `TextAlign=Right`  
+
+- `TextInvert=Yes`  
+- `TextInvert=No`  
+
+```
+Zone Track
+  ScribbleStripMode Mode=0 // default mode -> 3 lines + valuebar
+  
+  ScribbleLine1_|          TrackNameDisplay   TextAlign=Left
+  ScribbleLine2_|          TrackVolumeDisplay TextAlign=Center
+  ScribbleLine3_|          NoAction
+  ScribbleLine4_|          TrackPanDisplay
+  ValueBar|                TrackPanAutoLeft   BarStyle=BiPolar
+  Alt+ValueBar|            TrackPanAutoRight  BarStyle=Fill
+  Toggle+ValueBar|         TrackPanAutoRight  BarStyle=Fill
 ```
