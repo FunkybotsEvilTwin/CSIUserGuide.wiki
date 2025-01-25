@@ -82,7 +82,8 @@ Use the FixedTextDisplay action when you want to show static text within one of 
 ```
 
 ## ToggleFollowMCP
-ToggleFollowMCP allows you to dynamically toggle between CSI's track visibility following Reaper's Mixer Control Panel (MCP) or the Track Control Panel (TCP).
+The ToggleFollowMCP action allows you to switch dynamically between having CSI's track visibility follow either Reaper's Mixer Control Panel (MCP) or the Track Control Panel (TCP). When mapped to a button with LED feedback, the LED will light up (On) when following the MCP and turn off (Off) when following the TCP.
+
 ```
 Zone Home
     Outputs    ToggleFollowMCP
