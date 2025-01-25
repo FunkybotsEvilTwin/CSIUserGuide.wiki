@@ -72,6 +72,10 @@ At some point in the future, the track becomes unmuted (either by pressing the b
 * [[FB_XTouchDisplayUpper|Feedback-Processors#fb_xtouchdisplayupper-fb_xtouchxtdisplayupper]]
 * [[FB_XTouchXTDisplayUpper|Feedback-Processors#fb_xtouchdisplayupper-fb_xtouchxtdisplayupper]]
 * [[FB_FaderportClassicFader14Bit|Feedback-Processors#fb_faderportclassicfader14bit]]
+* [[FB_SCE24LEDButton|Feedback-Processors#fb_sce24ledbutton]]
+* [[FB_SCE24OLEDButton|Feedback-Processors#fb_sce24oledbutton]]
+* [[FB_SCE24Encoder|Feedback-Processors#fb_sce24encoder]]
+* [[FB_SCE24EncoderText|Feedback-Processors#fb_sce24encodertext]]
 
 *Used for OSC devices.
 
@@ -800,4 +804,112 @@ Blue
 Cyan
 Magenta
 Yellow
+```
+
+## FB_SCE24LEDButton
+Designed for use with the Sinicon SCE-24's LED Buttons.
+
+```
+Widget LEDButton1
+	Press 90 05 7F 90 05 00
+	FB_SCE24LEDButton 90 05 7F
+WidgetEnd
+```
+
+**Supported Widget Properties:** `OffColor`, `OnColor`
+
+**Zone Example:**
+```
+    LEDButton1            Shift         OnColor=#2f0f0000 OffColor=#00000000
+    LEDButton2            Option        OnColor=#2f0f0000 OffColor=#00000000
+    LEDButton3            Control       OnColor=#2f0f0000 OffColor=#00000000
+    LEDButton4            Alt           OnColor=#2f0f0000 OffColor=#00000000
+```
+
+## FB_SCE24OLEDButton
+Designed for use with the Sinicon SCE-24's OLED Buttons with displays. 
+
+```
+Widget OLEDButtonDisplay11
+	FB_SCE24OLEDButton 90 0d 7F 0 15 2
+WidgetEnd
+```
+
+**Supported Widget Properties:** `DisplayText`, `TopMargin`, `BottomMargin`, `Font`, `TextColorOff`, `TextColorOn`, `BackgroundColorOff`, `BackgroundColorOn`
+
+**Example Zone:**
+```
+Zone Home
+
+    OLEDButton1           Stop
+    OLEDButtonDisplay11   Stop           DisplayText=STOP TopMargin=0 BottomMargin=63 Font=6 TextColorOn=#0000ff00 BackgroundColorOn=#ffff0000 TextColorOff=#ffffffff BackgroundColorOff=#000000ff
+    OLEDButtonDisplay21   NoAction
+    OLEDButtonDisplay31   NoAction
+    OLEDButtonDisplay41   NoAction
+
+```
+
+## FB_SCE24Encoder
+Designed for use with the Sinicon SCE-24's encoders. 
+
+```
+Widget RotaryA1 RotaryWidgetClass
+	Encoder b0 00 7f
+	FB_SCE24Encoder b0 00 7f
+	Touch 90 40 7f 90 40 00
+WidgetEnd
+```
+
+**Supported Widget Properties:** `RingStyle`, `LEDRingColor`, `LEDRingColors`, `Push`, `PushColor`
+
+**Zone Example:**
+```
+Zone Track
+                           
+    RotaryA|                TrackVolumeWithMeterAverageLR RingStyle=Fill LEDRingColor=#0000ffff PushColor=#003f00ff
+    RotaryPushA|            TrackVolume [ 0.716 ]
+```
+
+## FB_SCE24EncoderText
+Designed for use with the Sinicon SCE-24's encoder displays.
+
+```
+Widget LeftDisplay
+	FB_SCE24EncoderText 90 7a 7f 0 47 4
+WidgetEnd
+
+Widget RightDisplay
+	FB_SCE24EncoderText 90 7b 7f 0 47 4
+WidgetEnd
+
+Widget Display1A1
+	FB_SCE24EncoderText 90 20 7f 0 15 2
+WidgetEnd
+
+Widget Display2A1
+	FB_SCE24EncoderText 90 20 7f 17 31 2
+WidgetEnd
+
+Widget Display3A1
+	FB_SCE24EncoderText 90 20 7f 33 47 2
+WidgetEnd
+
+Widget Display4A1
+	FB_SCE24EncoderText 90 20 7f 49 63 2
+WidgetEnd
+```
+
+**Supported Widget Properties:** `TopMargin`, `BottomMargin`, `Font`, `TextColor`, `BackgroundColor`
+
+**Zone Example:**
+```
+Zone "Track"
+
+    Display1A|              TrackNameDisplay TopMargin=0 BottomMargin=31 Font=2 TextColor=#ffffffff BackgroundColor=#000000ff
+    Display2A|              TrackVolumeDisplay TopMargin=32 BottomMargin=63 Font=4 TextColor=#ffffffff BackgroundColor=#000000ff
+    Display3A|              NoAction
+    Display4A|              NoAction
+                           
+    RotaryA|                TrackVolumeWithMeterAverageLR RingStyle=Fill LEDRingColor=#0000ffff PushColor=#003f00ff
+    RotaryPushA|            TrackVolume [ 0.716 ]
 ```
