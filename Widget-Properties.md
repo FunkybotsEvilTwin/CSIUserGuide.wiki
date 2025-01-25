@@ -120,10 +120,10 @@ Used with `FB_SCE24LEDButton` to control LED button behavior.
   **Example:** `OnColor=#2f0f0000` (semi-transparent red)
 
 ```
-    LEDButton1            Shift         OnColor=#2f0f0000 OffColor=#00000000
-    LEDButton2            Option        OnColor=#2f0f0000 OffColor=#00000000
-    LEDButton3            Control       OnColor=#2f0f0000 OffColor=#00000000
-    LEDButton4            Alt           OnColor=#2f0f0000 OffColor=#00000000
+    LEDButton1    Shift      OnColor=#2f0f0000 OffColor=#00000000
+    LEDButton2    Option     OnColor=#2f0f0000 OffColor=#00000000
+    LEDButton3    Control    OnColor=#2f0f0000 OffColor=#00000000
+    LEDButton4    Alt        OnColor=#2f0f0000 OffColor=#00000000
 ```
 
 ## SCE24 OLED Button Properties
@@ -166,7 +166,7 @@ Used with `FB_SCE24OLEDButton` to define the text, margins, fonts, and colors fo
 Zone Home
 
     OLEDButton1           Stop
-    OLEDButtonDisplay11   Stop           DisplayText=STOP TopMargin=0 BottomMargin=63 Font=6 TextColorOn=#0000ff00 BackgroundColorOn=#ffff0000 TextColorOff=#ffffffff BackgroundColorOff=#000000ff
+    OLEDButtonDisplay11   Stop    DisplayText=STOP TopMargin=0 BottomMargin=63 Font=6 TextColorOn=#0000ff00 BackgroundColorOn=#ffff0000 TextColorOff=#ffffffff BackgroundColorOff=#000000ff
     OLEDButtonDisplay21   NoAction
     OLEDButtonDisplay31   NoAction
     OLEDButtonDisplay41   NoAction
@@ -201,8 +201,8 @@ One LED Ring Color...
 ```
 Zone Track
                            
-    RotaryA|                TrackVolumeWithMeterAverageLR RingStyle=Fill LEDRingColor=#0000ffff PushColor=#003f00ff
-    RotaryPushA|            TrackVolume [ 0.716 ]
+    RotaryA|        TrackVolumeWithMeterAverageLR RingStyle=Fill LEDRingColor=#0000ffff PushColor=#003f00ff
+    RotaryPushA|    TrackVolume [ 0.716 ]
 ```
 
 Multiple LED Ring Colors...
@@ -238,13 +238,13 @@ Used with `FB_SCE24EncoderText` to control the text and appearance of encoder di
   **Example:** `BackgroundColor=#000000ff` (blue)
 
 ```
-Zone "Track"
+Zone Track
 
-    Display1A|              TrackNameDisplay TopMargin=0 BottomMargin=31 Font=2 TextColor=#ffffffff BackgroundColor=#000000ff
-    Display2A|              TrackVolumeDisplay TopMargin=32 BottomMargin=63 Font=4 TextColor=#ffffffff BackgroundColor=#000000ff
-    Display3A|              NoAction
-    Display4A|              NoAction
+    Display1A|      TrackNameDisplay TopMargin=0 BottomMargin=31 Font=2 TextColor=#ffffffff BackgroundColor=#000000ff
+    Display2A|      TrackVolumeDisplay TopMargin=32 BottomMargin=63 Font=4 TextColor=#ffffffff BackgroundColor=#000000ff
+    Display3A|      NoAction
+    Display4A|      NoAction
                            
-    RotaryA|                TrackVolumeWithMeterAverageLR RingStyle=Fill LEDRingColor=#0000ffff PushColor=#003f00ff
-    RotaryPushA|            TrackVolume [ 0.716 ]
+    RotaryA|        TrackVolumeWithMeterAverageLR RingStyle=Fill LEDRingColor=#0000ffff PushColor=#003f00ff
+    RotaryPushA|    TrackVolume [ 0.716 ]
 ```
