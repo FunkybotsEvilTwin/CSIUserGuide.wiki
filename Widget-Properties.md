@@ -1,4 +1,4 @@
-## Widget Properties
+## Introduction to Widget Properties
 
 Widget Properties are used to send additional, specific instructions to a widget. These properties are defined in Zone files and appear after, but on the same row as, the action. The syntax for defining widget properties is `[PropertyName]=[PropertyValue]`.
 
