@@ -13,7 +13,9 @@ Message Generators allow you to define what MIDI messages the surface sends to C
 
 Additionally, the [[Default Encoder Customization|Message-Generators#default-encoder-customization]] and [[Custom Encoder Customization|Encoder-&-Paramater-Customization]] sections of this page describe some additional features around how to set defaults and otherwise customize encoders.
 
-## Widgets: What They Are and How to Create One
+---
+
+# Widgets: What They Are and How to Create One
 
 A **widget** is the CSI catch-all term for a control or display. Widgets can be:
 
@@ -31,7 +33,7 @@ Widgets need to be defined and named in the `surface.txt` file. These definition
 
 In CSI, the [[Zone|04-‐-Zones]] files will define what these widgets control in Reaper.
 
-### Creating a New surface.txt File
+## Creating a New surface.txt File
 
 If a `surface.txt` file doesn't already exist for your surface, you can create one by monitoring CSI for the values sent when each control is manipulated. For example, when pressing a button on your controller, you can observe the values that appear.
 ```
@@ -68,6 +70,8 @@ Widget Play
 WidgetEnd
 ```
 
+---
+
 ## Press
 Press is typically used for message generators that send a message when pressed, and optionally send another message when released. 
 
@@ -100,6 +104,8 @@ WidgetEnd
 
 For information on how to assign buttons using Press widgets to toggles and stepped parameters in a Zone file, see [[Stepped Parameters and Toggles|Stepped Parameters and Toggles]].
 
+---
+
 ## AnyPress
 AnyPress is Message Generator for use with surfaces whose buttons alternate between a press message (7f) on press, and on second press, a release message (00). Use AnyPress widgets for these types of surfaces. 
 ```
@@ -130,6 +136,7 @@ If you're unsure whether to use a **Press** or **AnyPress** widget, follow these
     - If the next message is also `90 2e 7f`, then use a **Press** widget with a single message defined.
     - If the next message is `90 2e 00`, then you should use an **AnyPress** widget.
 
+---
 
 ## Fader7Bit
 A Message Generator that represents a control that measures its current position using a 7bit value (ie. 128 possible values). While the name includes the word "Fader" this type of message would be used for both faders AND knobs with absolute values (i.e. a knob with a defined start and end location).
@@ -163,6 +170,8 @@ When trying to decide if a Surface control should be represented using `Fader7Bi
 * If you see a single value being sent when you turn the control clockwise and another when the control is turned anti-clockwise, go with Encoder.  
 * If you see a full range of values (from 00 to 7f or vice versa) sent when you turn the control (increasing in one direction, decreasing in the other) go with Fader7Bit.
 
+---
+
 ## Fader14Bit
 A Message Generator that represents a control that measures its current position using a 14-bit value (ie. 16384 possible values). 
 
@@ -177,6 +186,8 @@ A message will be sent between e0 00 00 and e0 7f 7f representing the current po
 
 **Note:** To adjust the fader range in Reaper to match the motorized fader range on your hardware, go to Reaper's **Preferences -> Appearance -> Track Control Panels** and set the "Volume fader range" to match the maximum value on your hardware fader.
 
+---
+
 ## Control
 The Message Generator titled simple 'Control' exists for OSC devices. Example: here is what a touch-sensitive fader with feedback may look like in an OSC surface. You see Control followed by the OSC address of the fader, and corresponding rows for feedback and touch.
 ```
@@ -186,6 +197,8 @@ Widget Fader1
 	Touch /Mixer/Fader1/z
 WidgetEnd
 ```
+
+---
 
 ## MotorizedFaderWithoutTouch
 The MotorizedFaderWithoutTouch Message Generator was added to support surfaces like the X32, xAIR, MIDAS series consoles where the faders are motorized but lack touch sensitivity. Below is an example from the BehringerX32 surface.txt file showing how these would be used (note: these are OSC surfaces, not MIDI):
@@ -201,6 +214,7 @@ Widget Fader1
     FB_Processor                  /ch/01/mix/fader
 WidgetEnd
 ```
+---
 
 ## FaderportClassicFader14Bit
 The FaderportClassicFader14Bit widget exists to support the original Presonus Faderport (aka "Faderport Classic") and it's unique requirements. Below is an example of the syntax for using this widget and it's corresponding feedback processor.
@@ -212,7 +226,7 @@ Widget Fader1
     Touch a0 7f 01 a0 7f 00
 WidgetEnd
 ```
-
+---
 
 # Encoders
 Encoders are typically referred to as "Endless Rotary" knobs or "Relative Encoders" (i.e. knobs with no absolute begin and end positions). While CSI typically requires the use of [[Fader7Bit|Message-Generators#fader7bit]] widgets for traditional rotary knobs that communicate absolute start and end values, Encoders are different in that they communicate a relative change in value (i.e. it sends one value or one set of values when it is increasing and one when it is decreasing).
@@ -220,6 +234,8 @@ Encoders are typically referred to as "Endless Rotary" knobs or "Relative Encode
 One large benefit of encoders versus traditional Rotary knobs that would use a [[Fader7Bit|Message-Generators#fader7bit]] widget, is that encoders typically allow for much higher resolution than 7bit MIDI.
 
 In order to support the widest possible range of hardware encoders, CSI now allows users to customize which values their encoders transmit as well as define acceleration ranges for encoders that support it. EncoderPlain and EncoderPlainReverse are available if your surface has no acceleration.
+
+---
 
 ## MCU Encoder
 Here's an example of a typical MCU **Encoder** widget in CSI.
@@ -268,6 +284,8 @@ WidgetEnd
 
 Note: see the section regarding [[Acceleration Values|Message-Generators#accelerationvalues]] section for instructions on how to cut down on the required syntax in your surface.txt files for the encoder acceleration steps.  
 
+---
+
 ## MFTEncoder
 The MIDI Fighter Twister by DJ Tech Tools can be configured to work as an Encoder with **Velocity Acceleration**. However, because it uses a non-standard set of values when turning the knob clockwise and counter-clockwise, a special widget was developed for the MIDI Fighter Twister. The correct syntax for a MFTwister encoder is shown below, including the full set of acceleration steps when using the Velocity Sensitive encoder setting. As you can see, there are 11 acceleration levels in each direction.
 
@@ -280,6 +298,8 @@ WidgetEnd
 
 Note: see the section regarding [[Acceleration Values|Message-Generators#accelerationvalues]] section for instructions on how to cut down on the required syntax in your surface.txt files for the encoder acceleration steps.  
 
+---
+
 ## Encoder7Bit
 Encoder7Bit exists because some encoders, like those in the X-Touch Compact and X-Touch Mini devices, can be configured as [absolute] rotary knobs that continue to send messages when turned beyond their maximum ranges. The encoders will continue to send 00 messages when at minimum and turned counter-clockwise, and 7f messages when at maximum and turned clockwise. In between, it sends standard absolute MIDI messages for the full 0-127 range. This effectively allows them to function as both traditional knobs and encoders. Use this widget type to enable that behavior.
 ```
@@ -291,7 +311,9 @@ WidgetEnd
 
 Thanks to [mschnell](https://forum.cockos.com/member.php?u=60721) for contributing a script that directly led to the development of this message generator.
 
-## Default Encoder Customization
+---
+
+# Default Encoder Customization
 CSI allows you to store default encoder customization curves, as well as default "tick" sizes (the step size for each encoder "tick") in your surface.txt file rather than being required to define this in each zone file. This approach is recommended to cut down on the complexity required for smooth acceleration curves in FX.zon files, which cuts down on the complexity and the amount of syntax required. 
 
 These settings are global. You can also further customize the encoder response for individual parameters/actions within your zone files as outlined in [[Encoder Customization|Encoder-&-Paramater-Customization]].
@@ -389,6 +411,7 @@ AccelerationValues
     JogWheelWidgetClass Val 0.0006 0.001 0.002 0.003 0.008 0.04  0.08 
 AccelerationValuesEnd
 ```
+
 ---
 
 ## Additional Notes
@@ -399,6 +422,4 @@ AccelerationValuesEnd
 
 - When trying to decide if a Surface control should be represented using [[Fader7Bit|Message-Generators#fader7bit]] or [[Encoder|Message-Generators#encoders]], look at what values are actually being sent by the Surface. [[Fader7Bit|Message-Generators#fader7bit]] expects an absolute value, whereas [[Encoder|Message-Generators#encoders]] expects an increment/decrement value.
 
-    *Use the Reaper Action "CSI Toggle Show Input from Surfaces" to see what's actually being sent.*     
-    *If you see a single value being sent when you turn the control clockwise and another when the control is turned anti-clockwise, go with Encoder.*    
-    *If you see a range of values sent when you turn the control (increasing in one direction, decreasing in the other) go with Fader7Bit.*    
+---
