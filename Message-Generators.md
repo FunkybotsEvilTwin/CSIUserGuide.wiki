@@ -4,11 +4,12 @@ Message Generators allow you to define what MIDI messages the surface sends to C
 * [[AnyPress|Message-Generators#anypress]] - a variation of Press needed for some devices. 
 * [[Fader7Bit|Message-Generators#fader7bit]] - sends a MIDI message in a range specifying the current absolute value of the control. Used for faders and knobs with defined start and points.
 * [[Fader14Bit|Message-Generators#fader14bit]] - like Fader7Bit, but has a larger (or more fine grained) set of values.
-* [[Control|Message-Generators#control]] - used for OSC controls
-* [[MotorizedFaderWithoutTouch|Message-Generators#motorizedfaderwithouttouch]] - added for the Behringer X32/xAir/MIDAS series consoles which have motirized faders with no touch sensitivity
-* [[FaderportClassicFader14Bit|Message-Generators#faderportclassicfader14bit]] - for use with the Faderport Classic by Presonus
-* [[Encoders|Message-Generators#encoders]] - unlike the Faders, an Encoder sends a relative value (increase/decrease) 
-* [[MFTEncoder|Message-Generators#mftencoder]] - a special encoder only found on the MIDI Fighter Twister controller
+* [[Touch|Message-Generators#touch]] - messages sent when a touching a Fader or Rotary.
+* [[Control|Message-Generators#control]] - used for OSC controls.
+* [[MotorizedFaderWithoutTouch|Message-Generators#motorizedfaderwithouttouch]] - added for the Behringer X32/xAir/MIDAS series consoles which have motirized faders with no touch sensitivity.
+* [[FaderportClassicFader14Bit|Message-Generators#faderportclassicfader14bit]] - for use with the Faderport Classic by Presonus.
+* [[Encoders|Message-Generators#encoders]] - unlike the Faders, an Encoder sends a relative value (increase/decrease).
+* [[MFTEncoder|Message-Generators#mftencoder]] - a special encoder only found on the MIDI Fighter Twister controller.
 * [[Encoder7Bit|Message-Generators#encoder7bit]] - another special encoder for the X-Touch Compact and X-Touch Mini.
 
 Additionally, the [[Default Encoder Customization|Message-Generators#default-encoder-customization]] and [[Custom Encoder Customization|Encoder-&-Paramater-Customization]] sections of this page describe some additional features around how to set defaults and otherwise customize encoders.
@@ -155,14 +156,7 @@ Widget Fader1
     FB_Fader14Bit e0 7f 7f
 WidgetEnd
 ```
-In the flying fader example, a message will be sent between e0 7f 00 and e0 7f 7f representing the current position of the fader. If the Fader supports "Touch" feedback (i.e. it uses capacitance to determine when a finger is touching the fader) you would want to also define that. In this example, touching Fader1 generates a message of 90 68 7f, and releasing Fader1 generates a second message of 90 68 00. 
-```
-Widget Fader1
-    Fader14Bit e0 7f 7f
-    FB_Fader14Bit e0 7f 7f
-    Touch 90 68 7f 90 68 00
-WidgetEnd
-```
+In the flying fader example, a message will be sent between e0 7f 00 and e0 7f 7f representing the current position of the fader. 
 
 When trying to decide if a Surface control should be represented using `Fader7Bit` or `Encoder`, look at what values are actually being sent by the Surface. Fader7Bit expects an absolute value, whereas Encoder expects an increment/decrement value.
 
@@ -185,6 +179,18 @@ WidgetEnd
 A message will be sent between e0 00 00 and e0 7f 7f representing the current position of the fader.
 
 **Note:** To adjust the fader range in Reaper to match the motorized fader range on your hardware, go to Reaper's **Preferences -> Appearance -> Track Control Panels** and set the "Volume fader range" to match the maximum value on your hardware fader.
+
+---
+
+# Touch
+If the Fader or Rotary supports sending "Touch" messages (i.e. it uses capacitance to determine when a finger is touching the fader) you would want to also define that in your `surface.txt`. In this example, touching Fader1 generates a message of 90 68 7f, and releasing Fader1 generates a second message of 90 68 00. 
+```
+Widget Fader1
+    Fader14Bit e0 7f 7f
+    FB_Fader14Bit e0 7f 7f
+    Touch 90 68 7f 90 68 00
+WidgetEnd
+```
 
 ---
 
