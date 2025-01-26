@@ -39,7 +39,7 @@ Zone Home
 ```
 
 ## FXParam
-FXParam is the CSI action to control a plugin parameter. Let's say we've followed the steps in  [[Finding FXParam Numbers|FX-and-Instrument-Mapping#finding-fxparam-numbers]] and we can see that ReaComp's parameter list looks something like this...
+FXParam is the CSI action to control a plugin parameter. Let's say we've followed the steps in  [[Finding FXParam Numbers|FX-Mapping:-Manual#finding-fxparam-numbers]] and we can see that ReaComp's parameter list looks something like this...
 
 ```
 Zone "VST: ReaComp"
