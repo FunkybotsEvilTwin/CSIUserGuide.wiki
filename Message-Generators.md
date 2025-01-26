@@ -11,7 +11,7 @@ Message Generators allow you to define what MIDI messages the surface sends to C
 * [[MFTEncoder|Message-Generators#mftencoder]] - a special encoder only found on the MIDI Fighter Twister controller
 * [[Encoder7Bit|Message-Generators#encoder7bit]] - another special encoder for the X-Touch Compact and X-Touch Mini.
 
-Additionally, the [[Default Encoder Customization|Message-Generators#default-encoder-customization]] and [[Custom Encoder Customization|Encoder-&-Paramater-Customization]] sections of this Wiki describe some additional features around how to set defaults and otherwise customize encoders.
+Additionally, the [[Default Encoder Customization|Message-Generators#default-encoder-customization]] and [[Custom Encoder Customization|Encoder-&-Paramater-Customization]] sections of this page describe some additional features around how to set defaults and otherwise customize encoders.
 
 ## Widgets: What They Are and How to Create One
 
