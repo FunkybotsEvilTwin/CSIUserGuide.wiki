@@ -50,9 +50,16 @@ Once you've established a link between a Widget and a FXParam, the `Edit` button
  * **Params (button):** Opens the Advanced Parameter editing window. More on this below.
  * **Done (button):** Press Done to close the modal window when finished making changes.
 
+---
+> **Tip 1:** On a surface with displays, if you are assigning two widgets from the same channel/cell, such as RotaryPush1 and Rotary1, CSI's Learn Mode will assign the second-mapped widget the displays. You can use the Edit window above to modify these display assignments. 
 
-### Advanced Parameters
-There are some advanced parameters that will only appear on-screen if your FXWidgetLayout indicates your surface supports these features. They include:
+> **Tip 2:** If you need to clear a Display, click on the Display dropdown and select the blank option. Afterwards, you can reassign that display as needed or not at all. 
+---
+
+### Color and Font Options
+There are some advanced Color and Font options that will only appear on-screen if your FXWidgetLayout indicates your surface supports colors and different font sizes. If not, do not indicate your surface supports these features in your `FXWidgetLayout.zon`. CSI cannot add this functionality where it's not supported by the hardware. 
+
+If your hardware supports these features the options are:
 
  * **Ring Color (Color Picker):** Sets the LED Ring color.
  * **Param Name Text Color (Color Picker):**  Sets the Parameter Name font color.
@@ -66,10 +73,6 @@ There are some advanced parameters that will only appear on-screen if your FXWid
  * **Param Value Top/Bottom Margin (free form):** Sets the top/bottom margin (in pixels) for the Parameter Value. 
  * **Apply to All (Colors):** Applies the color settings to all cells on the surface (save this step prior pressing the `Done` button).
  * **Apply to All (Fonts and Margins):** Applies the font and margin settings to all cells on the surface (save this step prior pressing the `Done` button).
-
----
-> **Tip:** On a surface with displays, if you are assigning two widgets from the same channel/cell, such as RotaryPush1 and Rotary1, CSI's Learn Mode will assign the second-mapped widget the displays. You can use the Edit window above to modify these display assignments. 
----
 
 In the Edit window, there is an additional `Params` button for more advanced parameter editing (e.g. changing the Deltas of an encoder, custom step sizes, limiting parameter ranges, etc.). An overview of these features can be found in the [[Encoder & Parameter Customization|Encoder-&-Paramater-Customization]] and [[Stepped Parameters and Toggles|Stepped-Parameters-and-Toggles]] pages.
 
