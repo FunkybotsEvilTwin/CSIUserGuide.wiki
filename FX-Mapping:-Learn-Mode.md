@@ -13,7 +13,7 @@ Once configured properly (more on that further below), the high-level process is
 1. Focus the FX in Reaper
 2. Activate Learn Mode (run the `LearnFocusedFX` action on your surface) - the Learn window pops up
 
-![CSI Learn Mode Window screen print](https://i.imgur.com/PskLcpt.png)
+![CSI Learn Mode Window screen print](https://i.imgur.com/6NGzuCn.png)
 
 3. Move a control on the surface
 4. Move an FXParam in Reaper with your mouse
@@ -23,7 +23,7 @@ Once configured properly (more on that further below), the high-level process is
 > **Tip:** On some plugins, changing one parameter (e.g., Tempo Sync) may cause the focus to shift to an unwanted parameter (e.g., Rate). To work around this, press the **UI** button in Reaper's plugin window to temporarily toggle the GUI off. This can make it easier for Learn to focus the correct parameter.
 ---
 
-![CSI Learn Mode Link Button screen print](https://i.imgur.com/TTVJ5lU.png)
+![CSI Learn Mode Link Button screen print](https://i.imgur.com/wtaSLKS.png)
 
 6. Repeat steps 3 thru 5 as needed for additional parameters
 7. Once complete, press `Save`
@@ -36,11 +36,11 @@ If you'd like to cancel at any point and start over without saving, simply close
 
 If want to edit the Plugin name, as it will appear on your surface, click the `Alias` button.
 
-![CSI Learn Mode Alias Button screen print](https://i.imgur.com/mOvsDJi.png)
+![CSI Learn Mode Alias Button screen print](https://i.imgur.com/qpOWm5R.png)
 
 Once you've established a link between a Widget and a FXParam, the `Edit` button becomes active. Clicking `Edit` opens a modal window which allows you to modify the parameter alias, the number of steps (if a stepped parameter), and what the displays do. There are some more advanced features like that may not apply to all surfaces (such as color support, fonts, margins, etc.), so proceed with caution. 
 
-![CSI Learn Mode Edit window](https://i.imgur.com/hFYcxRh.png)
+![CSI Learn Mode Edit window](https://i.imgur.com/sHTIc08.png)
 
 ---
 > **Tip:** On a surface with displays, if you are assigning two widgets from the same channel/cell, such as RotaryPush1 and Rotary1, CSI's Learn Mode will assign the second-mapped widget the displays. You can use the Edit window above to modify these display assignments. 
@@ -48,7 +48,7 @@ Once you've established a link between a Widget and a FXParam, the `Edit` button
 
 In the Edit window, there is an additional `Params` button for more advanced parameter editing (e.g. changing the Deltas of an encoder, custom step sizes, limiting parameter ranges, etc.). An overview of these features can be found in the [[Encoder & Parameter Customization|Encoder-&-Paramater-Customization]] and [[Stepped Parameters and Toggles|Stepped-Parameters-and-Toggles]] pages.
 
-![Learn Mode Param Options Screen Print](https://i.imgur.com/DvbvHrJ.png)
+![Learn Mode Param Options Screen Print](https://i.imgur.com/233AfCW.png)
 
 ---
 
