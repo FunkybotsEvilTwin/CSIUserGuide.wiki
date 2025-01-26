@@ -209,7 +209,7 @@ Zone FXRowLayout
 ZoneEnd
 ```
 
-Here is what an FXRowLayout zone would look like for a surface with 4 rows (A, B, C, D) like the Mackie C4.
+Here is what an `FXRowLayout` zone would look like for a surface with 4 rows (A, B, C, D) like the Mackie C4. Note: in the `FXRowLayout` zone, the A, B, C, D rows must be grouped as shown below before starting with the modified set of A, B, C, D rows. You **cannot** order them like: A, Shift+A, then B, Shift+B.
 ```
 Zone FXRowLayout
      "" "A"
