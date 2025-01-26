@@ -137,26 +137,6 @@ ZoneEnd
 #SupportsColor
 ```
 
-If you wanted to put the FX parameters on the fader by default, we'd make changes to the default mapping in the `FXWidgetLayout.zon` as shown below: 
-```
-Zone FXWidgetLayout
-	Fader FXParam
-	DisplayUpper FixedTextDisplay
-	DisplayLower FXParamValueDisplay
-ZoneEnd
-
-#WidgetType Fader
-#WidgetType RotaryPush
-#WidgetType Rotary
-#DisplayRow DisplayUpper
-#DisplayRow DisplayLower
-#RingStyle Dot
-#RingStyle Fill
-#RingStyle BoostCut
-#RingStyle Spread
-#SupportsColor
-```
-
 After the `ZoneEnd` in the `FXWidgetLayout`, you must define the widgets you want to make available for Learn from your `Surface.txt` file. 
 
 - **`#WidgetType`**: Used to add surface controls to Learn.
