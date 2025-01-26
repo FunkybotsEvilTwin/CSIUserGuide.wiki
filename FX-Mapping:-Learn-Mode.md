@@ -40,7 +40,7 @@ If want to edit the Plugin name, as it will appear on your surface, click the `A
 
 Once you've established a link between a Widget and a FXParam, the `Edit` button becomes active. Clicking `Edit` opens a modal window which allows you to modify the parameter alias, the number of steps (if a stepped parameter), and what the displays do. There are some more advanced features like that may not apply to all surfaces (such as color support, fonts, margins, etc.), so proceed with caution. 
 
-![CSI Learn Mode Edit window](https://i.imgur.com/sHTIc08.png)
+![CSI Learn Mode Edit window](https://i.imgur.com/a8sGbuc.png)
 
 ---
 > **Tip:** On a surface with displays, if you are assigning two widgets from the same channel/cell, such as RotaryPush1 and Rotary1, CSI's Learn Mode will assign the second-mapped widget the displays. You can use the Edit window above to modify these display assignments. 
