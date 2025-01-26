@@ -80,6 +80,17 @@ In the Edit window, there is an additional `Params` button for more advanced par
 
 ![Learn Mode Param Options Screen Print](https://i.imgur.com/233AfCW.png)
 
+ * **Delta value:** For use with encoders. Adjusts the encoder delta to control how much each tick changes the parameter value. For instance, you might set the step size to 0.005 (0.5%) for finer control or 0.1 (10%) for very coarse control when turning encoders.
+ * **Range minimum:** Sets the lower limit on an FX parameter's range.
+ * **Range maximum:** Sets the upper limit on an FX parameter's range.
+ * **Accelerated delta values:** For creating custom acceleration curves. The number of values must match the number of acceleration steps the encoder generates.
+ * **Accelerated tick values:** For use with acceleration and stepped parameters. The number of values must match the number of acceleration steps the encoder generates.
+ * **Custom Steps:** Set the parameter step values. Use this when setting the number of Steps on the `Edit` window does not work with a given plugin.
+ * **OK (button):** Press OK to save changes.
+ * **Cancel (button):** Press Cancel to close this modal window without saving your changes.
+
+See the [[Stepped Parameters and Toggles|Stepped Parameters and Toggles]] as well as the  [[Encoder & Parameter Customization|Encoder-&-Paramater-Customization]] for more information on these features, including syntax examples. **Note:** these fields only require the values followed by a space (you do not need to input commas, brackets, etc. as shown on those pages).
+
 ---
 
 ## How to Setup/Create Zone Files for Auto-Mapping and Learn
