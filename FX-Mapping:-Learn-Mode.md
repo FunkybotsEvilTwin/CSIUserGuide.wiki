@@ -74,6 +74,8 @@ If your hardware supports these features the options are:
  * **Apply to All (Colors):** Applies the color settings to all cells on the surface (save this step prior pressing the `Done` button).
  * **Apply to All (Fonts and Margins):** Applies the font and margin settings to all cells on the surface (save this step prior pressing the `Done` button).
 
+### Advanced Parameter Editing
+
 In the Edit window, there is an additional `Params` button for more advanced parameter editing (e.g. changing the Deltas of an encoder, custom step sizes, limiting parameter ranges, etc.). An overview of these features can be found in the [[Encoder & Parameter Customization|Encoder-&-Paramater-Customization]] and [[Stepped Parameters and Toggles|Stepped-Parameters-and-Toggles]] pages.
 
 ![Learn Mode Param Options Screen Print](https://i.imgur.com/233AfCW.png)
