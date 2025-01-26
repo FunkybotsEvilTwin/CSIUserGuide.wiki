@@ -42,6 +42,31 @@ Once you've established a link between a Widget and a FXParam, the `Edit` button
 
 ![CSI Learn Mode Edit window](https://i.imgur.com/a8sGbuc.png)
 
+ * **Parameter Alias:** In the top left, you can edit the Parameter Alias that will appear on your surface displays
+ * **Name (dropdown):** The `Name` dropdown offers you the ability to assign the FX Parameter Name/alias to any Display Widgets defined in your `FXWidgetLayout.zon`
+ * **Value (dropdown):** The `Value` dropdown offers you the ability to assign the FXParamNameDisplay to any Display Widgets defined in your `FXWidgetLayout.zon`
+ * **Steps (dropdown):** The `Steps` dropdown is intended to be used for stepped parameters. Select the number of parameter steps from this list and CSI will use a predefined step values to make the parameter work. If additional editing is required, use the `Params` button for further refinement and/or more control
+ * **Ring Style (dropdown):** When assigning the parameter to an encoder, you can adjust the `Ring Style` type here. There are options for Dot, Fill, Boost/Cut, and Spread.
+ * **Params (button):** Opens the Advanced Parameter editing window. More on this below.
+ * **Done (button):** Press Done to close the modal window when finished making changes.
+
+
+### Advanced Parameters
+There are some advanced parameters that will only appear on-screen if your FXWidgetLayout indicates your surface supports these features. They include:
+
+ * **Ring Color (Color Picker):** Sets the LED Ring color.
+ * **Param Name Text Color (Color Picker):**  Sets the Parameter Name font color.
+ * **Param Value Text Color (Color Picker):** Sets the Parameter Value font color.
+ * **Indicator Color (Color Picker):** Sets the Push indicator color.
+ * **Param Name Background Color (Color Picker):** Sets the Parameter Name background color.
+ * **Param Value Background Color (Color Picker):** Sets the Parameter Value background color.  
+ * **Param Name Font (dropdown):** Sets the Parameter Name font size.
+ * **Param Name Top/Bottom Margin (free form):** Sets the top/bottom margin (in pixels) for the Parameter Name.
+ * **Param Value Font (dropdown):** Sets the Parameter Value font size. 
+ * **Param Value Top/Bottom Margin (free form):** Sets the top/bottom margin (in pixels) for the Parameter Value. 
+ * **Apply to All (Colors):** Applies the color settings to all cells on the surface (save this step prior pressing the `Done` button).
+ * **Apply to All (Fonts and Margins):** Applies the font and margin settings to all cells on the surface (save this step prior pressing the `Done` button).
+
 ---
 > **Tip:** On a surface with displays, if you are assigning two widgets from the same channel/cell, such as RotaryPush1 and Rotary1, CSI's Learn Mode will assign the second-mapped widget the displays. You can use the Edit window above to modify these display assignments. 
 ---
