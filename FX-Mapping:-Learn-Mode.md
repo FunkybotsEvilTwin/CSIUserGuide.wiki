@@ -42,7 +42,7 @@ Once you've established a link between a Widget and a FXParam, the `Edit` button
 
 ![CSI Learn Mode Edit window](https://i.imgur.com/a8sGbuc.png)
 
- * **Parameter Alias:** In the top left, you can edit the Parameter Alias that will appear on your surface displays
+ * **Parameter Alias (free form):** In the top left, you can edit the Parameter Alias that will appear on your surface displays
  * **Name (dropdown):** The `Name` dropdown offers you the ability to assign the FX Parameter Name/alias to any Display Widgets defined in your `FXWidgetLayout.zon`
  * **Value (dropdown):** The `Value` dropdown offers you the ability to assign the FXParamNameDisplay to any Display Widgets defined in your `FXWidgetLayout.zon`
  * **Steps (dropdown):** The `Steps` dropdown is intended to be used for stepped parameters. Select the number of parameter steps from this list and CSI will use a predefined step values to make the parameter work. If additional editing is required, use the `Params` button for further refinement and/or more control
@@ -61,18 +61,18 @@ There are some advanced Color and Font options that will only appear on-screen i
 
 If your hardware supports these features the options are:
 
- * **Ring Color (Color Picker):** Sets the LED Ring color.
- * **Param Name Text Color (Color Picker):**  Sets the Parameter Name font color.
- * **Param Value Text Color (Color Picker):** Sets the Parameter Value font color.
- * **Indicator Color (Color Picker):** Sets the Push indicator color.
- * **Param Name Background Color (Color Picker):** Sets the Parameter Name background color.
- * **Param Value Background Color (Color Picker):** Sets the Parameter Value background color.  
+ * **Ring Color (color picker):** Sets the LED Ring color.
+ * **Param Name Text Color (color picker):**  Sets the Parameter Name font color.
+ * **Param Value Text Color (color picker):** Sets the Parameter Value font color.
+ * **Indicator Color (color picker):** Sets the Push indicator color.
+ * **Param Name Background Color (color picker):** Sets the Parameter Name background color.
+ * **Param Value Background Color (color picker):** Sets the Parameter Value background color.  
  * **Param Name Font (dropdown):** Sets the Parameter Name font size.
  * **Param Name Top/Bottom Margin (free form):** Sets the top/bottom margin (in pixels) for the Parameter Name.
  * **Param Value Font (dropdown):** Sets the Parameter Value font size. 
  * **Param Value Top/Bottom Margin (free form):** Sets the top/bottom margin (in pixels) for the Parameter Value. 
- * **Apply to All (Colors):** Applies the color settings to all cells on the surface (save this step prior pressing the `Done` button).
- * **Apply to All (Fonts and Margins):** Applies the font and margin settings to all cells on the surface (save this step prior pressing the `Done` button).
+ * **Apply to All (colors):** Applies the color settings to all cells on the surface (save this step prior pressing the `Done` button).
+ * **Apply to All (fonts and margins):** Applies the font and margin settings to all cells on the surface (save this step prior pressing the `Done` button).
 
 ### Advanced Parameter Editing
 
