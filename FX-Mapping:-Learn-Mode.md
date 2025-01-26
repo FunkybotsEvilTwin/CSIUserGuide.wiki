@@ -93,8 +93,8 @@ See the [[Stepped Parameters and Toggles|Stepped Parameters and Toggles]] as wel
 
 ---
 
-## How to Setup/Create Zone Files for Auto-Mapping and Learn
-Auto-mapping and Learn require some zone files setup to provide CSI instructions as to how your surface behaves and how you'd like the mappings to work by default. CSI Support Files for the included surfaces should include the appropriate zone files already, however, if you're setting up a different surface or want to edit the mappings/behavior, you should keep reading.
+## How to Setup/Create Zone Files for Learn
+CSI's Learn feature requires some zone files setup to provide instructions as to how your surface behaves and how you'd like the mappings to work by default. CSI Support Files for the included surfaces should include the appropriate zone files already, however, if you're setting up a different surface or want to edit the mappings/behavior, you should keep reading.
 
 Inside your `CSI/Surfaces/[SurfaceName]/Zones/` folder, create a `LearnZones` sub-folder.
 
@@ -115,9 +115,9 @@ Additionally, ensure the `CSI/Surfaces/[SurfaceName]/FXZones/` folder exists, wi
 ---
 
 ### FXWidgetLayout Zone
-A `FXWidgetLayout` zone file is the first requirement for auto-mapping and Learn mode. This zone type dictates the available widgets for FX mapping as well as their capabilities. Example: the default widget for automapping (whether a fader or a rotary), which displays they will be assigned to, and more.
+A `FXWidgetLayout` zone file is the first requirement for Learn mode. This zone type dictates the available widgets for FX mapping as well as their capabilities.
 
-Let's begin with a typical SurfaceFXLayout for an MCU-style device with Rotary, Rotary Push, and Fader widgets along with 2 displays. If you want auto-mapping to put the FXParams on the Rotary encoders by default, your SurfaceFXLayout.zon would look like this: 
+Let's begin with a typical SurfaceFXLayout for an MCU-style device with Rotary, Rotary Push, and Fader widgets along with 2 displays. 
 ```
 Zone FXWidgetLayout
 	Rotary FXParam 
