@@ -98,15 +98,20 @@ CSI/
 
 1. **Disable MIDI Ports**: 
 CSI needs to be able to access the MIDI Ports so they must be disabled in Reaper.
-   - Go to **Options > Preferences > Audio > MIDI Devices**.
-   - Set the "Mode" of all MIDI ports used by CSI devices to "Disabled" (for both Inputs and Outputs). 
+   - Go to Reaper's **Preferences > Audio > MIDI Inputs**.
+   - Uncheck the "Input", "All", and "Control" boxes for any surfaces you will use with CSI
+   - Next go to Reaper's **Preferences > Audio > MIDI Output**.
+   - Uncheck the "Enabled" box for any surfaces you will use with CSI
    - Skipping this step is a common cause of first-time setup issues.
+
+![MIDI Input Setup](https://i.imgur.com/Cqwj3FK.jpeg)
+
+![MIDI Output Setup](https://i.imgur.com/RUgbHZP.png)
 
 2. **Add CSI as a Control Surface**:
    - Go to **Options > Preferences > Control/OSC/Web**.
-   - Uncheck the box: "Close control surface devices when stopped and not active application" (optional, depending on your workflow).
    - Click **Add** and select "Control Surface Integrator" from the dropdown.
-   - Ensure only one instance of CSI is configured.
+   - Uncheck the box: "Close control surface devices when stopped and not active application" (optional, depending on your workflow).
 
 3. **Configure Devices**:
    - In the "Surfaces" section, click **Add MIDI** or **Add OSC** depending on your device type.
@@ -116,6 +121,10 @@ CSI needs to be able to access the MIDI Ports so they must be disabled in Reaper
    - For OSC surfaces:
      - Enter a name.
      - Specify the IP address and port numbers for communication with the OSC host software.
+
+![Control/OSC/Web](https://i.imgur.com/Sqp5ZVo.png)
+
+![Add CSI](https://i.imgur.com/dTGbA5X.png)
 
 4. **Set Up Pages and Assignments**:
    - Define a default page (e.g., "HomePage").
