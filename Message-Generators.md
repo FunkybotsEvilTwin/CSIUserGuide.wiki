@@ -72,7 +72,7 @@ WidgetEnd
 
 ---
 
-## Press
+# Press
 Press is typically used for message generators that send a message when pressed, and optionally send another message when released. 
 
 Defined using the following syntax:     
@@ -106,7 +106,7 @@ For information on how to assign buttons using Press widgets to toggles and step
 
 ---
 
-## AnyPress
+# AnyPress
 AnyPress is Message Generator for use with surfaces whose buttons alternate between a press message (7f) on press, and on second press, a release message (00). Use AnyPress widgets for these types of surfaces. 
 ```
 Widget Solo1
@@ -121,7 +121,7 @@ Widget Solo1
 WidgetEnd
 ```
 
-### Understanding When to Use Press vs. AnyPress
+## Understanding When to Use Press vs. AnyPress
 
 If you're unsure whether to use a **Press** or **AnyPress** widget, follow these steps:
 
@@ -138,7 +138,7 @@ If you're unsure whether to use a **Press** or **AnyPress** widget, follow these
 
 ---
 
-## Fader7Bit
+# Fader7Bit
 A Message Generator that represents a control that measures its current position using a 7bit value (ie. 128 possible values). While the name includes the word "Fader" this type of message would be used for both faders AND knobs with absolute values (i.e. a knob with a defined start and end location).
 
 An example of a basic MIDI Rotary knob with no feedback would look like this:
@@ -172,7 +172,7 @@ When trying to decide if a Surface control should be represented using `Fader7Bi
 
 ---
 
-## Fader14Bit
+# Fader14Bit
 A Message Generator that represents a control that measures its current position using a 14-bit value (ie. 16384 possible values). 
 
 It's defined using the following syntax:     
@@ -188,7 +188,7 @@ A message will be sent between e0 00 00 and e0 7f 7f representing the current po
 
 ---
 
-## Control
+# Control
 The Message Generator titled simple 'Control' exists for OSC devices. Example: here is what a touch-sensitive fader with feedback may look like in an OSC surface. You see Control followed by the OSC address of the fader, and corresponding rows for feedback and touch.
 ```
 Widget Fader1
@@ -200,7 +200,7 @@ WidgetEnd
 
 ---
 
-## MotorizedFaderWithoutTouch
+# MotorizedFaderWithoutTouch
 The MotorizedFaderWithoutTouch Message Generator was added to support surfaces like the X32, xAIR, MIDAS series consoles where the faders are motorized but lack touch sensitivity. Below is an example from the BehringerX32 surface.txt file showing how these would be used (note: these are OSC surfaces, not MIDI):
 ```
 Widget MasterFader	
@@ -216,7 +216,7 @@ WidgetEnd
 ```
 ---
 
-## FaderportClassicFader14Bit
+# FaderportClassicFader14Bit
 The FaderportClassicFader14Bit widget exists to support the original Presonus Faderport (aka "Faderport Classic") and it's unique requirements. Below is an example of the syntax for using this widget and it's corresponding feedback processor.
 
 ```
@@ -313,12 +313,12 @@ Thanks to [mschnell](https://forum.cockos.com/member.php?u=60721) for contributi
 
 ---
 
-# Default Encoder Customization
+## Default Encoder Customization
 CSI allows you to store default encoder customization curves, as well as default "tick" sizes (the step size for each encoder "tick") in your surface.txt file rather than being required to define this in each zone file. This approach is recommended to cut down on the complexity required for smooth acceleration curves in FX.zon files, which cuts down on the complexity and the amount of syntax required. 
 
 These settings are global. You can also further customize the encoder response for individual parameters/actions within your zone files as outlined in [[Encoder Customization|Encoder-&-Paramater-Customization]].
 
-## RotaryWidgetClass and JogWheelWidgetClass
+### RotaryWidgetClass and JogWheelWidgetClass
 RotaryWidgetClass is designed to help streamline how encoders are defined in surface.txt files and tell CSI which widgets are encoders. There are multiple elements to how this is used in an surface.txt file. 
 
 First, by putting the word RotaryWidgetClass after the widget name in the surface.txt file, you are telling CSI, "this widget belongs in the rotary widget class" (as shown below). In a moment, we'll show you what that allows for.
@@ -336,7 +336,7 @@ Widget JogWheel JogWheelWidgetClass
 WidgetEnd
 ```
 
-## Defining "StepSize" for All Encoders in the RotaryWidgetClass
+### Defining "StepSize" for All Encoders in the RotaryWidgetClass
 Now that the RotaryWidgetClass and/or JogWheelWidgetClass is defined for our encdoers, we can set the encoder StepSize globally by adding this to the top of the surface.txt file. This represents how fine the resolution will be for each encoder "tick". A value of 0.001 will be very fine and move parameters one-tenth of one-percent, which is very fine. If you find that resolution a little too fine, resulting in slow encoders, you may have better luck with a value of 0.003 or some other higher value. It will really depend on your hardware surfaces and preferences.
 
 Here is an example from the X-Touchsurface.txt showing both class types, each using a StepSize of 0.003.
@@ -354,7 +354,7 @@ StepSize
 StepSizeEnd
 ```
 
-## AccelerationValues
+### AccelerationValues
 Next, we can then remove the Encoder Acceleration step values from each individual widget and just create a global set of acceleration values at the top of the surface.txt file. The benefit of this approach is that rather than being required to define the Encoder Acceleration in each EZFXZone, CSI can now use a default for all encoders in the RotaryWidgetClass. 
 
 Here we are defining the Decrease values ("Dec") from slowest encoder turns to fastest, and the same for the Increase ("Inc") values. Below that, you will find one encoder acceleration value ("Val") for each encoder acceleration step. The actual values used will depend on what your encoder transmits. The values below are from a MIDI Fighter Twister and my own personal acceleration curve.
@@ -414,7 +414,7 @@ AccelerationValuesEnd
 
 ---
 
-## Additional Notes
+# Additional Notes
 
 - Some encoders like the MIDI Fighter Twister or Behringer BCR-2000 may require a FB_Fader7Bit processor instead of FB_Encoder to work properly. If you're not getting feedback, or your encoder is otherwise not working, you may want to try FB_Fader7Bit.
 
