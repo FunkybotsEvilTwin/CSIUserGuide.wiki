@@ -198,12 +198,12 @@ ZoneEnd
 ```
 
 ## ClearLastTouchedFXParam
-If you're calling a separate FocusedFXParam zone and want to clear it and return to the prior zone, you'd use the `ClearLastTouchedFXParam` action.
+If you're calling a separate LastTouchedFXParam zone and want to clear it and return to the prior zone, you'd use the `ClearLastTouchedFXParam` action.
 ```
-Zone FocusedFXParam
-     Fader1           FocusedFXParam
-     DisplayUpper1    FocusedFXParamNameDisplay
-     DisplayLower1    FocusedFXParamValueDisplay
+Zone LastTouchedFXParam
+     Fader1           LastTouchedFXParam
+     DisplayUpper1    LastTouchedFXParamNameDisplay
+     DisplayLower1    LastTouchedFXParamValueDisplay
      F1               ClearLastTouchedFXParam
 ZoneEnd
 ```
