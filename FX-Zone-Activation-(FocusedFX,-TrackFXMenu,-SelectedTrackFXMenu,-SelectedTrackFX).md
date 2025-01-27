@@ -5,7 +5,7 @@ In order to map instruments and effects in CSI, you, as the end-user, must creat
 - **FocusedFX**: When you open a plugin's GUI in Reaper, the plugin automatically maps to your control surface. This mode is enabled by default, allowing seamless interaction with the currently focused FX. 
   **Mapping action**: `ToggleEnableFocusedFXMapping`
 
-  Additionally, there is a `FocusedFXParam` action in CSI that enables you to map the last-touched (or "focused") FX parameter to a surface control. This cannot map multiple FX parameters simultaneously. See [[FocusedFXParam|FX-Mapping-Actions#focusedfxparam]] for more details.
+  Additionally, there is a `LastTouchedFXParam` action in CSI that enables you to map the last-touched (or "focused") FX parameter to a surface control. This cannot map multiple FX parameters simultaneously. See [[LastTouchedFXParam|FX-Mapping-Actions#lasttouchedfxparam-toggleenablelasttouchedfxparammapping-disablelasttouchedfxparammapping]] for more details.
 
 - **TrackFXMenu**: Select the plugin you want to activate from a menu on your control surface. TrackFXMenu displays the FX slots vertically. For example, an 8-fader surface will show FX Slot 1 on Track 1, FX Slot 1 on Track 2, and so on. Use vertical banking to navigate slots.  
   **Mapping actions**: `GoZone TrackFXMenu` to activate the zone, `GoFXSlot` to activate the FX mapping.
@@ -224,7 +224,6 @@ Zone "SelectedTrackFX"
      Volume                  TrackVolume
      Control+Volume          TrackPanWidth  "1"
      Shift+Volume            TrackPan  "0"
-     Option+Volume           FocusedFXParam
      Mute                    TrackMute
      Solo                    TrackSolo
 ZoneEnd
