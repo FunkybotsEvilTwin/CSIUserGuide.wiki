@@ -12,9 +12,9 @@ WidgetEnd
 
 Then in our [[Zone|04-‐-Zones]] file, we bind it to our TrackMute action.     
 ```
-Zone "SelectedTrack"
+Zone SelectedTrack
      Mute1      TrackMute
-ZoneEnd
+
 ```
 
 Here's the best-case flow of what happens when we press the button on the surface:
@@ -395,7 +395,7 @@ WidgetEnd
 ## FB_MCUAssigmentDisplay
 On an MCU or X-Touch it will display the overall 'mode' CSI is currently in, on the LED display labelled 'Assignment' immediately to then left of the SMPTE/Beats indicators (on an X-Touch, it's immediately to the left of the master solo indicator)
 
-The Modes are either Normal, ie regular track display; VCA, VCA leaders; or Folder, top level folders.
+It is designed for use with the `GlobalModeDisplay` action. Modes are dependent on whether the 'Global' modifier is engaged; SE when Off, GL when On.
 
 The widget would look like this:
 ```
@@ -406,8 +406,8 @@ WidgetEnd
 
 The zone would look like this:
 ```
-Zone "Buttons"
-    AssignmentDisplay         TrackVCAFolderModeDisplay
+Zone Home
+    AssignmentDisplay           GlobalModeDisplay 
 ZoneEnd
 ```
 
@@ -475,7 +475,7 @@ Following your action, colors must appear in curly brackets following the action
 
 In this example, the color will change from deep blue (off), to light blue (on) based on the Playback state in Reaper.
 ```` 
-Zone "Buttons|"
+Zone Home
         ButtonB8 Play { 0 25 255 0 189 255 }
 ZoneEnd
 ```` 
@@ -571,9 +571,9 @@ WidgetEnd
 
 And here is the syntax for making that work in a track.zon.
 ```
-Zone "Track"
+Zone Track
     Select|   TrackUniqueSelect  { "Track" }
-ZoneEnd
+
 ```
 
 ## FaderPort8 and FaderPort16 Displays
@@ -639,7 +639,7 @@ WidgetEnd
 
 And here is how those widgets can be utilized in a .zon file for the Faderport8/16 (last line).
 ```
-Zone "Track"
+Zone Track
   DisplayType|              DisplayType 5
 
   ScribbleLine1_|           TrackNameDisplay
@@ -654,7 +654,7 @@ Zone "Track"
   Property+ValueBar|        Mode BiPolar
 
   VUMeter|                  TrackOutputMeter
-ZoneEnd
+
 ```
 
 Note: the VU Meter is only available in FaderPort Display Types 4,5,7 and 8. Click this link to see the various FaderPort display type options: [FaderPort Display Types](https://pasteboard.co/qQTheianj9tM.jpg).
@@ -717,7 +717,7 @@ WidgetEnd
 Also, make sure you specify Left (0) and Right (1) in the.zon file.
 
 ```` 
-Zone "MasterTrack"
+Zone MasterTrack
     MasterChannelMeterLeft TrackOutputMeter  0
     MasterChannelMeterRight TrackOutputMeter  1
 ZoneEnd
@@ -911,7 +911,7 @@ WidgetEnd
 
 **Zone Example:**
 ```
-Zone "Track"
+Zone Track
 
     Display1A|              TrackNameDisplay TopMargin=0 BottomMargin=31 Font=2 TextColor=#ffffffff BackgroundColor=#000000ff
     Display2A|              TrackVolumeDisplay TopMargin=32 BottomMargin=63 Font=4 TextColor=#ffffffff BackgroundColor=#000000ff
