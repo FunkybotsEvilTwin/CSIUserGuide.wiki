@@ -35,10 +35,11 @@ The support files can be downloaded [[here| https://github.com/GeoffAWaddington/
    - **Windows**: Copy `reaper_csurf_integrator64.dll` into the `UserPlugins` folder in the Reaper resource path.
    - **Mac**: Copy the `.dylib` file into the same `UserPlugins` folder.
 5. **Install Support Files**: If this is your first time setting up CSI, follow the steps under [Installing CSI Support Files](#installing-csi-support-files).
-6. **Mac Security Warning**:
+6. **Restart Reaper**
+7. **Mac Security Warning**:
    - If prompted about the `.dylib` file, go to **System Preferences > Security & Privacy** and allow the file to run.
    - Restart Reaper and repeat the process if needed until no warnings appear.
-   - If you need more details, see [Apple's Instructions on Bypassing the Security Warning]( https://support.apple.com/guide/mac-help/apple-cant-check-app-for-malicious-software-mchleab3a043/mac)
+   - If you need more detailed instructions, see [Apple's Instructions on Bypassing the Security Warning]( https://support.apple.com/guide/mac-help/apple-cant-check-app-for-malicious-software-mchleab3a043/mac)
 ---
 
 # Installing CSI Support Files
