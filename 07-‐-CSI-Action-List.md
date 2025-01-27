@@ -122,7 +122,7 @@
 * [[ToggleScrollLink|Navigation Actions#togglescrolllink]]
 * [[ClearFXSlot|Navigation Actions#ClearFXSlot]]
 * [[ClearFocusedFX|Navigation Actions#ClearFocusedFX]]
-* [[ClearFocusedFXParam|Navigation Actions#ClearFocusedFXParam]]
+* [[ClearLastTouchedFXParam|Navigation Actions#ClearLastTouchedFXParam]]
 * [[ClearSelectedTrackFX|Navigation Actions#ClearSelectedTrackFX]]
 
 ### Project Actions
