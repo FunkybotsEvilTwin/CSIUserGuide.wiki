@@ -226,8 +226,8 @@ Zone SelectedTrackFXMenu
 ZoneEnd
 ```
 
-## LastTouchedFXParam, DisableLastTouchedFXParamMapping 
-LastTouchedFXParam is a CSI action that allows you to assign a control on your surface to the last touched plugin parameter. This can be a very fast way to assign plugin parameters to your surface without having to create an fx.zon in advance. This is very useful for quickly writing automation or tweaking a plugin parameter.
+## LastTouchedFXParam, ToggleEnableLastTouchedFXParamMapping, DisableLastTouchedFXParamMapping 
+`LastTouchedFXParam` is a CSI action that allows you to assign a control on your surface to the last touched plugin parameter. This can be a very fast way to assign plugin parameters to your surface without having to create an fx.zon in advance. This is very useful for quickly writing automation or tweaking a plugin parameter.
 
 For instance, let's say you already have Fader1 on your surface mapped to track volume of the Selected track, and you want to map Shift+Fader1 the last-touched FX parameter. Your .zon file might look like this...
 
@@ -240,7 +240,7 @@ ZoneEnd
 
 Now, when you enable the Shift modifier, Fader1 will control the last touched plugin parameter. If you want to change the parameter you're controlling, just use your mouse and move the next plugin parameter. Your surface will update to control the new parameter as long as you're still in Shift mode (or when you next hold down the shift modifier). **Tip:** a quick tap of Shift latches the shift modifier - very handy in this example.
 
-You can also have a LastTouchedFXParam zone. Example: I have this in my buttons.zon...
+You can also have a LastTouchedFXParam zone and toggle it via the `ToggleEnableLastTouchedFXParamMapping` action. Example: I have this in my buttons.zon...
 ```
 Zone Home
      F2                  ToggleEnableLastTouchedFXParamMapping   
@@ -256,7 +256,7 @@ Zone LastTouchedFXParam
 ZoneEnd
 ````
 
-There is also a DisableLastTouchedFXParam mapping. For instance, you can combine that action with the GoHome action to ensure that LastTouchedFXParam mapping gets turned off whenever you GoHome.
+There is also a `DisableLastTouchedFXParam` mapping. For instance, you can combine that action with the GoHome action to ensure that LastTouchedFXParam mapping gets turned off whenever you GoHome.
 
 ```
      Track                ClearModifiers 
