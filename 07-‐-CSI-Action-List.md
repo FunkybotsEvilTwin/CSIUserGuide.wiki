@@ -112,7 +112,7 @@
 * [[Bank|Navigation Actions#bank]]
 * [[GoHome|Navigation Actions#gohome-allsurfacesgohome]]
 * [[AllSurfacesGoHome|Navigation Actions#gohome-allsurfacesgohome]]
-* [[GoZone|Navigation Actions#gozone]]
+* [[GoZone|Navigation Actions#GoZone]]
 * [[GoSubZone|Navigation Actions#gosubzone-leavesubzone]]
 * [[LeaveSubZone|Navigation Actions#gosubzone-leavesubzone]]
 * [[GoPage|Navigation Actions#gopage-nextpage-pagenamedisplay]]
@@ -120,9 +120,9 @@
 * [[PageNameDisplay|Navigation Actions#gopage-nextpage-pagenamedisplay]]
 * [[ToggleSynchPageBanking|Navigation Actions#togglesynchpagebanking]]
 * [[ToggleScrollLink|Navigation Actions#togglescrolllink]]
-* [[ClearFXSlot|Navigation Actions#ClearFXSlot]]
-* [[ClearFocusedFX|Navigation Actions#ClearFocusedFX]]
-* [[ClearLastTouchedFXParam|Navigation Actions#ClearLastTouchedFXParam]]
+* [[ClearFXSlot|Navigation Actions#clearfxslot]]
+* [[ClearFocusedFX|Navigation Actions#clearfocusedfx]]
+* [[ClearLastTouchedFXParam|Navigation Actions#clearlasttouchedfxparam]]
 * [[ClearSelectedTrackFX|Navigation Actions#ClearSelectedTrackFX]]
 
 ### Project Actions
