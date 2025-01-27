@@ -160,7 +160,7 @@ Zone Home
 //  View Buttons
  
     GlobalView                  Global
-    MidiTracks                  ToggleEnableFocusedFXParamMapping
+    MidiTracks                  ToggleEnableLastTouchedFXParamMapping
     Inputs                      ToggleEnableFocusedFXMapping
     AudioTracks                 ToggleScrollLink
     AudioInstrument             GoZone SelectedTrackFX
@@ -443,7 +443,7 @@ Zone Home
 
     Track                       ClearModifiers 
     Track                       GoHome
-    Track                       DisableFocusedFXParamMapping Feedback=No
+    Track                       DisableLastTouchedFXParamMapping Feedback=No
     Global+Track                GoZone SelectedTracks                             
     Pan                         GoZone Folder
     Global+Pan                  GoZone VCA                    
@@ -474,7 +474,7 @@ Zone Home
     Inputs                      GoZone SelectedTrackTCPFX
     AudioTracks                 GoZone MasterTrackFXMenu
     AudioInstrument             ToggleEnableFocusedFXMapping
-    Aux                         ToggleEnableFocusedFXParamMapping
+    Aux                         ToggleEnableLastTouchedFXParamMapping
     Busses                      ToggleScrollLink
     Outputs                     GoSelectedTrackFX
     User                        ClearSelectedTrackFX
