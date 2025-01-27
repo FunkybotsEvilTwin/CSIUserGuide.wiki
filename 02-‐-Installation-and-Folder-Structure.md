@@ -96,6 +96,7 @@ CSI/
 ---
 
 # Setting Up CSI for the First Time
+Now that CSI is and the support files are installed, follow the below instructions to set it up within Reaper.
 
 1. **Disable MIDI Ports**: 
 CSI needs to be able to access the MIDI Ports so they must be disabled in Reaper.
