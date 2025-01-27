@@ -307,26 +307,6 @@ OnInitialization DisableFocusedFXMapping
 ZoneEnd
 ```
 
-## ToggleEnableLastTouchedFXParamMapping
-Another feature of CSI is the ability to have the last touched (or "focused") FX parameter automatically mapped to a widget. This behavior can be toggled off and on using the ToggleEnableLastTouchedFXParamMapping action.
-
-Example: you may have this assigned to a button such as:
-```
-Zone Home
-     User                        ToggleEnableLastTouchedFXParamMapping
-ZoneEnd
-```
-
-Then have a fader or widget or even a whole SubZone assigned to the Focused FX Param.
-```
-Zone LastTouchedFXParam
-     Fader1                      LastTouchedFXParam
-     DisplayUpper1               LastTouchedFXParamNameDisplay
-     DisplayLower1               LastTouchedFXParamValueDisplay
-     F2                          LeaveSubZone
-ZoneEnd
-```
-
 ## TCPFXParam, TCPFXParamValueDisplay, TCPFXParamNameDisplay 
 CSI allows it to automatically map widgets to the TCP fx on the selected track. This has the benefit of allowing a single zone to control multiple FX on the same channel and automatically update as you navigate from track to track. If you've ever used Cubase's Quick Controls, this is a very similar workflow. 
 
