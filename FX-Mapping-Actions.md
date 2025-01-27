@@ -10,11 +10,11 @@ CSI allows you to map plugin parameters to your control surface. See [[FX Mappin
 * [[FXParamNameDisplay|FX-Mapping-Actions#fxparamnamedisplay]] 
 * [[FXParamValueDisplay|FX-Mapping-Actions#fxparamvaluedisplay]] 
 * [[FXMenuNameDisplay|FX-Mapping-Actions#fxmenunamedisplay]]
-* [[FocusedFXParam|FX-Mapping-Actions#focusedfxparam]]
-* [[FocusedFXParamNameDisplay|FX-Mapping-Actions#focusedfxparamnamedisplay-and-focusedfxparamvaluedisplay]]
-* [[FocusedFXParamValueDisplay|FX-Mapping-Actions#focusedfxparamnamedisplay-and-focusedfxparamvaluedisplay]]
-* [[ToggleEnableFocusedFXParamMapping|FX-Mapping-Actions#toggleenablefocusedfxparammapping-disablefocusedfxparammapping]]
-* [[DisableFocusedFXParamMapping|FX-Mapping-Actions#toggleenablefocusedfxparammapping-disablefocusedfxparammapping]]
+* [[LastTouchedFXParam|FX-Mapping-Actions#lasttouchedfxparam]]
+* [[LastTouchedFXParamNameDisplay|FX-Mapping-Actions#lasttouchedfxparamnamedisplay-and-lasttouchedfxparamvaluedisplay]]
+* [[LastTouchedFXParamValueDisplay|FX-Mapping-Actions#lasttouchedfxparamnamedisplay-and-lasttouchedfxparamvaluedisplay]]
+* [[ToggleEnableLastTouchedFXParamMapping|FX-Mapping-Actions#toggleenablelasttouchedfxparammapping-disablelasttouchedfxparammapping]]
+* [[DisableLastTouchedFXParamMapping|FX-Mapping-Actions#toggleenablelasttouchedfxparammapping-disablelasttouchedfxparammapping]]
 * [[ToggleEnableFocusedFXMapping|FX-Mapping-Actions#toggleenablefocusedfxmapping-DisableFocusedFXMapping]]
 * [[DisableFocusedFXMapping|FX-Mapping-Actions#toggleenablefocusedfxmapping-DisableFocusedFXMapping]]
 * [[ToggleFXBypass|FX-Mapping-Actions#togglefxbypass]]
@@ -43,10 +43,10 @@ FXParam is the CSI action to control a plugin parameter. Let's say we've followe
 
 ```
 Zone "VST: ReaComp"
-	FXParam 0 "Thresh"
-	FXParam 1 "Ratio"
-	FXParam 2 "Attack"
-	FXParam 4 "Release"
+     FXParam 0 "Thresh"
+     FXParam 1 "Ratio"
+     FXParam 2 "Attack"
+     FXParam 4 "Release"
 ...
 ZoneEnd
 ```
@@ -129,14 +129,14 @@ FXMenuNameDisplay is typically used in TrackFXMenu and SelectedTrackFXMenu zones
 
 ```
 Zone TrackFXMenu
-        DisplayUpper|       	FXMenuNameDisplay
-        DisplayLower|           FXBypassDisplay
-        Rotary|             	NoAction
-        RotaryPush|             ShowFXSlot
-        RotaryPush|         	GoFXSlot
-	Mute| 			ToggleFXBypass
-        Left	            	TrackFXMenuBank -1
-        Right	           	TrackFXMenuBank 1
+        DisplayUpper|         FXMenuNameDisplay
+        DisplayLower|         FXBypassDisplay
+        Rotary|               NoAction
+        RotaryPush|           ShowFXSlot
+        RotaryPush|           GoFXSlot
+        Mute|                 ToggleFXBypass
+        Left                  TrackFXMenuBank -1
+        Right                 TrackFXMenuBank 1
 ZoneEnd
 ```
 
@@ -144,14 +144,14 @@ ZoneEnd
 GoFXSlot is used in TrackFXMenu and SelectedTrackFXMenu zones to activate the FX mapping for the corresponding FX slot. See the example below from a TrackFXMenu where pressing RotaryPush will activate the FX map for the corresponding FX.
 ```
 Zone TrackFXMenu
-        DisplayUpper|       	FXMenuNameDisplay
-        DisplayLower|           FXBypassDisplay
-        Rotary|             	NoAction
-        RotaryPush|             ShowFXSlot
-        RotaryPush|             GoFXSlot
-	Mute| 			ToggleFXBypass
-        Left	            	TrackFXMenuBank -1
-        Right	           	TrackFXMenuBank 1
+        DisplayUpper|         FXMenuNameDisplay
+        DisplayLower|         FXBypassDisplay
+        Rotary|               NoAction
+        RotaryPush|           ShowFXSlot
+        RotaryPush|           GoFXSlot
+        Mute|                 ToggleFXBypass
+        Left                  TrackFXMenuBank -1
+        Right                 TrackFXMenuBank 1
 ZoneEnd
 ```
 
@@ -159,22 +159,22 @@ ZoneEnd
 **ShowFXSlot** will float the GUI for the corresponding FX slot on the surface. When paired with GoFXSlot as shown below, activating the FX slot on your surface will both map the FX on the surface and open the GUI on screen.
 ```
 Zone TrackFXMenu
-        DisplayUpper|       	FXMenuNameDisplay
-        DisplayLower|           FXBypassDisplay
-        Rotary|             	NoAction
-        RotaryPush|             ShowFXSlot
-        RotaryPush|             GoFXSlot
-	Mute| 			ToggleFXBypass
-        Left	            	TrackFXMenuBank -1
-        Right	           	TrackFXMenuBank 1
+        DisplayUpper|         FXMenuNameDisplay
+        DisplayLower|         FXBypassDisplay
+        Rotary|               NoAction
+        RotaryPush|           ShowFXSlot
+        RotaryPush|           GoFXSlot
+        Mute|                 ToggleFXBypass
+        Left                  TrackFXMenuBank -1
+        Right                 TrackFXMenuBank 1
 ZoneEnd
 ```
 
 **HideFXSlot** will similarly close the GUI. This can be paired with the OnZoneDeactivation [[virtual widget|Virtual Widgets]] to automatically close the GUI when the FX mapping is disabled as shown below.
 ```
 Zone FXEpilogue
-     OnZoneDeactivation 	HideFXSlot
-     Plugin      		ClearFXSlot	
+     OnZoneDeactivation  HideFXSlot
+     Plugin              ClearFXSlot    
 ZoneEnd
 ``` 
 
@@ -182,12 +182,12 @@ ZoneEnd
 Use this action in a SelectedTrackFXMenu or TrackFXMenu zone to assign toggling the FX Slot to a button.
 ```
 Zone TrackFXMenu
-        DisplayUpper|       	FXMenuNameDisplay
-        Rotary|             	NoAction
-        RotaryPush|         	GoFXSlot
-	Mute| 			ToggleFXBypass
-        Left	            	TrackFXMenuBank -1
-        Right	           	TrackFXMenuBank 1
+        DisplayUpper|         FXMenuNameDisplay
+        Rotary|               NoAction
+        RotaryPush|           GoFXSlot
+        Mute|                 ToggleFXBypass
+        Left                  TrackFXMenuBank -1
+        Right                 TrackFXMenuBank 1
 ZoneEnd
 ```
 
@@ -195,13 +195,13 @@ ZoneEnd
 If you want to add the FX state ("Enabled" or "Bypass") to the SelectedTrackFXMenu or TrackFXMenu you would utilize the FXBypassDisplay action as shown below:
 ```
 Zone TrackFXMenu
-        DisplayUpper|       	FXMenuNameDisplay
-        DisplayLower|           FXBypassDisplay
-        Rotary|             	NoAction
-        RotaryPush|         	GoFXSlot
-	Mute| 			ToggleFXBypass
-        Left	            	TrackFXMenuBank -1
-        Right	           	TrackFXMenuBank 1
+        DisplayUpper|         FXMenuNameDisplay
+        DisplayLower|         FXBypassDisplay
+        Rotary|               NoAction
+        RotaryPush|           GoFXSlot
+        Mute|                 ToggleFXBypass
+        Left                  TrackFXMenuBank -1
+        Right                 TrackFXMenuBank 1
 ZoneEnd
 ```
 
@@ -226,52 +226,52 @@ Zone SelectedTrackFXMenu
 ZoneEnd
 ```
 
-## FocusedFXParam, DisableFocusedFXParamMapping 
-FocusedFXParam is a CSI action that allows you to assign a control on your surface to the last touched plugin parameter. This can be a very fast way to assign plugin parameters to your surface without having to create an fx.zon in advance. This is very useful for quickly writing automation or tweaking a plugin parameter.
+## LastTouchedFXParam, DisableLastTouchedFXParamMapping 
+LastTouchedFXParam is a CSI action that allows you to assign a control on your surface to the last touched plugin parameter. This can be a very fast way to assign plugin parameters to your surface without having to create an fx.zon in advance. This is very useful for quickly writing automation or tweaking a plugin parameter.
 
 For instance, let's say you already have Fader1 on your surface mapped to track volume of the Selected track, and you want to map Shift+Fader1 the last-touched FX parameter. Your .zon file might look like this...
 
 ```` 
 Zone SelectedTrack
-        Fader1                  TrackVolume
-	Shift+Fader1 		FocusedFXParam
+     Fader1              TrackVolume
+     Shift+Fader1        LastTouchedFXParam
 ZoneEnd
 ````
 
 Now, when you enable the Shift modifier, Fader1 will control the last touched plugin parameter. If you want to change the parameter you're controlling, just use your mouse and move the next plugin parameter. Your surface will update to control the new parameter as long as you're still in Shift mode (or when you next hold down the shift modifier). **Tip:** a quick tap of Shift latches the shift modifier - very handy in this example.
 
-You can also have a FocusedFXParam zone. Example: I have this in my buttons.zon...
+You can also have a LastTouchedFXParam zone. Example: I have this in my buttons.zon...
 ```
 Zone Home
-     F2                                 ToggleEnableFocusedFXParamMapping   
+     F2                  ToggleEnableLastTouchedFXParamMapping   
 ZoneEnd
 ```
 
-Which then calls up this FocusedFXParam.zon.
+Which then calls up this LastTouchedFXParam.zon.
 ```
-Zone FocusedFXParam
-     Fader1                             FocusedFXParam
-     DisplayUpper1                      FocusedFXParamNameDisplay
-     DisplayLower1                      FocusedFXParamValueDisplay
+Zone LastTouchedFXParam
+     Fader1              LastTouchedFXParam
+     DisplayUpper1       LastTouchedFXParamNameDisplay
+     DisplayLower1       LastTouchedFXParamValueDisplay
 ZoneEnd
 ````
 
-There is also a DisableFocusedFXParam mapping. For instance, you can combine that action with the GoHome action to ensure that FocusedFXParam mapping gets turned off whenever you GoHome.
+There is also a DisableLastTouchedFXParam mapping. For instance, you can combine that action with the GoHome action to ensure that LastTouchedFXParam mapping gets turned off whenever you GoHome.
 
 ```
-    Track                       ClearModifiers 
-    Track                       DisableFocusedFXParamMapping Feedback=No
-    Track                       GoHome
+     Track                ClearModifiers 
+     Track                DisableLastTouchedFXParamMapping Feedback=No
+     Track                GoHome
 ```
 
-## FocusedFXParamNameDisplay and FocusedFXParamValueDisplay
-As shown in the FocusedFXParam.zon above, let's say our surface has displays and we want the upper display to show the Parameter Name and lower display to show the parameter value whenever the FocusedFXParam zone is active. The FocusedFXParamNameDisplay and FocusedFXParamValueDisplay actions are designed to do just that. 
+## LastTouchedFXParamNameDisplay and LastTouchedFXParamValueDisplay
+As shown in the LastTouchedFXParam.zon above, let's say our surface has displays and we want the upper display to show the Parameter Name and lower display to show the parameter value whenever the LastTouchedFXParam zone is active. The LastTouchedFXParamNameDisplay and LastTouchedFXParamValueDisplay actions are designed to do just that. 
 
 ```` 
-Zone FocusedFXParam
-     Fader1                             FocusedFXParam
-     DisplayUpper1                      FocusedFXParamNameDisplay
-     DisplayLower1                      FocusedFXParamValueDisplay
+Zone LastTouchedFXParam
+     Fader1               LastTouchedFXParam
+     DisplayUpper1        LastTouchedFXParamNameDisplay
+     DisplayLower1        LastTouchedFXParamValueDisplay
 ZoneEnd
 ```` 
 
@@ -279,21 +279,21 @@ ZoneEnd
 FXParamRelative uses the value from the controller as a delta and adds it to the current parameter value. If the value is negative, that amounts to subtracting it from the current parameter value.
 
 ```
-SomeWidget    FXParamRelative 4
+     SomeWidget    FXParamRelative 4
 ```
 
 ## FXGainReductionMeter
 A small handful of plugins (I believe VST3) will report Gain Reduction values to the host, allowing you to see how much compression (for example) is taking place. If the plugin supports this, you can assign this to a widget in CSI.
 
 ```
-VUMeter        FXGainReductionMeter   
+     VUMeter        FXGainReductionMeter   
 ```
 
 ## ToggleEnableFocusedFXMapping, DisableFocusedFXMapping
 FocusedFX mapping is enabled by default. This means if you have a fx.zon file for a particular FX/instrument plugin, and open the GUI in Reaper, that mapping will become activated on your surface as the default behavior. You can toggle this behavior off and on by assigning a button to the ToggleEnableFocusedFXMapping action as shown below:
 
 ```
-   AudioInstrument    ToggleEnableFocusedFXMapping
+     AudioInstrument    ToggleEnableFocusedFXMapping
 ```
 
 There is also a DisableFocusedFXMapping action that can be used to turn it off. If you wanted to disable FocusedFXMapping by default, you could stick this in your Home zone for example as shown below:
@@ -307,23 +307,23 @@ OnInitialization DisableFocusedFXMapping
 ZoneEnd
 ```
 
-## ToggleEnableFocusedFXParamMapping
-Another feature of CSI is the ability to have the last touched (or "focused") FX parameter automatically mapped to a widget. This behavior can be toggled off and on using the ToggleEnableFocusedFXParamMapping action.
+## ToggleEnableLastTouchedFXParamMapping
+Another feature of CSI is the ability to have the last touched (or "focused") FX parameter automatically mapped to a widget. This behavior can be toggled off and on using the ToggleEnableLastTouchedFXParamMapping action.
 
 Example: you may have this assigned to a button such as:
 ```
 Zone Home
-    User                        ToggleEnableFocusedFXParamMapping
+     User                        ToggleEnableLastTouchedFXParamMapping
 ZoneEnd
 ```
 
 Then have a fader or widget or even a whole SubZone assigned to the Focused FX Param.
 ```
-Zone FocusedFXParam
-     Fader1                             FocusedFXParam
-     DisplayUpper1                      FocusedFXParamNameDisplay
-     DisplayLower1                      FocusedFXParamValueDisplay
-     F2                                 LeaveSubZone
+Zone LastTouchedFXParam
+     Fader1                      LastTouchedFXParam
+     DisplayUpper1               LastTouchedFXParamNameDisplay
+     DisplayLower1               LastTouchedFXParamValueDisplay
+     F2                          LeaveSubZone
 ZoneEnd
 ```
 
@@ -376,53 +376,53 @@ Here's an example from the JS Chorus fx.
 ```
 Zone "JS: Chorus" "JSChorus"
 
-	Fader1 JSFXParam 0
-	RotaryPush1 NoAction 
-	Rotary1 NoAction 
-	DisplayUpper1 FixedTextDisplay "Chorus Length (ms)" 0 
-	DisplayLower1 FXParamValueDisplay 0 
+     Fader1 JSFXParam 0
+     RotaryPush1 NoAction 
+     Rotary1 NoAction 
+     DisplayUpper1 FixedTextDisplay "Chorus Length (ms)" 0 
+     DisplayLower1 FXParamValueDisplay 0 
 
-	Fader2 JSFXParam 1
-	RotaryPush2 NoAction 
-	Rotary2 NoAction 
-	DisplayUpper2 FixedTextDisplay "Number Of Voices" 1 
-	DisplayLower2 FXParamValueDisplay 1 
+     Fader2 JSFXParam 1
+     RotaryPush2 NoAction 
+     Rotary2 NoAction 
+     DisplayUpper2 FixedTextDisplay "Number Of Voices" 1 
+     DisplayLower2 FXParamValueDisplay 1 
 
-	Fader3 JSFXParam 2
-	RotaryPush3 NoAction 
-	Rotary3 NoAction 
-	DisplayUpper3 FixedTextDisplay "Rate (Hz)" 2 
-	DisplayLower3 FXParamValueDisplay 2 
+     Fader3 JSFXParam 2
+     RotaryPush3 NoAction 
+     Rotary3 NoAction 
+     DisplayUpper3 FixedTextDisplay "Rate (Hz)" 2 
+     DisplayLower3 FXParamValueDisplay 2 
 
-	Fader4 JSFXParam 3
-	RotaryPush4 NoAction 
-	Rotary4 NoAction 
-	DisplayUpper4 FixedTextDisplay "Pitch Fudge Factor" 3 
-	DisplayLower4 FXParamValueDisplay 3 
+     Fader4 JSFXParam 3
+     RotaryPush4 NoAction 
+     Rotary4 NoAction 
+     DisplayUpper4 FixedTextDisplay "Pitch Fudge Factor" 3 
+     DisplayLower4 FXParamValueDisplay 3 
 
-	Fader5 JSFXParam 4
-	RotaryPush5 NoAction 
-	Rotary5 NoAction 
-	DisplayUpper5 FixedTextDisplay "Wet Mix (dB)" 4 
-	DisplayLower5 FXParamValueDisplay 4 
+     Fader5 JSFXParam 4
+     RotaryPush5 NoAction 
+     Rotary5 NoAction 
+     DisplayUpper5 FixedTextDisplay "Wet Mix (dB)" 4 
+     DisplayLower5 FXParamValueDisplay 4 
 
-	Fader6 JSFXParam 5
-	RotaryPush6 NoAction 
-	Rotary6 NoAction 
-	DisplayUpper6 FixedTextDisplay "Dry Mix (dB)" 5 
-	DisplayLower6 FXParamValueDisplay 5 
+     Fader6 JSFXParam 5
+     RotaryPush6 NoAction 
+     Rotary6 NoAction 
+     DisplayUpper6 FixedTextDisplay "Dry Mix (dB)" 5 
+     DisplayLower6 FXParamValueDisplay 5 
 
-	Fader7 NoAction 
-	RotaryPush7 FXParam 6 
-	Rotary7 NoAction 
-	DisplayUpper7 FixedTextDisplay "Bypass" 6 
-	DisplayLower7 FXParamValueDisplay 6 
+     Fader7 NoAction 
+     RotaryPush7 FXParam 6 
+     Rotary7 NoAction 
+     DisplayUpper7 FixedTextDisplay "Bypass" 6 
+     DisplayLower7 FXParamValueDisplay 6 
 
-	Fader8 NoAction 
-	RotaryPush8 NoAction 
-	Rotary8 NoAction 
-	DisplayUpper8 NoAction 
-	DisplayLower8 NoAction 
+     Fader8 NoAction 
+     RotaryPush8 NoAction 
+     Rotary8 NoAction 
+     DisplayUpper8 NoAction 
+     DisplayLower8 NoAction 
 
 ZoneEnd
 ```
