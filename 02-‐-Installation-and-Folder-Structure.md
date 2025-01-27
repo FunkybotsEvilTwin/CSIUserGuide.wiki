@@ -38,7 +38,7 @@ The support files can be downloaded [[here| https://github.com/GeoffAWaddington/
 6. **Mac Security Warning**:
    - If prompted about the `.dylib` file, go to **System Preferences > Security & Privacy** and allow the file to run.
    - Restart Reaper and repeat the process if needed until no warnings appear.
-
+   - If you need more details, see [Apple's Instructions on Bypassing the Security Warning]( https://support.apple.com/guide/mac-help/apple-cant-check-app-for-malicious-software-mchleab3a043/mac)
 ---
 
 # Installing CSI Support Files
