@@ -9,9 +9,9 @@
 * [[PageNameDisplay|Navigation Actions#gopage-nextpage-pagenamedisplay]]
 * [[ToggleSynchPageBanking|Navigation Actions#togglesynchpagebanking]]
 * [[ToggleScrollLink|Navigation Actions#togglescrolllink]]
-* [[ClearFXSlot|Navigation Actions#ClearFXSlot]]
-* [[ClearFocusedFX|Navigation Actions#ClearFocusedFX]]
-* [[ClearFocusedFXParam|Navigation Actions#ClearFocusedFXParam]]
+* [[ClearFXSlot|Navigation Actions#clearfxslot]]
+* [[ClearFocusedFX|Navigation Actions#clearfocusedfx]]
+* [[ClearLastTouchedFXParam|Navigation Actions#clearlasttouchedfxparam]]
 * [[ClearSelectedTrackFX|Navigation Actions#ClearSelectedTrackFX]]
 
 
@@ -197,14 +197,14 @@ Zone Home
 ZoneEnd
 ```
 
-## ClearFocusedFXParam
-If you're calling a separate FocusedFXParam zone and want to clear it and return to the prior zone, you'd use the ClearFocusedFXParam action.
+## ClearLastTouchedFXParam
+If you're calling a separate FocusedFXParam zone and want to clear it and return to the prior zone, you'd use the `ClearLastTouchedFXParam` action.
 ```
 Zone FocusedFXParam
      Fader1           FocusedFXParam
      DisplayUpper1    FocusedFXParamNameDisplay
      DisplayLower1    FocusedFXParamValueDisplay
-     F1               ClearFocusedFXParam
+     F1               ClearLastTouchedFXParam
 ZoneEnd
 ```
 
