@@ -395,7 +395,7 @@ WidgetEnd
 ## FB_MCUAssigmentDisplay
 On an MCU or X-Touch it will display the overall 'mode' CSI is currently in, on the LED display labelled 'Assignment' immediately to then left of the SMPTE/Beats indicators (on an X-Touch, it's immediately to the left of the master solo indicator)
 
-It is designed for use with the `GlobalModeDisplay` action. Modes are dependent on whether the 'Global' modifier is engaged; SE when Off, GL when On.
+It is designed for use with the [[GlobalModeDisplay|Modifiers#global-globalmodedisplay]] action. 
 
 The widget would look like this:
 ```
@@ -407,8 +407,8 @@ WidgetEnd
 The zone would look like this:
 ```
 Zone Home
-    AssignmentDisplay           GlobalModeDisplay 
-ZoneEnd
+    AssignmentDisplay       GlobalModeDisplay 
+
 ```
 
 ## FB_MCUTimeDisplay
