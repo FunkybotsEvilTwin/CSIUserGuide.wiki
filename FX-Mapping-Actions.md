@@ -240,7 +240,7 @@ ZoneEnd
 
 Now, when you enable the Shift modifier, Fader1 will control the last touched plugin parameter. If you want to change the parameter you're controlling, just use your mouse and move the next plugin parameter. Your surface will update to control the new parameter as long as you're still in Shift mode (or when you next hold down the shift modifier). **Tip:** a quick tap of Shift latches the shift modifier - very handy in this example.
 
-You can also have a LastTouchedFXParam zone and toggle it via the `ToggleEnableLastTouchedFXParamMapping` action. Example: I have this in my buttons.zon...
+You can also have a LastTouchedFXParam zone and toggle it via the `ToggleEnableLastTouchedFXParamMapping` action. The default state for this action is off.
 ```
 Zone Home
      F2                  ToggleEnableLastTouchedFXParamMapping   
