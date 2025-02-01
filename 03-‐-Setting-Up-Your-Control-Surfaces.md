@@ -2,6 +2,8 @@
 
 This page explains how to use the CSI Control Surface Settings screen within Reaper. This screen is where you will configure your MIDI and OSC devices for use within CSI, as well as set up device preferences and advanced Broadcast/Listen options.
 
+If you're migrating from a prior version of CSI, see the [[Migration Guide|11-‐-Migrating-from-CSI-V3-to-the-Latest-Version]] for details on what updates to make.
+
 ## Quick Navigation
 - [[Surfaces|03-‐-Setting-Up-Your-Control-Surfaces#surfaces]] 
 - [[Pages|03-‐-Setting-Up-Your-Control-Surfaces#pages]] 
