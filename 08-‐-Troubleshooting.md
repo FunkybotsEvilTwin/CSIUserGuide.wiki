@@ -8,7 +8,7 @@ This troubleshooting guide provides solutions to common issues encountered when 
  * [Not All Tracks Showing on the Surface](#not-all-tracks-showing-on-the-surface)
  * [Some of the New CSI Features Are Not Working](#some-of-the-new-csi-features-are-not-working)
  * [I'm Seeing Strange Behavior With Button Lights on My Surface](#im-seeing-strange-behavior-with-button-lights-on-my-surface)
- * [[I Made a Change to my Zones but CSI isn't Reflecting That|#i-made-a-change-to-my-zones-but-csi-isnt-reflecting-that]]
+ * [I Made a Change to my Zones but CSI isn't Reflecting That](#i-made-a-change-to-my-zones-but-csi-isnt-reflecting-that)
  * [Report a Potential Bug](#report-a-potential-bug)
  * [Other Troubleshooting Tips](#other-troubleshooting-tips)
  * [Something I Saw on This Wiki Isn't Accurate or Isn't Working](#something-i-saw-on-this-wiki-isnt-accurate-or-isnt-working)
