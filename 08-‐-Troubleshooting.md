@@ -2,15 +2,16 @@
 This troubleshooting guide provides solutions to common issues encountered when using the Control Surface Integrator (CSI) with Reaper. Whether you're setting up for the first time or encountering unexpected behavior, the following steps can help resolve your problem efficiently.
 
 ## Table of Contents
-1. [CSI Doesn't Appear in the Dropdown in Reaper's Preferences -> Control/OSC/Web](#csi-doesnt-appear-in-the-dropdown-in-reapers-preferences--controloscweb)
-2. [I Can't Find Surface Files for My MIDI Device](#i-cant-find-surface-files-for-my-midi-device)
-3. [My Device Is Setup in CSI But Is Still Not Being Recognized](#my-device-is-setup-in-csi-but-is-still-not-being-recognized)
-4. [Not All Tracks Showing on the Surface](#not-all-tracks-showing-on-the-surface)
-5. [Some of the New CSI Features Are Not Working](#some-of-the-new-csi-features-are-not-working)
-6. [I'm Seeing Strange Behavior With Button Lights on My Surface](#im-seeing-strange-behavior-with-button-lights-on-my-surface)
-7. [Report a Potential Bug](#report-a-potential-bug)
-8. [Other Troubleshooting Tips](#other-troubleshooting-tips)
-9. [Something I Saw on This Wiki Isn't Accurate or Isn't Working](#something-i-saw-on-this-wiki-isnt-accurate-or-isnt-working)
+ * [CSI Doesn't Appear in the Dropdown in Reaper's Preferences -> Control/OSC/Web](#csi-doesnt-appear-in-the-dropdown-in-reapers-preferences--controloscweb)
+ * [I Can't Find Surface Files for My MIDI Device](#i-cant-find-surface-files-for-my-midi-device)
+ * [My Device Is Setup in CSI But Is Still Not Being Recognized](#my-device-is-setup-in-csi-but-is-still-not-being-recognized)
+ * [Not All Tracks Showing on the Surface](#not-all-tracks-showing-on-the-surface)
+ * [Some of the New CSI Features Are Not Working](#some-of-the-new-csi-features-are-not-working)
+ * [I'm Seeing Strange Behavior With Button Lights on My Surface](#im-seeing-strange-behavior-with-button-lights-on-my-surface)
+ * [[I Made a Change to my Zones but CSI isn't Reflecting That|#i-made-a-change-to-my-zones-but-csi-isnt-reflecting-that]]
+ * [Report a Potential Bug](#report-a-potential-bug)
+ * [Other Troubleshooting Tips](#other-troubleshooting-tips)
+ * [Something I Saw on This Wiki Isn't Accurate or Isn't Working](#something-i-saw-on-this-wiki-isnt-accurate-or-isnt-working)
 
 ---
 ---
@@ -139,6 +140,21 @@ If you are running an Exp build, and a brand-new feature still isn't working as 
 If you're seeing strange behavior with button lights, like blinking lights, or lights remaining on when you don't expect them to, but you've confirmed everything else looks good, then see the [[Widget Properties>Feedback|Widget-Properties#feedback]] page for information on how to turn Feedback off for a particular action or actions.
 
 Hold actions in particular typically require Feedback to be turned off.  
+
+---
+
+## I Made a Change to My Zones But CSI Isn't Reflecting That
+
+If you've updated your **.zon** files but aren't seeing the changes reflected in CSI, follow these troubleshooting steps:
+
+1. **Run `Refresh All Surfaces` in Reaper**  
+   - After making **any** changes to your .zon files **while Reaper is open**, you must execute the `Refresh All Surfaces` action in Reaper.
+
+2. **Ensure the .zon File is Saved**  
+   - Verify that you’ve actually **saved** the .zon file before testing changes.
+
+3. **Check for Multiple Versions of the .zon File**  
+   - If you have multiple versions of the same zone file in different folders, make sure you’re editing and saving the **correct one**.
 
 ---
 
