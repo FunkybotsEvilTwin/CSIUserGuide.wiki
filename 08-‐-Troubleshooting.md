@@ -14,7 +14,6 @@ This troubleshooting guide provides solutions to common issues encountered when 
  * [Something I Saw on This Wiki Isn't Accurate or Isn't Working](#something-i-saw-on-this-wiki-isnt-accurate-or-isnt-working)
 
 ---
----
 
 ## CSI Doesn't Appear in the Dropdown in Reaper's Preferences -> Control/OSC/Web
 If you're not seeing CSI in the dropdown when you go to add a surface in Reaper...
@@ -37,49 +36,99 @@ If your device is not included in that list, you have two options: 1) post in th
 
 ---
 
-## My device is set up in CSI but is still not being recognized
+## My Device is Set Up in CSI But Isn't Being Recognized
 
-This is a big topic with a lot of possible solutions, but the first thing to check is to ensure that CSI and your control surface are communicating. To do that:
+If your control surface is not being recognized by CSI, the first step is to ensure that CSI and your device are communicating correctly. Follow these steps to troubleshoot:
 
-1. Open Reaper's Preferences > Control/OSC/Web > then double-click Control Surface Integrator
-2. Go to CSI's **Settings** and click the **Advanced** button.
-3. Enable the checkboxes for:  
-   - **Show Input from Surfaces**  
-   - **Show Raw Input from Surfaces**  
-4. Press ok
-5. Move some knobs on your control surface and/or press some buttons.
+### 1. **Power On Order Matters**
+To prevent connection issues:
+- **Turn on your control surface before starting Reaper.**
+- **Turn it off only after closing Reaper.**
 
-### Expected Result
+This ensures Reaper and CSI detect the device properly during initialization.
 
-**a.** You should see a Reaconsole window open as soon as you move something on the control surface. If the Reaconsole window does not open, this indicates a problem with CSI's ability to receive input from the hardware.  
-- First, **ensure your device is DISABLED in Reaper's Preferences -> Audio -> MIDI Devices**. This may seem counter-intuitive, but CSI requires direct access to your MIDI ports. If Reaper is using them, CSI cannot access them.  
-- Additionally, check that no other programs are using the MIDI ports and that they are available.  
+### 2. **Check CSI Input Monitoring**
+To confirm CSI is receiving data from your control surface:
 
-**b.** If you _do_ see the Reaconsole window, you should see something like this:  
+1. Open **Reaper’s Preferences** > **Control/OSC/Web**, then double-click **Control Surface Integrator**.
+2. In CSI’s **Settings**, click the **Advanced** button.
+3. Enable the following checkboxes:
+   - **Show Input from Surfaces**
+   - **Show Raw Input from Surfaces**
+4. Click **OK** to save changes.
+5. Move some knobs, faders, or press buttons on your control surface.
+
+### 3. **CSI Input Monitoring Expected Results and What They Mean**
+
+#### **Scenario A: No Input is Displayed**
+If no input appears in the **Reaconsole** window, CSI is not receiving data from the control surface. This could indicate a connection issue.
+
+- **For MIDI Devices:**
+  - Ensure everything is plugged in and connected.
+  - **Verify your device is DISABLED in Reaper’s Preferences → Audio → MIDI Input and MIDI Output.**
+    - CSI requires direct access to your MIDI ports. If Reaper is using them, CSI **cannot** access them.
+  - **Check that no other programs are using the MIDI ports.**
+    - Another application may be preventing CSI from accessing the control surface.
+
+- **For OSC Devices:**
+  - **Verify that the IP address and Send/Receive ports are set correctly.**
+  - Go to **CSI Settings > Surfaces** and confirm that the device's **IP Address**, **CSI Sends To**, and **CSI Receives On ports** match those in your OSC surface.
+  - Ensure your OSC surface has the correct **Host IP address** and matching port configurations.
+    - (Remember: the PC `Sends To` the port the OSC device `Receives On` and vice versa.)
+
+#### **Scenario B: Input is Displayed, But Only as Raw MIDI/OSC Messages**
+If you see something like this in the Reaconsole window:
 ```
-IN <- MFTwister RotaryA1 -0.001000
-IN <- MFTwister b0  00  3f 
+IN <- MFTwister b0 00 3f
 ```
+This means CSI is receiving input, but **isn’t mapping it to a widget in the `surface.txt` file**.
 
-- The first line indicates that the `surface.txt` file is functioning because the widget name is displayed.  
-- The second line shows raw input from the surface.  
+- If you only see raw input messages and no widget names, check the following:
+  - **Ensure your control surface is in the correct mode.**  
+    - Some devices have multiple MIDI/OSC modes that affect how they send data.
+  - **Verify that the `surface.txt` file exists and is properly configured.**
+  - See the [[Surface.txt|06-‐-Surface.txt-Files]] section for details on defining widgets.
 
-If you only see the second line and not the first, this suggests an issue with the `surface.txt` file or the control surface itself. Things to check:  
-- Does the surface have different modes? Ensure it is in the correct mode for the `surface.txt` file.  
-
-If necessary, you may need to create or edit the `surface.txt` file. For example, if all you see is this:  
-
+#### **Scenario C: Correct Input and Mapped Widget Appear**
+If you see output like this:
 ```
-IN <- MFTwister b0  00  3f 
+IN <- MFTwister RotaryA1 -0.001000 
+IN <- MFTwister b0 00 3f
 ```
+- The **first line** indicates that the `surface.txt` file is working because the widget name (`RotaryA1`) appears.
+- The **second line** is the raw input from the surface.
 
-...you would need to update the `surface.txt` file to define a widget for that input. Refer to the [[Surface.txt|06-‐-Surface.txt-Files]] section for more details.  
+If the widget name is **not** appearing, you may need to create or update your `surface.txt` file.
 
-If everything in the `surface.txt` file seems in order:  
-1. Verify that your `.zon` files are up to date.  
-2. Ensure your `csi.ini` is current. If needed, delete the existing `csi.ini` and create a new one from scratch.  
+### 4. **Additional Troubleshooting Steps**
+If CSI is receiving input but your device still isn’t working properly, try these steps:
 
-If you're still experiencing issues, post in the Reaper forum's [CSI thread](https://forum.cockos.com/showthread.php?t=183143) for additional help.  
+1. **Ensure your `.zon` files are up to date.**
+   - If you've made changes, run the `Refresh All Surfaces` action in Reaper.
+
+2. **Verify your `csi.ini` file.**
+   - Delete the existing `csi.ini` file and allow CSI to generate a new one upon restart.
+
+3. **Check MIDI and OSC settings in CSI.**
+   - Open **CSI Settings > Surfaces** and verify:
+     - **For MIDI devices:** Ensure the correct **MIDI IN and MIDI OUT ports** are selected.
+     - **For OSC devices:** Ensure the **IP address, Send To, and Received On ports** are correctly configured.
+
+4. **Restart Reaper and Your Control Surface.**
+   - **Always power on your control surface before starting Reaper.**
+   - **Power off your control surface only after exiting Reaper.**
+   - If your device still isn’t recognized, try disconnecting and reconnecting it, then restarting Reaper.
+   - You can also try running the Reaper action `Refresh All Surfaces`.
+
+### 5. **Still Having Issues?**
+If you're still experiencing problems, post a detailed description of your issue in the Reaper forum's [CSI thread](https://forum.cockos.com/showthread.php?t=183143). Include:
+
+- **Your control surface model**
+- **A sample of your `csi.ini` file and the entire surface folder**
+- **Screenshots of your CSI Settings > Surfaces**
+- **Any troubleshooting steps you’ve already tried**
+
+This will help others assist you more effectively.
 
 ---
 
