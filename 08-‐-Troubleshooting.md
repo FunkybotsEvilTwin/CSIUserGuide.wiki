@@ -4,7 +4,7 @@ This troubleshooting guide provides solutions to common issues encountered when 
 ## Table of Contents
  * [CSI Doesn't Appear in the Dropdown in Reaper's Preferences -> Control/OSC/Web](#csi-doesnt-appear-in-the-dropdown-in-reapers-preferences--controloscweb)
  * [I Can't Find Surface Files for My MIDI Device](#i-cant-find-surface-files-for-my-midi-device)
- * [My Device Is Setup in CSI But Is Still Not Being Recognized](#my-device-is-setup-in-csi-but-is-still-not-being-recognized)
+ * [My Device Is Setup in CSI But Isn't Being Recognized](#my-device-is-set-up-in-csi-but-isnt-being-recognized)
  * [Not All Tracks Showing on the Surface](#not-all-tracks-showing-on-the-surface)
  * [Some of the New CSI Features Are Not Working](#some-of-the-new-csi-features-are-not-working)
  * [I'm Seeing Strange Behavior With Button Lights on My Surface](#im-seeing-strange-behavior-with-button-lights-on-my-surface)
