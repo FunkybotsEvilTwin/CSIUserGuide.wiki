@@ -1,3 +1,9 @@
+# Migrating from CSI v3 to v7
+
+CSI has undergone a major version jump from **v3 to v7** to synchronize with the latest version of Reaper. This version brings significant improvements, including a revamped folder structure, enhanced FX Learn functionality, and various performance upgrades. However, due to these changes, users upgrading from CSI v3 will need to **manually migrate their configurations**.
+
+This guide outlines the necessary steps to transition from CSI v3 to v7.
+
 ## Backup Your Prior CSI Folder and .dll/.dylib
 Before you attempt to migrate to CSI v7, it's recommended you back-up your current-state CSI setup so you can always return to it. To go about that:
 
