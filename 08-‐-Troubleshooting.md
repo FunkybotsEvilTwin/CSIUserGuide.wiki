@@ -40,7 +40,7 @@ If your device is not included in that list, you have two options: 1) post in th
 
 If your control surface is not being recognized by CSI, the first step is to ensure that CSI and your device are communicating correctly. Follow these steps to troubleshoot:
 
-### 1. **Power On Order Matters**
+### 1. **Power On/Down Order Matters**
 To prevent connection issues:
 - **Turn on your control surface before starting Reaper.**
 - **Turn it off only after closing Reaper.**
