@@ -1,33 +1,69 @@
-# CSI V7 RC Version 1/31/2025
+# CSI Change Log
 
-## Surface.txt Files Replace .mst/.ost Files
-Your older .mst or .ost files in surfaces are now [[surface.txt|06-‐-Surface.txt-Files]] files. They are all named surface.txt and will live inside a surface folder for your device. 
+This page documents the changes, updates, and improvements made to **Control Surface Integrator (CSI)** over time. Future releases will be added to this list as new versions are published.
 
-## New Folder Structure.
-The folder structure is different in the new version - instead of some files being split out between Surfaces and Zones, everything lives in the Surfaces\[DeviceName]\ folder. There's an FXZones folder, HomeZones folder, and a GoZones folder. Stick your .zon files in there. See the [[Installation and Folder Structure|02-‐-Installation-and-Folder-Structure#installing-csi-support-files]] page for more details.
+---
 
-## GoZone Action
-The old GoAssociatedZone action is replaced with just `GoZone`. Update your zone files. See [[Activating Zones|04-‐-Zones#activating-zones]] for more details.
+## **CSI v7 RC Version – 1/31/2025**
 
-## GoZone Zone
-AssociatedZones/AssociatedZonesEnd syntax in the Home zone is gone. There's a new GoZones.zon file where you list all of those. Put the zone files in the GoZones folder. See the [[Home Zones|04-‐-Zones#home-zone-includedzones]] and [[GoZones|04-‐-Zones#gozones]] pages for more details.
+### **Surface.txt Files Replace .mst/.ost Files**
+- Older `.mst` and `.ost` files are now replaced with **surface.txt** files.
+- All **surface.txt** files now reside inside a **dedicated folder** for each device.
+- More details: [[surface.txt|06-‐-Surface.txt-Files]].
 
-## Enhanced FX Learning
-FX Learn is much improved. Learn about it on the [[Learn Mode|FX-Mapping:-Learn-Mode]] page.
+### **New Folder Structure**
+- The folder organization has been overhauled. Instead of separate **Surfaces** and **Zones** folders, everything is now inside:
+```
+Surfaces[DeviceName]\
+```
+- Inside each device folder:
+- **FXZones/** → FX parameter mappings
+- **HomeZones/** → Home zone configuration
+- **GoZones/** → Navigation zone mappings
+- `.zon` files should be placed in their corresponding subfolders.
+- More details: [[Installation and Folder Structure|02-‐-Installation-and-Folder-Structure#installing-csi-support-files]].
 
-## Automap Deprecated
-Automap has been deprecated. The new FX Learn system is meant to act as a replacement.
+### **GoZone Action Replaces GoAssociatedZone**
+- The `GoAssociatedZone` action is deprecated.
+- It has been replaced with `GoZone`.  
+- **Zone files must be updated** accordingly.
+- More details: [[Activating Zones|04-‐-Zones#activating-zones]].
 
-## LastTouchedFXParam Replaces FocusedFXParam
-`FocusedFXParam` has been renamed `LastTouchedFXParam`. Update your zone files. See [[LastLastTouchedFXParam|FX-Mapping-Actions#lasttouchedfxparam-toggleenablelasttouchedfxparammapping-disablelasttouchedfxparammapping]].
+### **GoZones.zon Introduced**
+- The old **AssociatedZones/AssociatedZonesEnd** syntax from the Home.zon has been removed.
+- Instead, associated zones are now listed in a new **GoZones.zon** file.
+- These should be placed inside the **GoZones** folder.
+- More details:
+- [[Home Zones|04-‐-Zones#home-zone-includedzones]]
+- [[GoZones|04-‐-Zones#gozones]].
 
-## Buttons Now Included in Home Zones
-It is now recommended that "Buttons" just be added directly to the Home zone, rather than being an IncludedZone. This change is entirely optional. It still works the old way as an included zone.
+### **Enhanced FX Learning**
+- FX Learn has been significantly improved.
+- This replaces many manual mapping tasks and provides a **better user experience**.
+- Advanced options were added for parameter steps, deltas, acceleration, as well color options and more for supported surfaces
+- More details: [[Learn Mode|FX-Mapping:-Learn-Mode]].
 
-## New CSI.ini Format
-New `csi.ini` format and modified broadcast/listen options. You are advised to setup your CSI devices anew for the new version.
+### **Automap Deprecated**
+- The **Automap** feature has been removed.
+- The improved **FX Learn** system is the recommended replacement.
 
-## Under the Hood Performance Improvements and Changes
-Various under-the-hood and performance changes. This is a complete rewrite of CSI.
+### **LastTouchedFXParam Replaces FocusedFXParam**
+- The `FocusedFXParam` action has been renamed **LastTouchedFXParam**.
+- **Zone files must be updated** accordingly.
+- More details:  
+- [[LastTouchedFXParam|FX-Mapping-Actions#lasttouchedfxparam-toggleenablelasttouchedfxparammapping-disablelasttouchedfxparammapping]].
+
+### **Buttons Now Included in Home Zones**
+- **Recommended change**: Buttons should now be added directly to the **Home Zone** instead of being an IncludedZone.
+- **Optional**: The old method using IncludedZones **still works**.
+
+### **New CSI.ini Format**
+- The **csi.ini** file format has been **completely revised**.
+- **Broadcast and Listen options** have been modified.
+- Users should **reconfigure CSI devices from scratch**.
+
+### **Performance Enhancements & Code Rewrite**
+- Various **under-the-hood improvements** for better stability and efficiency.
+- This is a **complete rewrite** of CSI.
 
 ---
