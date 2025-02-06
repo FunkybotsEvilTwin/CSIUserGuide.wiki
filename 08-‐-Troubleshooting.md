@@ -4,11 +4,12 @@ This troubleshooting guide provides solutions to common issues encountered when 
 ## Table of Contents
  * [CSI Doesn't Appear in the Dropdown in Reaper's Preferences -> Control/OSC/Web](#csi-doesnt-appear-in-the-dropdown-in-reapers-preferences--controloscweb)
  * [I Can't Find Surface Files for My MIDI Device](#i-cant-find-surface-files-for-my-midi-device)
- * [My Device Is Setup in CSI But Isn't Being Recognized](#my-device-is-set-up-in-csi-but-isnt-being-recognized)
+ * [My Device Is Set Up in CSI But Isn't Being Recognized](#my-device-is-set-up-in-csi-but-isnt-being-recognized)
  * [Not All Tracks Showing on the Surface](#not-all-tracks-showing-on-the-surface)
  * [Some of the New CSI Features Are Not Working](#some-of-the-new-csi-features-are-not-working)
  * [I'm Seeing Strange Behavior With Button Lights on My Surface](#im-seeing-strange-behavior-with-button-lights-on-my-surface)
- * [I Made a Change to my Zones but CSI isn't Reflecting That](#i-made-a-change-to-my-zones-but-csi-isnt-reflecting-that)
+ * [I Made a Change to My Zones But CSI Isn't Reflecting That](#i-made-a-change-to-my-zones-but-csi-isnt-reflecting-that)
+ * [CSI Crashes](#csi-crashes)
  * [Report a Potential Bug](#report-a-potential-bug)
  * [Other Troubleshooting Tips](#other-troubleshooting-tips)
  * [Something I Saw on This Wiki Isn't Accurate or Isn't Working](#something-i-saw-on-this-wiki-isnt-accurate-or-isnt-working)
@@ -204,6 +205,38 @@ If you've updated your **.zon** files but aren't seeing the changes reflected in
 
 3. **Check for Multiple Versions of the .zon File**  
    - If you have multiple versions of the same zone file in different folders, make sure you’re editing and saving the **correct one**.
+
+---
+
+## CSI Crashes
+
+While crashes are **rare** and should **not** happen, they can sometimes occur due to issues with the `csi.ini` file, particularly if the folder names in `csi.ini` do not match the surface names in the primary CSI folder.  
+
+### **Potential Causes of Crashes**  
+1. **Mismatched Folder Names**  
+   - Example: You originally set up your `csi.ini` to reference an `X_Touch` folder but later manually renamed that folder to `X_Touch_Alternate`. If `csi.ini` still points to `X_Touch`, CSI may crash.  
+
+2. **Errors in `csi.ini` Configuration**  
+   - Corrupt or incorrectly formatted entries in `csi.ini` can lead to unexpected behavior or crashes.  
+
+3. **Incorrect Zone Syntax**  
+   - Syntax errors in `.zon` files, such as missing brackets or improper formatting, may cause issues with CSI initialization.  
+
+### **How to Resolve Crashes**  
+1. **Recreate `csi.ini` from Scratch**  
+   - The best first step is to delete your existing `csi.ini` and let CSI generate a fresh version when restarted.  
+   
+2. **Verify Folder Structure**  
+   - Double-check that all referenced surface folders in `csi.ini` exist and are named correctly.  
+
+3. **Review Zone Syntax**  
+   - Open your `.zon` files and confirm there are no missing or misformatted entries.  
+
+4. **Still Having Issues?**  
+   - If you've gone through these steps and still experience crashes, post a detailed description of your issue in [the main CSI thread](https://forum.cockos.com/showthread.php?t=183143).  
+   - Include your `csi.ini` file, your folder structure, and any recent changes you made.  
+
+This will help the community assist you more effectively.  
 
 ---
 
