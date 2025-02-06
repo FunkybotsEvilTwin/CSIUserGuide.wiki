@@ -18,10 +18,14 @@ CSI version 7.0 requires Reaper version 6.79 or later.
 
 ---
 
-# Download CSI and the Support Files
+# Download the CSI Plugin and the Support Files
 
-The latest version of CSI along with the CSI Support Files can be downloaded from [CSI v7 Install and Support Files](https://github.com/FunkybotsEvilTwin/CSI_Install). 
+The latest version of CSI and Support Files can be downloaded from [CSI v7 Install and Support Files](https://github.com/FunkybotsEvilTwin/CSI_Install). 
 
+Once on that page you will: 
+
+1. Press the green "Code" button above and select the "Download Zip" option.
+2. Download the zip file. Then continue with the instructions below.
 ---
 
 # CSI Installation
