@@ -72,6 +72,7 @@ ZoneEnd
 * **Home**- This zone is required and is the 'starting state' for CSI. It's also recommended that surface buttons get mapped in the home.zon.
 * **Track**- Used when you want to control multiple channels across multiple widgets (e.g. 8 faders assigned to 8 channels).
 * **SelectedTrack**- Used for controlling the selected track in Reaper (commonly used for 1 fader surfaces).
+* **SelectedTracks**- Used to control the selected tracks (plural) in Reaper. Updates dynamically as the track selection changes.
 * **MasterTrack**- This is for assigning the master track fader to your surface.
 * **MasterTrackFXMenu**- This is for assigning FX on the master track. Note: there is no Reaper API which would allow CSI to access Monitor FX so these cannot currently be mapped.
 * **SelectedTrackFXMenu**- Used for activating FX.zon files - shows the FX slots of the selected channel.
