@@ -24,8 +24,8 @@ The latest version of CSI and Support Files can be downloaded from [CSI v7 Insta
 
 Once on that page you will: 
 
-1. Press the green "Code" button near the top of the page.
-2. Select the "Download Zip" option.
+1. Press the green `Code` button near the top of the page.
+2. Select the `Download Zip` option.
 3. Download the zip file. 
 
 Then continue with the CSI Installation instructions below.
