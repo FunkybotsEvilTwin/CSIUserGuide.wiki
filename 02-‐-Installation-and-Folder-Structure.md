@@ -26,8 +26,8 @@ The latest version of CSI along with the CSI Support Files can be downloaded fro
 
 # CSI Installation
 
-1. If open, **close Reaper**.
-2. **Locate the Reaper Resource Path**: Run the Reaper action `Show REAPER resource path in finder` (Mac) or `Show REAPER resource path in explorer` (Windows).
+1. **Locate the Reaper Resource Path**: Run the Reaper action `Show REAPER resource path in finder` (Mac) or `Show REAPER resource path in explorer` (Windows).
+2. **Close Reaper**.
 3. **Extract CSI Files**: Open the downloaded CSI `.zip` file.
 4. **Install the Plugin**:
    - **Windows**: Copy `reaper_csurf_integrator64.dll` into the `UserPlugins` folder in the Reaper resource path.
