@@ -76,6 +76,13 @@ At some point in the future, the track becomes unmuted (either by pressing the b
 * [[FB_SCE24OLEDButton|Feedback-Processors#fb_sce24oledbutton]]
 * [[FB_SCE24Encoder|Feedback-Processors#fb_sce24encoder]]
 * [[FB_SCE24EncoderText|Feedback-Processors#fb_sce24encodertext]]
+* [[FB_AsparionEncoder|Feedback-Processors#fb_asparionencoder]]
+* [[FB_AsparionDisplayEncoder|Feedback-Processors#fb_aspariondisplayencoder]]
+* [[FB_AsparionDisplayUpper|Feedback-Processors#fb_aspariondisplayupper]]
+* [[FB_AsparionDisplayLower|Feedback-Processors#fb_aspariondisplaylower]]
+* [[FB_AsparionRGB|Feedback-Processors#fb_asparionrgb]]
+* [[FB_AsparionVUMeterL||Feedback-Processors#fb_asparionvumeterl-fb_asparionvumeterr]]
+* [[FB_AsparionVUMeterR||Feedback-Processors#fb_asparionvumeterl-fb_asparionvumeterr]]
 
 *Used for OSC devices.
 
@@ -920,4 +927,144 @@ Zone Track
                            
     RotaryA|                TrackVolumeWithMeterAverageLR RingStyle=Fill LEDRingColor=#0000ffff
     RotaryPushA|            TrackVolume [ 0.716 ]
+```
+
+## FB_AsparionEncoder
+Designed for use with the Asparaion encoders.
+```
+Widget Rotary1 RotaryWidgetClass
+	Encoder b0 10 7f [ > 01-0f < 41-4f ]
+	FB_AsparionEncoder b0 10 7f
+WidgetEnd
+```
+
+## FB_AsparionDisplayEncoder
+Designed for use with the Asparaion D700's encoder displays.
+
+```
+Widget AsparionDisplayEncoder1
+	FB_AsparionDisplayEncoder 0
+WidgetEnd
+
+Widget AsparionDisplayEncoder2
+	FB_AsparionDisplayEncoder 1
+WidgetEnd
+
+Widget AsparionDisplayEncoder3
+	FB_AsparionDisplayEncoder 2
+WidgetEnd
+
+Widget AsparionDisplayEncoder4
+	FB_AsparionDisplayEncoder 3
+WidgetEnd
+
+Widget AsparionDisplayEncoder5
+	FB_AsparionDisplayEncoder 4
+WidgetEnd
+
+Widget AsparionDisplayEncoder6
+	FB_AsparionDisplayEncoder 5
+WidgetEnd
+
+Widget AsparionDisplayEncoder7
+	FB_AsparionDisplayEncoder 6
+WidgetEnd
+
+Widget AsparionDisplayEncoder8
+	FB_AsparionDisplayEncoder 7
+WidgetEnd
+```
+
+## FB_AsparionDisplayUpper
+Designed for use with the upper display of the Asparion D700.
+```
+
+Widget DisplayUpper1
+	FB_AsparionDisplayUpper 0
+WidgetEnd
+
+Widget DisplayUpper2
+	FB_AsparionDisplayUpper 1
+WidgetEnd
+
+Widget DisplayUpper3
+	FB_AsparionDisplayUpper 2
+WidgetEnd
+
+Widget DisplayUpper4
+	FB_AsparionDisplayUpper 3
+WidgetEnd
+
+Widget DisplayUpper5
+	FB_AsparionDisplayUpper 4
+WidgetEnd
+
+Widget DisplayUpper6
+	FB_AsparionDisplayUpper 5
+WidgetEnd
+
+Widget DisplayUpper7
+	FB_AsparionDisplayUpper 6
+WidgetEnd
+
+Widget DisplayUpper8
+	FB_AsparionDisplayUpper 7
+WidgetEnd
+```
+
+## FB_AsparionDisplayLower
+Designed for use with the lower display of the Asparion D700.
+```
+Widget DisplayLower1
+	FB_AsparionDisplayLower 0
+WidgetEnd
+
+Widget DisplayLower2
+	FB_AsparionDisplayLower 1
+WidgetEnd
+
+Widget DisplayLower3
+	FB_AsparionDisplayLower 2
+WidgetEnd
+
+Widget DisplayLower4
+	FB_AsparionDisplayLower 3
+WidgetEnd
+
+Widget DisplayLower5
+	FB_AsparionDisplayLower 4
+WidgetEnd
+
+Widget DisplayLower6
+	FB_AsparionDisplayLower 5
+WidgetEnd
+
+Widget DisplayLower7
+	FB_AsparionDisplayLower 6
+WidgetEnd
+
+Widget DisplayLower8
+	FB_AsparionDisplayLower 7
+WidgetEnd
+```
+
+## FB_AsparionRGB 
+Designed for controlling the Rotary colors on the Asparion D700.
+```
+Widget RotaryPush1
+	Press 90 20 7f 90 20 00
+	FB_AsparionRGB 90 20 7f
+WidgetEnd
+```
+## FB_AsparionVUMeterL, FB_AsparionVUMeterR
+Designed for the VU Meters of the Asparion D700.
+
+```
+Widget VUMeterL1
+	FB_AsparionVUMeterL 0
+WidgetEnd
+
+Widget VUMeterR1
+	FB_AsparionVUMeterR 0
+WidgetEnd
 ```
