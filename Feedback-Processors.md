@@ -81,8 +81,8 @@ At some point in the future, the track becomes unmuted (either by pressing the b
 * [[FB_AsparionDisplayUpper|Feedback-Processors#fb_aspariondisplayupper]]
 * [[FB_AsparionDisplayLower|Feedback-Processors#fb_aspariondisplaylower]]
 * [[FB_AsparionRGB|Feedback-Processors#fb_asparionrgb]]
-* [[FB_AsparionVUMeterL||Feedback-Processors#fb_asparionvumeterl-fb_asparionvumeterr]]
-* [[FB_AsparionVUMeterR||Feedback-Processors#fb_asparionvumeterl-fb_asparionvumeterr]]
+* [[FB_AsparionVUMeterL|Feedback-Processors#fb_asparionvumeterl-fb_asparionvumeterr]]
+* [[FB_AsparionVUMeterR|Feedback-Processors#fb_asparionvumeterl-fb_asparionvumeterr]]
 
 *Used for OSC devices.
 
