@@ -9,6 +9,7 @@ If you're migrating from a prior version of CSI, see the [[Migration Guide|11-�
 - [[Pages|03-‐-Setting-Up-Your-Control-Surfaces#pages]] 
 - [[Assignments|03-‐-Setting-Up-Your-Control-Surfaces#assignments]] 
 - [[Advanced Settings (Broadcast and Listen)|03-‐-Setting-Up-Your-Control-Surfaces#advanced-settings-broadcast-and-listen]] 
+- [[Monitoring|03-‐-Setting-Up-Your-Control-Surfaces#monitoring]]
 - [[CSI.ini|03-‐-Setting-Up-Your-Control-Surfaces#csiini]] 
 
 ## Accessing the CSI Control Surface Settings
