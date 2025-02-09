@@ -59,9 +59,11 @@ The first-time setup includes creating a specific folder structure for CSI withi
 2. Extract the `CSI` folder from the `.zip` file into your Reaper resource path.  
    - This will create a base folder named `CSI`.  
 
-3. Inside the `CSI` folder, ensure there is a `Surfaces` folder where individual sub-folders for your surfaces will reside.  
+3. Inside the `CSI` folder, ensure there is a `Surfaces` folder where individual sub-folders for your surfaces will reside. You only need to install surface files for devices you will be using with CSI.
 
-4. Verify the folder structure matches the example below:  
+4. Be sure to also include the `ZoneRawFXFiles` folder.
+
+5. Verify the folder structure matches the example below:  
 
 
 ### Example Directory Structure
@@ -93,6 +95,7 @@ CSI/
 │   │       ├── GoZones/
 │   │       ├── HomeZones/
 │   │       └── LearnZones/
+├── ZoneRawFXFiles/
 ```
 ---
 
