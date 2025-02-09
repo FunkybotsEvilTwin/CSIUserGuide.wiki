@@ -135,11 +135,11 @@ By default, surfaces broadcast at the Page level, and a Broadcaster will not lis
 If you wanted two or more surfaces to mirror each other and act as a single unit, you would need to add all surfaces as broadcasters AND listeners, making sure they were all listening to the same checkbox items from the list above. 
 
 ---
-## Monitoring
+### Monitoring
 
 The **Monitoring** section helps track MIDI messages, monitor what CSI is receiving/sending, and identify FX Parameter IDs for manual FX mapping. This is particularly useful when creating a custom `surface.txt` file or troubleshooting control surface behavior.
 
-### Available Monitoring Options:
+#### Available Monitoring Options:
 
 - **Show MIDI Input**  
   Opens a ReaConsole window to monitor the raw MIDI input for all CSI surfaces. Useful for verifying MIDI messages directly from the control surface.
