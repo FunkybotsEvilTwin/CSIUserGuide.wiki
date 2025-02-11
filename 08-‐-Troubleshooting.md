@@ -242,19 +242,45 @@ This will help the community assist you more effectively.
 
 ## Report a Potential Bug
 
-If you think you've found a potential bug, or you're seeing some unexpected behavior:
+If you think you've found a bug or are experiencing unexpected behavior, follow these steps to report the issue:
 
-1. Go to the [CSI thread](https://forum.cockos.com/showthread.php?t=183143) in the Reaper Forums - `MIDI Hardware, Control Surfaces and OSC` subforum.
-2. Post the details of your issue with a description of the problem, bulleted steps to reproduce, and expected results vs. actual
-3. It's also helpful to see the surface folder - zip it up and attach it
-4. If the issue is in a specific zone, you can also post a copy of your zone in the forum by wrapping it code as shown below
-
+1. Visit the [CSI thread](https://forum.cockos.com/showthread.php?t=183143) in the **Reaper Forums** under the `MIDI Hardware, Control Surfaces and OSC` subforum.  
+2. Post the details of your issue, including:
+   - A clear **description** of the problem.
+   - A **step-by-step list** of how to reproduce the issue.
+   - **Expected vs. actual results** to clarify the discrepancy.  
+3. If possible, **attach your surface folder** (zip it up and upload it).  
+4. If the issue relates to a specific zone, you can also **post a copy of your `.zon` file** in the forum using the following code format:
 ```
 [code]
 Your sample zone.
 [/code]
-
 ```
+
+## How to File a Great Bug Report
+
+When reporting a bug, following a structured format makes it much easier to diagnose and resolve the issue. Use this template for best results:
+
+**Issue:**  
+Provide a short headline that summarizes the issue.
+
+**Steps to Reproduce:**  
+1. List each step required to trigger the bug.  
+2. Ensure the instructions are clear and reproducible.  
+3. This helps others confirm the issue and determine its cause.
+
+**Expected Result:**  
+Describe what should happen if the system is working correctly.
+
+**Actual Result:**  
+Describe what is happening instead.
+
+### Additional Debugging Info:
+- If applicable, include **screenshots** or **videos** demonstrating the issue.  
+- Attach your **CSI surface folder**, relevant `.zon` files, or a copy of your **csi.ini** if the issue appears related to configuration.  
+- If you suspect a crash or instability, **check your Reaper crash logs** and include relevant details.  
+
+Providing a **clear, detailed report** greatly improves the chances of getting the issue resolved quickly.
 
 ---
 
