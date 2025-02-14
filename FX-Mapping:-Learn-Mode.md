@@ -1,10 +1,24 @@
-## Learn Mode Overview
+## Learn Mode Overview  
 
-CSI enables users to create custom FX and instrument mappings applicable to one or more control surfaces. These FX Zones function similarly to surface [Zones](04--Zones) by mapping Widgets defined in our [surface.txt](06--Surface.txt-Files) files to specific behaviors. However, while surface Zones bind widgets to actions in Reaper, FX Zones map widgets to parameter values within FX plugins (e.g., VST, VSTi, VST3, VST3i, AU, AUi, CLAP, JSFX, etc.).
+CSI enables users to create custom FX and instrument mappings that can be assigned to one or more control surfaces. These **FX Zones** function similarly to surface [Zones](04--Zones) by mapping Widgets, as defined in the [surface.txt](06--Surface.txt-Files) file, to specific behaviors.  
 
-Learn Mode provides an intuitive way to map FX and instruments, working similarly to many MIDI learn systems in plugins. Essentially, you move a control on your surface, move a control on the plugin, and press `Link` to establish the connection.
+However, while **surface Zones** bind widgets to **Reaper actions**, **FX Zones** map widgets to **parameter values within FX plugins** (e.g., VST, VSTi, VST3, VST3i, AU, AUi, CLAP, JSFX, etc.).  
 
-**Note:** Reaper and CSI do not distinguish between instruments and FX, so the same principles apply to both.
+### What is Learn Mode?  
+**Learn Mode** provides an intuitive way to map FX and instruments, functioning similarly to many MIDI learn systems in plugins:  
+
+1. Move a control on your surface.  
+2. Move a control in the plugin UI.  
+3. Press `Link` to establish the connection.  
+
+This allows for quick and efficient mapping of FX parameters to physical controls on your device.  
+
+### Important Notes  
+- **Reaper and CSI do not distinguish between instruments and FX**, so the same mapping principles apply to both.  
+- **FX Learn Mode is designed for creating single-plugin FX maps.**  
+  - It **cannot** be used to create **FX Sub-Zones** or `SelectedTrackFX` zones that map multiple FX simultaneously.  
+
+For more advanced mapping techniques, refer to the [[FX Mapping: Manual|FX-Mapping:-Manual]] section.  
 
 ## Using Learn Mode
 
