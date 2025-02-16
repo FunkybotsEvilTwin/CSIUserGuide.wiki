@@ -505,6 +505,5 @@ reaper.CSurf_ScrubAmt(2.25)
 ### cs_ScrubRew.lua (Script 4)
 ```
 reaper.CSurf_ScrubAmt(-2.25)
-
 ```
 
