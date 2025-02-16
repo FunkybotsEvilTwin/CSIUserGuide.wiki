@@ -2,7 +2,7 @@ This section is a collection of useful CSI workflow enhancements, many of which 
 
 If you have additional tips to share, feel free to contribute in the [CSI thread](https://forum.cockos.com/showthread.php?t=183143) on the Reaper forums.  
 
-# Table of Contents  
+## Table of Contents  
 
 * [You Can Chain Actions For CSI "Macros"](#you-can-chain-actions-for-csi-macros)  
 * ["Refresh All Surfaces" Reaper Action to Test Changes to Your .zon Files](#refresh-all-surfaces-reaper-action-to-test-changes-to-your-zon-files)  
