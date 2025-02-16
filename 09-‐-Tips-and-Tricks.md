@@ -17,7 +17,7 @@ If you have additional tips to share, feel free to contribute in the [CSI thread
 * [I Want a Button Assigned to a Reaper Action to Remain Lit](#i-want-a-button-assigned-to-a-reaper-action-to-remain-lit)  
 * [Using a CSI Surface To Control MIDI CC's (Expression, Channel Aftertouch, and more)](#using-a-csi-surface-to-control-midi-ccs-expression-channel-aftertouch-and-more)  
 * [Creating Sends From Your Control Surface](#creating-sends-from-your-control-surface)  
-
+* [Jog and Scrub Behavior](#jog-and-scrub-behavior)    
 
 ---
 
@@ -435,4 +435,72 @@ end
 reaper.SetToggleCommandState(0, cs_send_ID, 0)
 ```
 
+---
+
+## Jog and Scrub Behavior  
+
+**Ilya Kuznetsov** also provided two additional scripts that will provide more traditional JogWheel and Scrub behavior from CSI. These scripts allow for more precise movement when jogging forward and backward, as well as scrubbing audio with finer control.  
+
+### Setting Up the Jog and Scrub Scripts  
+
+1. **Save the Scripts in Your Reaper Scripts Directory**  
+   - Copy the following scripts to a text editor (scroll down for scripts):  
+     - `cs_JogFwd.lua` (Jog Forward)  
+     - `cs_JogRew.lua` (Jog Backward)  
+     - `cs_ScrubFwd.lua` (Scrub Forward)  
+     - `cs_ScrubRew.lua` (Scrub Backward)  
+   - Save them using the above names to a location in your **Reaper\Scripts** directory.  
+
+2. **Load the Scripts into Reaper**  
+   - Open **Reaper’s Actions List** (`?` key shortcut).  
+   - Click **Load**, navigate to the **Reaper\Scripts** folder, and select each script.  
+   - Once loaded, the scripts will be available in the Action List for assignment.  
+
+3. **Assigning Jog and Scrub Scripts to Your Control Surface**  
+The Command ID's for custom scripts are unique to each user's machine. So the Command ID's shown in the example below, will be different from your system. Follow these steps to setup the button assignments.
+
+   - Locate the scripts in the **Action List**.  
+   - Right-click each script and select **Copy Selected Action Command ID**.  
+   - Open your CSI **zone file** for your control surface.  
+   - Paste the copied command IDs next to the corresponding button, jog wheel, or encoder widget in your CSI zone file.  
+
+4. **Example Assignments**  
+   - Assign the **Jog Forward** and **Jog Backward** scripts to your jog wheel for timeline movement.  
+   - Assign the **Scrub Forward** and **Scrub Backward** scripts to another set of controls for audio scrubbing.  
+
+```
+Zone Home
+
+    Decrease+JogWheel           Reaper _RS8835b6d09e85c72e49da42bc031311c0044b1ed0    // cs_JogRew.lua
+    Increase+JogWheel           Reaper _RSf2be60b70f669c320254aeae0d541ca479e342d1    // cs_JogFwd.lua
+
+    Scrub+Decrease+JogWheel     Reaper _RSe894e9551d61f6b65768a477e412c6b2b38bb271    // cs_ScrubRew.lua
+    Scrub+Increase+JogWheel     Reaper _RSe05488e1d366f1f79046bde1ac96dbd3ffcdaf06    // cs_ScrubFwd.lua
+
+5. **Testing the Scripts**  
+   - After making changes, reload CSI by running the **Refresh All Surfaces** action in Reaper.  
+   - Test jog and scrub behavior by rotating the jog wheel or pressing assigned buttons.  
+
+These scripts provide a smoother, more responsive jog and scrub experience when navigating through your project, giving you better control over transport and playback positioning.
+
+### cs_JogFwd.lua (Script 1)
+```
+reaper.CSurf_OnRewFwd(1, 1)
+```
+
+### cs_JogRew.lua (Script 2)
+```
+reaper.CSurf_OnRewFwd(1, -1)
+```
+
+### cs_ScrubFwd.lua (Script 3)
+```
+reaper.CSurf_ScrubAmt(2.25)
+```
+
+### cs_ScrubRew.lua (Script 4)
+```
+reaper.CSurf_ScrubAmt(-2.25)
+
+```
 
