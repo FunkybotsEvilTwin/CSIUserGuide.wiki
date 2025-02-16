@@ -7,7 +7,7 @@ If you have additional tips to share, feel free to contribute in the [CSI thread
 * [You Can Chain Actions For CSI "Macros"](#you-can-chain-actions-for-csi-macros)  
 * ["Refresh All Surfaces" Reaper Action to Test Changes to Your .zon Files](#refresh-all-surfaces-reaper-action-to-test-changes-to-your-zon-files)  
 * [Cycling Through Hardware Inputs From Your Control Surface](#cycling-through-hardware-inputs-from-your-control-surface)  
-* [Centering Pan and FX Input/Output Gain Parameters](#centering-pan-and-fx-inputoutput-gain-parameters)  
+* [Centering Pan and FX Parameters](#centering-pan-and-fx-parameters)  
 * [Resetting Track Volume](#resetting-track-volume)  
 * [Exclusive Solo and Exclusive Mute](#exclusive-solo-and-exclusive-mute)  
 * [Dedicated TrackNameDisplay for Last Touched Track](#dedicated-tracknamedisplay-for-last-touched-track)  
@@ -58,29 +58,34 @@ That's it!
 
 ---
 
-## Centering Pan and FX Input/Output Gain Parameters
-You can use stepped parameters, or rather, a single-step parameter to center your pans or reset things like input/output gain on plugins. In the below example, I've got Input and Output Gain (plugin parameters 27 and 28 respectively) mapped to widgets RotaryB5 and B6 respectively. Now, in case I ever move them by accident or want to quickly reset them back to 0db, I'm utilizing the RotaryPush press with a single-step value of "[ 0.5 ]" to center the Input and Output gain parameters of this plugin.
+## Centering Pan and FX Parameters
 
+You can use stepped parameters, or a single-step parameter, to quickly center pan controls or reset FX parameters such as EQ gains, input/output gain, and more. This allows you to quickly return a parameter to a default or neutral position with a button press.
+
+For example, if you have an EQ gain control mapped to a rotary encoder, you can set up the corresponding push action on the encoder to reset the gain to its default center position (e.g., 0.50 for a neutral EQ gain). Additionally, if you have extra display space, you can use `FixedTextDisplay` to provide a reminder such as "Push to Reset."
+
+### Example: Resetting an EQ Gain Control
+In this setup, `RotaryA2` controls an FX parameter (e.g., a low EQ gain), while `RotaryPushA2` resets it to the default center value (0.50). The display also provides a visual cue.
 ```
-DisplayUpperB5 FXParamNameDisplay 27 "Input"
-DisplayLowerB5 FXParamValueDisplay 27 
-RotaryB5 FXParam 27
-RotaryPushB5 FXParam 27 [ 0.5 ]
-Property+RotaryPushB5 NoFeedback   
-/  
-DisplayUpperB6 FXParamNameDisplay 28 "Output"
-DisplayLowerB6 FXParamValueDisplay 28 
-RotaryB6 FXParam 28
-RotaryPushB6 FXParam 28 [ 0.5 ]
+	RotaryA2 FXParam 7 [ 0.00>1.00 (0.0) (0)  ]
+	RotaryPushA2 FXParam 7 [ 0.50 ]
+	ShiftRotaryA2 NoAction 
+	DisplayUpperA2 FixedTextDisplay "LowGain" 7 
+	DisplayLowerA2 FXParamValueDisplay 7 
+	DisplayRotaryPushA2 FixedTextDisplay "Push to Reset"
+	DisplayUpperShiftA2 NoAction 
+	DisplayLowerShiftA2 NoAction 
 ```
 
-The same would work for pan as shown below...
+
+### Example: Centering Pan Controls
+A similar method can be used for track panning. By mapping `RotaryPush` with a single-step value, you can instantly return the pan to the center position (0.50) when needed.
 ```
 Rotary|               TrackPan
 Shift+RotaryPush|     TrackPan [ 0.5 ]
 ```
 
-...this tip could of course be expanded to any plugin parameter.
+This method can be extended to other FX parameters, such as resetting a mix level to 100% with a single button press.
 
 ---
 
