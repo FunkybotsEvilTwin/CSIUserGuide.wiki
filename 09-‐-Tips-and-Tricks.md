@@ -476,12 +476,18 @@ Zone Home
 
     Scrub+Decrease+JogWheel     Reaper _RSe894e9551d61f6b65768a477e412c6b2b38bb271    // cs_ScrubRew.lua
     Scrub+Increase+JogWheel     Reaper _RSe05488e1d366f1f79046bde1ac96dbd3ffcdaf06    // cs_ScrubFwd.lua
+```
 
 5. **Testing the Scripts**  
    - After making changes, reload CSI by running the **Refresh All Surfaces** action in Reaper.  
    - Test jog and scrub behavior by rotating the jog wheel or pressing assigned buttons.  
 
 These scripts provide a smoother, more responsive jog and scrub experience when navigating through your project, giving you better control over transport and playback positioning.
+
+### Recommended Settings in Reaper
+For optimal performance with these jog and scrub scripts, we recommend starting out with these settings in Reaper’s **Preferences > Audio > Scrub/Jog** section.
+
+![Jog and Scrub Settings](https://i.imgur.com/ahQAta3.png)
 
 ### cs_JogFwd.lua (Script 1)
 ```
