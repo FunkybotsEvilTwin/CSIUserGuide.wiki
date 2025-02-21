@@ -10,6 +10,7 @@ This troubleshooting guide provides solutions to common issues encountered when 
  * [I'm Seeing Strange Behavior With Button Lights on My Surface](#im-seeing-strange-behavior-with-button-lights-on-my-surface)
  * [I Made a Change to My Zones But CSI Isn't Reflecting That](#i-made-a-change-to-my-zones-but-csi-isnt-reflecting-that)
  * [CSI Crashes](#csi-crashes)
+ * [My iPad/iPhone/Tablet is Dropping OSC Messages (i.e. Labels Can Linger on Displays)](#my-ipadiphonetablet-is-dropping-osc-messages-ie-labels-can-linger-on-displays)
  * [Report a Potential Bug](#report-a-potential-bug)
  * [Other Troubleshooting Tips](#other-troubleshooting-tips)
  * [Something I Saw on This Wiki Isn't Accurate or Isn't Working](#something-i-saw-on-this-wiki-isnt-accurate-or-isnt-working)
@@ -237,6 +238,17 @@ While crashes are **rare** and should **not** happen, they can sometimes occur d
    - Include your `csi.ini` file, your folder structure, and any recent changes you made.  
 
 This will help the community assist you more effectively.  
+
+---
+
+## My iPad/iPhone/Tablet is Dropping OSC Messages (i.e. Labels Can Linger on Displays)
+
+CSI communicates with OSC devices using the **User Datagram Protocol (UDP)**. The advantage of UDP is its extremely low latency, making it ideal for real-time control. However, unlike **Transmission Control Protocol (TCP)**, UDP does not include built-in error checking or message confirmation. This means that if a message is lost in transmission, there is no automatic retry, which can result in OSC display labels lingering or failing to clear properly.
+
+This issue is most commonly observed when using **Wi-Fi-connected OSC devices**, such as an iPad running an OSC app. 
+
+### Recommendation: Use a Wired Ethernet Connection
+A **wired Ethernet adapter** can significantly reduce lost OSC packets, improving overall reliability. Since Wi-Fi networks are subject to interference and packet loss, switching to a wired connection ensures a stable and consistent data flow between CSI and your OSC device.
 
 ---
 
