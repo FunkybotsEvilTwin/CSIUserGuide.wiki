@@ -15,7 +15,9 @@ If you have additional tips to share, feel free to contribute in the [CSI thread
 * [I Want a Button Assigned to a Reaper Action to Remain Lit](#i-want-a-button-assigned-to-a-reaper-action-to-remain-lit)  
 * [Using a CSI Surface To Control MIDI CC's (Expression, Channel Aftertouch, and more)](#using-a-csi-surface-to-control-midi-ccs-expression-channel-aftertouch-and-more)  
 * [Creating Sends From Your Control Surface](#creating-sends-from-your-control-surface)  
-* [Jog and Scrub Behavior](#jog-and-scrub-behavior)    
+* [Jog and Scrub Behavior](#jog-and-scrub-behavior)  
+* [My iPad/iPhone/Tablet is Dropping OSC Messages (i.e. Labels Can Linger on Displays)](#my-ipadiphonetablet-is-dropping-osc-messages-ie-labels-can-linger-on-displays)
+
 
 ---
 
@@ -513,3 +515,12 @@ reaper.CSurf_ScrubAmt(-2.25)
 ```
 
 ---
+
+## My iPad/iPhone/Tablet is Dropping OSC Messages (i.e. Labels Can Linger on Displays)
+
+CSI communicates with OSC devices using the **User Datagram Protocol (UDP)**. The advantage of UDP is its extremely low latency, making it ideal for real-time control. However, unlike **Transmission Control Protocol (TCP)**, UDP does not include built-in error checking or message confirmation. This means that if a message is lost in transmission, there is no automatic retry, which can result in OSC display labels lingering or failing to clear properly.
+
+This issue is most commonly observed when using **Wi-Fi-connected OSC devices**, such as an iPad running an OSC app. 
+
+### Recommendation: Use a Wired Ethernet Connection
+A **wired Ethernet adapter** can significantly reduce lost OSC packets, improving overall reliability. Since Wi-Fi networks are subject to interference and packet loss, switching to a wired connection ensures a stable and consistent data flow between CSI and your OSC device.
