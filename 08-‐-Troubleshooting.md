@@ -77,6 +77,7 @@ If no input appears in the **Reaconsole** window, CSI is not receiving data from
   - Go to **CSI Settings > Surfaces** and confirm that the device's **IP Address**, **CSI Sends To**, and **CSI Receives On ports** match those in your OSC surface.
   - Ensure your OSC surface has the correct **Host IP address** and matching port configurations.
     - (Remember: the PC `Sends To` the port the OSC device `Receives On` and vice versa.)
+  - Try different pairs of Send/Receive ports (e.g. 8000/9000, 8001/9001, 8002/9002, etc.). OSC is very picky about ports.
 
 #### **Scenario B: Input is Displayed, But Only as Raw MIDI/OSC Messages**
 If you see something like this in the Reaconsole window:
