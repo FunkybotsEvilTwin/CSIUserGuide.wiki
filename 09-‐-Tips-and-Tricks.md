@@ -513,3 +513,120 @@ reaper.CSurf_ScrubAmt(-2.25)
 ```
 
 ---
+
+## Using an OSC Device as a Virtual Display for Your MIDI Controller  
+
+If you have a MIDI device without built-in displays, such as the **BCR-2000** or **MIDI Fighter Twister**, you can use an **OSC-based virtual surface** to provide real-time visual feedback. This setup allows the OSC device to **mirror your MIDI controller** and keep them in sync via the **Open Sound Control (OSC) protocol**.
+
+### **Setting Up a Virtual Surface with Displays**  
+
+#### **1. Create an OSC Template Matching Your Hardware**  
+- Use an **OSC app** like **TouchOSC** or **Lemur** to create a **template** that mimics your MIDI controller.  
+- The template should **match the physical controls** (knobs, faders, buttons) and **add displays** for real-time feedback.
+- **Use the same Widget names on the OSC Device as used in the MIDI device.**  
+- This OSC template will act as a **virtual mirror** for your MIDI controller.
+
+#### **2. Set Up CSI with a Separate Surface Folder for the OSC Device**  
+- In your main CSI folder, create a new folder for the OSC surface.  
+- Name it something like **BCR_2000_iPad** or **MFTwister_iPad**.  
+- Inside this folder, create a new `Surface.txt` file for the OSC device. 
+- The Surface.txt will need to have the Widget names and OSC address for each Control and Label (aka Display). See the [[Surface.txt Files|06-‐-Surface.txt-Files]] section for details.  
+- In the OSC surface folder, create a set of Zone folders for the OSC device that mirror the MIDI device's zone folders, but add in display Widgets and Actions. Make sure the folder structure and zone mappings otherwise match the MIDI device.
+
+#### **3. Add Both Devices to CSI in Reaper**  
+1. Open **Reaper’s Preferences** → **Control/OSC/Web** → **Control Surface Integrator**.  
+2. Add both your **MIDI device** and your **OSC device** as separate surfaces.  
+3. Set up their respective **MIDI and OSC assignments**. See [[Setting Up Your Control Surfaces|03-‐-Setting-Up-Your-Control-Surfaces]] for details.  
+4. Once both devices and their assignments are setup, click the **Advanced** button.
+
+![CSI Preferences Screen](https://i.imgur.com/Uq4IsIm.png)
+
+---
+
+### **4. Set Up Broadcast and Listener Settings**  
+#### **Step 1: Add the MIDI Device as a Broadcaster and Listener**  
+1. In the **Broadcast Device** section, select your **MIDI controller** and click **Add**. Broadcasters do not listen to themselves by default, so next... 
+2. In the **Listener Device** section, select the **same** **MIDI controller** and click **Add**.  
+3. Check the relevant options, such as **SelectedTrackFX, SelectedTrackSends, SelectedTrackReceives, FXMenu**, etc.  Do not check the ModSquad box.
+4. Now ad the **OSC Device** as a Listener and check all the same boxes.
+
+#### **Step 2: Add the OSC Device as a Broadcaster and Listener**  
+5. In the **Broadcast Device** section, select your **OSC device** and click **Add**.  
+6. In the **Listener Device** section, select the same **OSC device** and click **Add**.  
+7. Check the same options as in the prior step to ensure the devices stay synchronized.
+8. Now add the **MIDI Device** as a Listener and check the same options.  
+
+![CSI Broadcast and Listen](https://i.imgur.com/s5DzDnd.png)
+
+---
+
+### **5. Manually Editing the CSI.ini to Share Zone Folders**  
+
+1. **Exit Reaper.**  
+2. Navigate to your **Reaper Resource Path** and open **CSI.ini** in a text editor.  
+3. Find the **SurfaceFolder, ZoneFolder, and FXZoneFolder** settings for both devices.  
+4. Modify the `ZoneFolder` and `FXZoneFolder` so both surfaces point to the same folder.  
+   - **DO NOT** change `SurfaceFolder`.  
+   - This ensures both surfaces use the same mappings while remaining separate devices in CSI.  
+
+**⚠ Important Note:**  
+🚨 **If you enter the `Assignments` screen in CSI's settings again in the future, it will overwrite these manual changes to the CSI.ini.**  
+Once you have this working, **avoid re-entering the Assignments screen** or be prepared to **manually reapply these edits** each time you do.  
+
+Example of a correctly configured CSI.ini:  
+```
+Version=7.0
+
+SurfaceType=MIDI SurfaceName=BCR2000 SurfaceChannelCount=8 MidiInput=5 MidiOutput=5 MIDISurfaceRefreshRate=15 MaxMIDIMesssagesPerRun=200 
+SurfaceType=OSC SurfaceName=iPad_Air SurfaceChannelCount=8 ReceiveOnPort=8001 TransmitToPort=9001 TransmitToIPAddress=192.168.1.146 MaxPacketsPerRun=0 
+
+PageName=Home PageFollowsMCP=No SynchPages=Yes ScrollLink=Yes ScrollSynch=Yes
+	Surface=BCR2000 SurfaceFolder=BCR2000 ZoneFolder=BCR2000_iPad FXZoneFolder=BCR2000_iPad StartChannel=0
+	Surface=iPad_Air SurfaceFolder=BCR2000_iPad ZoneFolder=BCR2000_iPad FXZoneFolder=BCR2000_iPad StartChannel=0
+
+	Broadcaster=BCR2000
+	Listener=BCR2000 GoHome=Yes SelectedTrackSends=No SelectedTrackReceives=No FXMenu=Yes Modifiers=No SelectedTrackFX=Yes 
+	Listener=iPad_Air GoHome=Yes SelectedTrackSends=No SelectedTrackReceives=No FXMenu=Yes Modifiers=No SelectedTrackFX=Yes 
+
+	Broadcaster=iPad_Air
+	Listener=iPad_Air GoHome=Yes SelectedTrackSends=No SelectedTrackReceives=No FXMenu=Yes Modifiers=No SelectedTrackFX=Yes 
+	Listener=BCR2000 GoHome=Yes SelectedTrackSends=No SelectedTrackReceives=No FXMenu=Yes Modifiers=No SelectedTrackFX=Yes 
+```
+
+5. **Save the changes and close CSI.ini.**  
+6. **Restart Reaper.**  
+
+---
+
+### **6. Testing Your Setup**  
+- Move a control on your **MIDI controller** and verify the **OSC display updates in real-time**.  
+- Adjust a parameter in Reaper and confirm both devices reflect the change.  
+- Use your OSC surface to **map FX parameters** with **Learn Mode** (see below).  
+
+---
+
+### **Additional Considerations**  
+
+- **Use the OSC Device for FX Learning**  
+  - When mapping FX parameters with CSI’s **FX Learn** feature, you **must** use the OSC device, **not** the physical MIDI controller.  
+  - FX Learn **does not** use CSI’s **Broadcast/Listener system** in real time.  
+  - Since the **OSC device has both displays and controls**, it provides the necessary **visual feedback** during the learning process.  
+  - After mapping FX via Learn Mode, you can **control FX using the MIDI hardware**.  
+
+- **Why Use OSC for Virtual Displays?**  
+  - Many MIDI controllers lack screens, making it difficult to track parameters.  
+  - By pairing an OSC display, you gain real-time feedback that **stays in sync** with your MIDI hardware.
+
+- **How Does the Virtual Surface Stay in Sync?**  
+  - Since both the MIDI and OSC devices **share the same Zone and FXZone folders**, changes made on one device will **immediately reflect** on the other.
+
+- **Troubleshooting**  
+  - If your **OSC surface is not updating**, check:  
+    - **IP addresses** and **Send/Receive ports** in CSI’s **Settings > Surfaces**.  
+    - Ensure your OSC app (TouchOSC, Lemur) is **running and properly connected**.  
+    - Verify the **ZoneFolder and FXZoneFolder settings** in CSI.ini.
+  - Make sure MIDI Device is not enabled in Reaper's Preferences > Audio Devices > MIDI Inputs and MIDI Outputs section.
+  - Ensure the MIDI device's `Surface.txt` folder is in the correct folder, and the OSC device's `Surface.txt` folder is also in the correct folder.
+  - Start your **MIDI and OSC devices before launching Reaper**.  
+
+By following these steps, you can create a seamless **hybrid MIDI + OSC control setup**, combining the best of both worlds.
