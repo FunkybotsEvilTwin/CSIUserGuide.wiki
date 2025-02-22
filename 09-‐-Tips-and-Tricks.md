@@ -571,8 +571,7 @@ If you have a MIDI device without built-in displays, such as the **BCR-2000** or
    - This ensures both surfaces use the same mappings while remaining separate devices in CSI.  
 
 **⚠ Important Note:**  
-🚨 **If you enter the `Assignments` screen in CSI's settings again in the future, it will overwrite these manual changes to the CSI.ini.**  
-Once you have this working, **avoid re-entering the Assignments screen** or be prepared to **manually reapply these edits** each time you do.  
+🚨 **If you enter the `Assignments` screen in CSI's settings again in the future, it will overwrite these manual changes to the CSI.ini.** Once you have this working, **avoid re-entering the Assignments screen** or be prepared to **manually reapply these edits** each time you do.  
 
 Example of a correctly configured CSI.ini:  
 ```
