@@ -540,7 +540,7 @@ If you have a MIDI device without built-in displays, such as the **BCR-2000** or
 3. Set up their respective **MIDI and OSC assignments**. See [[Setting Up Your Control Surfaces|03-‐-Setting-Up-Your-Control-Surfaces]] for details.  
 4. Once both devices and their assignments are setup, click the **Advanced** button.
 
-![CSI Preferences Screen](https://i.imgur.com/Uq4IsIm.png)
+![CSI Preferences Screen](https://i.imgur.com/ItPjvrU.png)
 
 ---
 
