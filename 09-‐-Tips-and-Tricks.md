@@ -557,7 +557,7 @@ If you have a MIDI device without built-in displays, such as the **BCR-2000** or
 7. Check the same options as in the prior step to ensure the devices stay synchronized.
 8. Now add the **MIDI Device** as a Listener and check the same options.  
 
-![CSI Broadcast and Listen](https://i.imgur.com/s5DzDnd.png)
+![CSI Broadcast and Listen](https://i.imgur.com/NJr6SqZ.png)
 
 ---
 
