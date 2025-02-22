@@ -16,6 +16,7 @@ If you have additional tips to share, feel free to contribute in the [CSI thread
 * [Using a CSI Surface To Control MIDI CC's (Expression, Channel Aftertouch, and more)](#using-a-csi-surface-to-control-midi-ccs-expression-channel-aftertouch-and-more)  
 * [Creating Sends From Your Control Surface](#creating-sends-from-your-control-surface)  
 * [Jog and Scrub Behavior](#jog-and-scrub-behavior)  
+* [Using an OSC Device as a Virtual Display for Your MIDI Controller](#using-an-osc-device-as-a-virtual-display-for-your-midi-controller)  
 
 ---
 
