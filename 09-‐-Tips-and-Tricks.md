@@ -624,9 +624,10 @@ PageName=Home PageFollowsMCP=No SynchPages=Yes ScrollLink=Yes ScrollSynch=Yes
 
 - **Troubleshooting**  
   - If your **OSC surface is not updating**, check:  
-    - **IP addresses** and **Send/Receive ports** in CSI’s **Settings > Surfaces**.  
+    - **IP addresses** and **Send/Receive ports** in CSI’s **Settings > Surfaces**.
     - Ensure your OSC app (TouchOSC, Lemur) is **running and properly connected**.  
     - Verify the **ZoneFolder and FXZoneFolder settings** in CSI.ini.
+    - If all else fails, try different pairs of ports (8000/9000, 8001/9001, 8002/9002, etc.). OSC is very picky about ports.
   - Make sure MIDI Device is not enabled in Reaper's Preferences > Audio Devices > MIDI Inputs and MIDI Outputs section.
   - Ensure the MIDI device's `Surface.txt` folder is in the correct folder, and the OSC device's `Surface.txt` folder is also in the correct folder.
   - Start your **MIDI and OSC devices before launching Reaper**.  
