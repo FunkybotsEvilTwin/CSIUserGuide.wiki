@@ -535,27 +535,27 @@ If you have a MIDI device without built-in displays, such as the **BCR-2000** or
 - In the OSC surface folder, create a set of Zone folders for the OSC device that mirror the MIDI device's zone folders, but add in display Widgets and Actions. Make sure the folder structure and zone mappings otherwise match the MIDI device.
 
 #### **3. Add Both Devices to CSI in Reaper**  
-1. Open **Reaper’s Preferences** → **Control/OSC/Web** → **Control Surface Integrator**.  
-2. Add both your **MIDI device** and your **OSC device** as separate surfaces.  
-3. Set up their respective **MIDI and OSC assignments**. See [[Setting Up Your Control Surfaces|03-‐-Setting-Up-Your-Control-Surfaces]] for details.  
-4. Once both devices and their assignments are setup, click the **Advanced** button.
+- Open **Reaper’s Preferences** → **Control/OSC/Web** → **Control Surface Integrator**.  
+- Add both your **MIDI device** and your **OSC device** as separate surfaces.  
+- Set up their respective **MIDI and OSC assignments**. See [[Setting Up Your Control Surfaces|03-‐-Setting-Up-Your-Control-Surfaces]] for details.  
+- Once both devices and their assignments are setup, click the **Advanced** button.
 
 ![CSI Preferences Screen](https://i.imgur.com/ItPjvrU.png)
 
 ---
 
 ### **4. Set Up Broadcast and Listener Settings**  
-#### **Step 1: Add the MIDI Device as a Broadcaster and Listener**  
-1. In the **Broadcast Device** section, select your **MIDI controller** and click **Add**. Broadcasters do not listen to themselves by default, so next... 
-2. In the **Listener Device** section, select the **same** **MIDI controller** and click **Add**.  
-3. Check the relevant options, such as **SelectedTrackFX, SelectedTrackSends, SelectedTrackReceives, FXMenu**, etc.  Do not check the ModSquad box.
-4. Now ad the **OSC Device** as a Listener and check all the same boxes.
+#### **Step 4A: Add the MIDI Device as a Broadcaster and Listener**  
+- In the **Broadcast Device** section, select your **MIDI controller** and click **Add**. Broadcasters do not listen to themselves by default, so next... 
+- In the **Listener Device** section, select the **same** **MIDI controller** and click **Add**.  
+- Check the relevant options, such as **SelectedTrackFX, SelectedTrackSends, SelectedTrackReceives, FXMenu**, etc.  Do not check the ModSquad box.
+- Now ad the **OSC Device** as a Listener and check all the same boxes.
 
-#### **Step 2: Add the OSC Device as a Broadcaster and Listener**  
-5. In the **Broadcast Device** section, select your **OSC device** and click **Add**.  
-6. In the **Listener Device** section, select the same **OSC device** and click **Add**.  
-7. Check the same options as in the prior step to ensure the devices stay synchronized.
-8. Now add the **MIDI Device** as a Listener and check the same options.  
+#### **Step 4B: Add the OSC Device as a Broadcaster and Listener**  
+- In the **Broadcast Device** section, select your **OSC device** and click **Add**.  
+- In the **Listener Device** section, select the same **OSC device** and click **Add**.  
+- Check the same options as in the prior step to ensure the devices stay synchronized.
+- Now add the **MIDI Device** as a Listener and check the same options.  
 
 ![CSI Broadcast and Listen](https://i.imgur.com/NJr6SqZ.png)
 
@@ -563,10 +563,10 @@ If you have a MIDI device without built-in displays, such as the **BCR-2000** or
 
 ### **5. Manually Editing the CSI.ini to Share Zone Folders**  
 
-1. **Exit Reaper.**  
-2. Navigate to your **Reaper Resource Path** and open **CSI.ini** in a text editor.  
-3. Find the **SurfaceFolder, ZoneFolder, and FXZoneFolder** settings for both devices.  
-4. Modify the `ZoneFolder` and `FXZoneFolder` so both surfaces point to the same folder.  
+- **Exit Reaper.**  
+- Navigate to your **Reaper Resource Path** and open **CSI.ini** in a text editor.  
+- Find the **SurfaceFolder, ZoneFolder, and FXZoneFolder** settings for both devices.  
+- Modify the `ZoneFolder` and `FXZoneFolder` so both surfaces point to the same folder.  
    - **DO NOT** change `SurfaceFolder`.  
    - This ensures both surfaces use the same mappings while remaining separate devices in CSI.  
 
@@ -593,8 +593,8 @@ PageName=Home PageFollowsMCP=No SynchPages=Yes ScrollLink=Yes ScrollSynch=Yes
 	Listener=BCR2000 GoHome=Yes SelectedTrackSends=No SelectedTrackReceives=No FXMenu=Yes Modifiers=No SelectedTrackFX=Yes 
 ```
 
-5. **Save the changes and close the CSI.ini.**  
-6. **Restart Reaper.**  
+- **Save the changes and close the CSI.ini.**  
+- **Restart Reaper.**  
 
 ---
 
