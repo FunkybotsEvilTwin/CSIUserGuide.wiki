@@ -599,9 +599,11 @@ PageName=Home PageFollowsMCP=No SynchPages=Yes ScrollLink=Yes ScrollSynch=Yes
 ---
 
 ### **6. Testing Your Setup**  
-- Move a control on your **MIDI controller** and verify the **OSC display updates in real-time**.  
-- Adjust a parameter in Reaper and confirm both devices reflect the change.  
-- Use your OSC surface to **map FX parameters** with **Learn Mode** (see below).  
+- Launch Reaper 
+- You should see any Display widgets in your `Home.zon` reflected on your OSC device
+- Test buttons and controls
+- Test FX Learn (create a map, refresh all surfaces, use the map)
+- When controlling FX or controls in Reaper, make sure the widgets on both devices work and mirror each other
 
 ---
 
