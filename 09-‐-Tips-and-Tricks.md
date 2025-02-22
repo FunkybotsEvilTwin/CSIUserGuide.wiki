@@ -593,7 +593,7 @@ PageName=Home PageFollowsMCP=No SynchPages=Yes ScrollLink=Yes ScrollSynch=Yes
 	Listener=BCR2000 GoHome=Yes SelectedTrackSends=No SelectedTrackReceives=No FXMenu=Yes Modifiers=No SelectedTrackFX=Yes 
 ```
 
-5. **Save the changes and close CSI.ini.**  
+5. **Save the changes and close the CSI.ini.**  
 6. **Restart Reaper.**  
 
 ---
