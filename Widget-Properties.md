@@ -73,7 +73,7 @@ If you want feedback on the last action only, disable feedback for the earlier a
     SomeButton YetAnotherAction
 ```
 
-### Example 5: Hold Modified Actions
+### Example 5: Hold-Modified Actions
 
 As a general rule of thumb, feedback should also be disabled for **Hold-modified** actions as shown in the below example:
 ```
