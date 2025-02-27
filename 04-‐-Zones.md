@@ -5,6 +5,8 @@
 - Mapping widgets defined in `surface.txt` files to specific Reaper actions
 - Grouping multiple action/widget mappings into related groups for easier organization.
 
+---
+
 ## One Zone Per File
 
 Each `.zon` file must contain only one zone. This approach simplifies management and allows for easier sharing or modification of individual zones without impacting others. 
@@ -51,6 +53,8 @@ Zone Home
 ZoneEnd
 ```
 
+---
+
 ## Mapping an Action to a Control (Widget)
 
 Widgets and their associated actions are defined within zones. A zone serves as a container for related widget-action mappings, allowing a structured approach to assigning functions to your control surface.
@@ -66,6 +70,8 @@ Zone Home
     PlayButton     Play
 ZoneEnd
 ````
+
+---
 
 ## Zone Types
 
@@ -85,6 +91,8 @@ ZoneEnd
 * **Folder**- Used to map folder tracks to the surface. Hides non-folder tracks.
 * **VCA**- Used to map VCA tracks to the surface. Hides non-VCA tracks.
 * **Custom** - Users can create custom zones.
+
+---
 
 ## Home Zone, IncludedZones
 
@@ -303,6 +311,8 @@ Zone Home
 ZoneEnd
 ```
 
+---
+
 ## GoZones
 
 GoZones are predefined zones with specific purposes, such as controlling track sends, receives, or FX menus. Place all of your GoZones that are **not** part of your HomeZones within the CSI\GoZone folder.
@@ -324,6 +334,8 @@ Zone GoZones
 ZoneEnd
 ```
 
+---
+
 ## Activating Zones
 
 To activate zones, use the appropriate CSI actions. Predefined zones have dedicated actions for quick activation. Custom zones can be activated using similar actions defined within your configuration.
@@ -342,6 +354,8 @@ SelectedTrackTCPFX              GoZone SelectedTrackTCPFX
 SelectedTrackFX                 GoZone SelectedTrackFX
 LearnFocusedFX                  LearnFocusedFX
 ```
+
+---
 
 ## Custom Zones
 
@@ -382,8 +396,12 @@ SelectedTrackNavigator
 FocusedFXNavigator
 ```
 
+---
+
 ## FX Zones
 FX Zones are covered extensively in the [[FX Zones|05-‐-FX-Zones]] portion of the documentation.
+
+---
 
 ## SubZones
 SubZones are custom zones that can be called up from their parent zone. If your SubZone name includes a space, wrapping the name in quotes is required (e.g. if your zone name is "Mix Zone"), however, it's a common CSI practice to include quotes in all zone names, though technically not required. 
@@ -423,6 +441,8 @@ ZoneEnd
 If you have multiple SubZones, you can go directly from SubZone to SubZone, as long as each SubZone is contained within the same enclosing Zone. Example: you can have "Zoom", "Marker", and "Scroll" SubZones, and navigate directly from SubZone to SubZone without needing to return home.
 
 SubZones are also commonly used in FX, for example, where a mastering suite plugin may have lots of different sections and more automation than you have on your surface. In those instances, you could create a "compressor" SubZone, and a "limiter" SubZone, etc. See [FX SubZones](https://github.com/GeoffAWaddington/CSI30Wiki/wiki/FX-Mapping:-Manual#fx-subzones) for more information.
+
+---
 
 ## Home and Track Zone Examples
 
@@ -622,15 +642,21 @@ Zone Track
 ZoneEnd
 ````
 
-## Using the Pipe "|" Character
+---
 
-You may have noticed the pipe character after the widget names in the Track.zon example. This is a shorthand way of assigning multiple widgets for channel-based surfaces. Example:
+## Using the Pipe "|" Character  
+
+The pipe (`|`) character is a shorthand notation used in CSI to automatically expand assignments across multiple channels. This is particularly useful for multi-channel control surfaces where a single definition should apply to multiple widgets.  
+
+### **How the Pipe Works**  
+
+For example, the following definition in a `.zon` file:  
 
 ```
 Fader|  TrackVolume
 ```
 
-will cause this to be generated internally by CSI...
+CSI will internally expand that to multiple zones for...
 
 ```
 Fader1  TrackVolume
@@ -642,6 +668,27 @@ Fader6  TrackVolume
 Fader7  TrackVolume
 Fader8  TrackVolume
 ```
+
+This ensures that each fader on an 8-channel surface automatically maps to its corresponding track volume.  
+
+### **When to Use the Pipe Character**  
+
+The pipe character should **only** be used in contexts where CSI dynamically generates multiple Zones. Some examples include:  
+
+- **Track** (expands to `Track1`, `Track2`, etc.)  
+- **SelectedTracks**  
+- **TrackFXMenu/SelectedTrackFXMenu**  
+- **TrackSend/SelectedTrackSend**  
+- **TrackReceive/SelectedTrackReceive** 
+- **Folder/VCA** 
+
+These contexts create multiple instances of a Zone, so using `|` allows a single definition to apply across all of them.  
+
+### **When NOT to Use the Pipe Character**  
+
+For Zones that are **not** automatically expanded into multiple instances (e.g., `SelectedTrack`, `FX zones`), the pipe **should not** be used. In these cases, each widget should be explicitly defined.  
+
+---
 
 ## Adding Comments to Zones
 When triggering custom actions or using actions whose meanings may otherwise not be obvious, it's a good idea to add comments to your in your .zon files. CSI allows for two types of comments:
