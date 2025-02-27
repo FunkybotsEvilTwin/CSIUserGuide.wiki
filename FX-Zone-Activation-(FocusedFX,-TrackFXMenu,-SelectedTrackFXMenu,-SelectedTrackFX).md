@@ -13,7 +13,10 @@ In order to map instruments and effects in CSI, you, as the end-user, must creat
 - **SelectedTrackFXMenu**: Like TrackFXMenu, but displays the FX slots of the selected track horizontally. For example, an 8-fader surface shows FX Slot 1 through Slot 8 on the selected track. Use horizontal banking to navigate slots.  
   **Mapping actions**: `GoZone SelectedTrackFXMenu` to activate the zone, `GoFXSlot` to activate the FX mapping.
 
-- **SelectedTrackFX**: Automatically activates any `FX zone` on the selected track, allowing multiple FX to be mapped simultaneously. Useful for pre-defined layouts or workflows replicating hardware setups.  
+- **MasterTrackFXMenu**: Like SelectedTrackFXMenu, but designed specifically for the master track.
+  **Mapping actions**: `GoZone MasterTrackFXMenu` to activate the zone, `GoFXSlot` to activate the FX mapping.
+
+- **SelectedTrackFX**: Automatically activates any `FX zone` on the selected track, allowing **multiple** FX to be mapped simultaneously with careful planning. Useful for pre-defined layouts or workflows replicating hardware channel strip setups.  
   **Mapping action**: `GoSelectedTrackFX`
   **Unmapping action**: `ClearSelectedTrackFX`
 
@@ -172,6 +175,65 @@ Zone Home
     IncludedZonesEnd
 ZoneEnd
 ```
+
+---
+## MasterTrackFXMenu  
+
+MasterTrackFXMenu is similar to SelectedTrackFXMenu but specifically controls FX on the **Master Track** instead of selected tracks. This allows you to navigate and control FX parameters on the Master Track, displaying FX slots horizontally across multi-channel control surfaces. For example, on an 8-channel device, it will show FX Slots 1–8 for the Master Track.  
+
+### Creating a MasterTrackFXMenu.zon  
+
+To set up MasterTrackFXMenu, create a dedicated `MasterTrackFXMenu.zon` file in your surface folder. The zone name must be `MasterTrackFXMenu`:  
+```
+Zone MasterTrackFXMenu
+     OnZoneActivation         SetXTouchDisplayColors Blue
+     OnZoneDeactivation       RestoreXTouchDisplayColors
+    
+     DisplayUpper|            FXMenuNameDisplay
+     DisplayLower|            FXBypassDisplay
+     Rotary|                  NoAction
+     RotaryPush|              GoFXSlot
+     
+     RecordArm|               NoAction            
+     Solo|                    NoAction
+     Mute|                    Reaper "_S&M_FXOFF|"             //Offline FX slot
+     Select|                  ToggleFXBypass                   //Bypass FX Slot
+
+     Left                     Bank MasterTrackFXMenu -1
+     Right                    Bank MasterTrackFXMenu 1
+
+     Fader|                   NoAction    
+ZoneEnd
+```
+
+
+### Activating as a GoZone**  
+
+To activate it via a GoZone, add it to your `GoZones.zon` file:  
+```
+Zone GoZones
+    SelectedTracks
+    SelectedTrackSend
+    SelectedTrackReceive
+    SelectedTrackFXMenu
+    MasterTrackFXMenu
+    TrackSend
+    TrackReceive
+    TrackFXMenu
+    VCA
+    Folder
+    SelectedTrackTCPFX
+ZoneEnd
+```
+
+Then, trigger it using a mapped button or surface action:  
+```
+Zone Home
+
+    Global+Track                GoZone MasterTrackFXMenu
+```
+
+This allows you to enter and exit the MasterTrackFXMenu dynamically when needed, keeping your control surface flexible.  
 
 ---
 
