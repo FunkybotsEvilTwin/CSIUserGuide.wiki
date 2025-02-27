@@ -73,6 +73,12 @@ If you want feedback on the last action only, disable feedback for the earlier a
     SomeButton YetAnotherAction
 ```
 
+As a general rule of thumb, feedback should also be disabled for **Hold-modified** actions as shown in the below example:
+```
+    Stop                        Stop
+    Hold+Stop                   Reaper 40042 Feedback=No    // Go to start of project
+```
+
 ## RingStyle
 The `RingStyle` property defines the visual feedback behavior of "encoder rings" based on the assigned parameter's value. The available RingStyle options are:
 
