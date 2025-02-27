@@ -188,10 +188,64 @@ If you are running an Exp build, and a brand-new feature still isn't working as 
 
 ---
 
-## I'm Seeing Strange Behavior With Button Feedback (Lights) on My Surface
-If you're seeing strange behavior with button lights, like blinking lights, or lights remaining on when you don't expect them to, but you've confirmed everything else looks good, then see the [[Widget Properties>Feedback|Widget-Properties#feedback]] page for information on how to turn Feedback off for a particular action or actions.
+## I'm Seeing Strange Behavior With Button Feedback (Lights) on My Surface  
 
-Hold actions in particular typically require Feedback to be turned off.  
+### **Check for Conflicting Assignments**  
+
+One possible cause of erratic button feedback is **conflicting assignments** within the same Zone.  
+
+For example, try to spot the error in the following Zone definition:
+```
+Zone "MasterTrackFXMenu"
+     OnZoneActivation      SetXTouchDisplayColors Blue
+     OnZoneDeactivation    RestoreXTouchDisplayColors
+
+     DisplayUpper|         FXMenuNameDisplay
+     DisplayLower|         FXBypassDisplay
+     Rotary|               NoAction
+     RotaryPush|           GoFXSlot
+     Mute|                 ToggleFXBypass
+     Left                  Bank MasterTrackFXMenu -1
+     Right                 Bank MasterTrackFXMenu 1
+
+     RecordArm|            NoAction        
+     Solo|                 NoAction
+     Mute|                 NoAction
+     Select|               NoAction
+     Fader|                NoAction    
+ZoneEnd
+```
+
+Here, `Mute` is **first assigned to** `ToggleFXBypass` but is later **overwritten with** `NoAction`.
+
+### **Solution**  
+If you want `Mute` to control `ToggleFXBypass`, **remove** the conflicting `Mute| NoAction` entry. This will resolve any flickering or otherwise glitchy button feedback behavior.
+
+### **Feedback=No May Be Required**  
+
+In some cases, disabling button feedback is necessary to prevent unwanted behavior, such as:  
+- **Multiple actions assigned to the same button**  
+- **Using Hold modifiers on a button**  
+
+When feedback is not disabled in these situations, the button light may flicker or fail to update correctly.  
+
+#### **How to Disable Feedback on an Action**  
+To disable feedback for a specific action, add `Feedback=No` at the end of the assignment.  
+
+As a general rule of thumb, feedback should typically be disabled for **Hold-modified** actions as shown in the below example:
+```
+    Stop                        Stop
+    Hold+Stop                   Reaper 40042 Feedback=No    // Go to start of project
+```
+
+And if you're chaining multiple actions in CSI, and want only one action to dictate the feedback behavior of a button, that would look like this:
+```
+    SomeButton SomeAction
+    SomeButton AnotherAction Feedback=No
+    SomeButton YetAnotherAction Feedback=No
+```
+
+For more details, see the [[Widget Properties>Feedback|Widget-Properties#feedback]] page.
 
 ---
 
