@@ -186,8 +186,6 @@ MasterTrackFXMenu is similar to SelectedTrackFXMenu but specifically controls FX
 To set up MasterTrackFXMenu, create a dedicated `MasterTrackFXMenu.zon` file in your surface folder. The zone name must be `MasterTrackFXMenu`:  
 ```
 Zone MasterTrackFXMenu
-     OnZoneActivation         SetXTouchDisplayColors Blue
-     OnZoneDeactivation       RestoreXTouchDisplayColors
     
      DisplayUpper|            FXMenuNameDisplay
      DisplayLower|            FXBypassDisplay
