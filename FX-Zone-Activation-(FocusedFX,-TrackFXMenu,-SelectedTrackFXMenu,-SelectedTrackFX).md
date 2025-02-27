@@ -431,6 +431,8 @@ Now that you've got your `FX zone` activated, what is the right way to unmap or 
 
 * **SelectedTrackFXMenu**: Unmapping actions are either `GoZone SelectedTrackFXMenu` [to toggle] or `GoHome` depending on whether you are trying to return to the FX menu or trying to return to the Home zone.
 
+* **MasterTrackFXMenu**: Unmapping actions are either `GoZone MasterTrackFXMenu` [to toggle] or `GoHome` depending on whether you are trying to return to the FX menu or trying to return to the Home zone.
+
 * **SelectedTrackFX**: Select another track or use `ClearSelectedTrackFX`.
 
 * **SelectedTrackTCPFX**: Unmapping actions are either `GoZone SelectedTrackTCPFX` [to toggle] or `GoHome`.
