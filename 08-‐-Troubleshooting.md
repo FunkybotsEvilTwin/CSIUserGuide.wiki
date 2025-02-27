@@ -7,7 +7,7 @@ This troubleshooting guide provides solutions to common issues encountered when 
  * [My Device Is Set Up in CSI But Isn't Being Recognized](#my-device-is-set-up-in-csi-but-isnt-being-recognized)
  * [Not All Tracks Showing on the Surface](#not-all-tracks-showing-on-the-surface)
  * [Some of the New CSI Features Are Not Working](#some-of-the-new-csi-features-are-not-working)
- * [I'm Seeing Strange Behavior With Button Lights on My Surface](#im-seeing-strange-behavior-with-button-lights-on-my-surface)
+ * [I'm Seeing Strange Behavior With Button Lights on My Surface](#im-seeing-strange-behavior-with-button-feedback-lights-on-my-surface)
  * [I Made a Change to My Zones But CSI Isn't Reflecting That](#i-made-a-change-to-my-zones-but-csi-isnt-reflecting-that)
  * [CSI Crashes](#csi-crashes)
  * [My iPad/iPhone/Tablet is Dropping OSC Messages (i.e. Labels Can Linger on Displays)](#my-ipadiphonetablet-is-dropping-osc-messages-ie-labels-can-linger-on-displays)
