@@ -17,7 +17,7 @@ In order to map instruments and effects in CSI, you, as the end-user, must creat
   **Mapping actions**: `GoZone MasterTrackFXMenu` to activate the zone, `GoFXSlot` to activate the FX mapping.
 
 - **SelectedTrackFX**: Automatically activates any `FX zone` on the selected track, allowing **multiple** FX to be mapped simultaneously with careful planning. Useful for pre-defined layouts or workflows replicating hardware channel strip setups.  
-  **Mapping action**: `GoSelectedTrackFX`
+  **Mapping action**: `GoZone SelectedTrackFX`
   **Unmapping action**: `ClearSelectedTrackFX`
 
 - **SelectedTrackTCPFX**: Another method to map one or **multiple** FX on the same track by leveraging Reaper's TCP (Track Control Panel) FX macros.  First, create TCP FX parameters within one or more Reaper tracks. Once you've set up the parameters, select the desired track and activate the SelectedTrackTCPFX zone to map those TCP FX parameters to your control surface. Changing the track selection will update the mapping accordingly. This approach is particularly useful if you want to have different mappings set up on different tracks.
@@ -252,8 +252,8 @@ Below are examples of both methods.
 
 Mapping `SelectedTrackFX` to a button is straightforward. Here’s how you can assign it:
 ```
-Zone "Home"
-    F5    GoSelectedTrackFX
+Zone Home
+    AudioInstrument             GoZone SelectedTrackFX
 ZoneEnd
 ```
 
@@ -262,7 +262,7 @@ ZoneEnd
 To have `SelectedTrackFX` automatically activate whenever you select a track in Reaper, add the following to your `Home.zon`:
 
 ```
-Zone "Home"
+Zone Home
 OnInitialization    ToggleEnableFocusedFXMapping 
 OnTrackSelection    GoZone SelectedTrackFX
 ```
@@ -276,7 +276,7 @@ OnTrackSelection    GoZone SelectedTrackFX
 For illustration, let’s consider using Softube's Console One. You can have a `SelectedTrackFX` zone that assigns widgets on your surface to various track controls in Reaper. Here’s an example configuration:
 
 ```
-Zone "SelectedTrackFX"
+Zone SelectedTrackFX
      InputMeterLeft          TrackOutputMeter "0"
      InputMeterRight         TrackOutputMeter "1"
      OutputMeterLeft         TrackOutputMeter "0"
