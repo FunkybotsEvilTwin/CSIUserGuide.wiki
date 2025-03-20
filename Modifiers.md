@@ -169,11 +169,11 @@ Zone Home
 ```
 
 ## Hold
-A one-second hold of a button will result in a different action. For instance, pressing the "Click" button toggles the metronome, but holding the Click button opens the metronome settings. **Important:** for the Hold modifier to work, your button/widget must transmit release messages (otherwise, CSI will not be able to decipher between a hold and a button press). 
+A one-second hold of a button will result in a different action. For instance, pressing the "Click" button toggles the metronome, but holding the Click button opens the metronome settings. **Important:** for the Hold modifier to work, your button/widget must transmit release messages (otherwise, CSI will not be able to decipher between a hold and a button press). Additionally, the Feedback=No property is required for hold actions to prevent glitches/flickering with button feedback due to a conflict in the feedback behavior.
 
 ```` 
-Click				Reaper 40364 		//Toggle metronome
-Hold+Click			Reaper 40363		//Show metronome settings
+    Stop                        Stop
+    Hold+Stop                   Reaper 40042 Feedback=No    // Go to start of project
 ````    
 
 ## Flip
