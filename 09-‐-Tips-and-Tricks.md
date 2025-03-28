@@ -17,6 +17,7 @@ If you have additional tips to share, feel free to contribute in the [CSI thread
 * [Creating Sends From Your Control Surface](#creating-sends-from-your-control-surface)  
 * [Jog and Scrub Behavior](#jog-and-scrub-behavior)  
 * [Using an OSC Device as a Virtual Display for Your MIDI Controller](#using-an-osc-device-as-a-virtual-display-for-your-midi-controller)  
+* [How To Create TouchOSC Buttons With Feedback](#how-to-create-touchosc-buttons-with-feedback)
 
 ---
 
@@ -633,3 +634,51 @@ PageName=Home PageFollowsMCP=No SynchPages=Yes ScrollLink=Yes ScrollSynch=Yes
   - Start your **MIDI and OSC devices before launching Reaper**.  
 
 By following these steps, you can create a seamless **hybrid MIDI + OSC control setup**, combining the best of both worlds.
+
+## How To Create TouchOSC Buttons With Feedback
+
+The latest major version of TouchOSC removed the **"Local Feedback"** option that previously allowed buttons to cleanly receive external feedback from CSI. Without this option, TouchOSC buttons that both send and receive messages may behave erratically or inconsistently.
+
+To work around this, you can create **two separate button layers** in TouchOSC:
+- One layer handles **sending messages to CSI**
+- The other layer handles **receiving feedback from CSI**
+
+With this approach, neither button is performing both tasks, avoiding the conflict introduced in newer versions of TouchOSC.
+
+---
+
+### Step 1. Create the **Send Button Layer** in TouchOSC
+
+- Create your first button.
+- Go to the **OSC > Messages** section.
+- Configure it to **Send** only.
+- Ensure that **Release** is **not** enabled.
+- This button should be set to **Interactive**, since this is the layer you will press.
+
+![TouchOSC Button Layer 1](https://i.imgur.com/5hJuhrB.png)
+
+---
+
+### Step 2. Create the **Feedback Button Layer** in TouchOSC
+
+- Duplicate the original button.
+- Rename this one to clarify that it's for **feedback only**.
+- In the properties panel:
+  - **Uncheck "Interactive"** — this layer is passive and not touchable.
+  - Under **OSC > Messages**, **uncheck both Press and Release**.
+  - Also make sure the **Send** checkbox is **not** selected — this button only receives.
+
+This button will receive external state changes from CSI and visually reflect them.
+
+![TouchOSC Button Layer 2](https://i.imgur.com/je4g4Bk.png)
+
+---
+
+### Step 3. (Optional) Add a Display Layer
+
+If you’d like the button to include a text label (such as the name of the action), you can add a **Label** element layered over the button.
+
+- Use the settings shown below for a clean and centered text display.
+- Set the text to update based on the widget’s OSC address if desired.
+
+![Button Display Layer](https://i.imgur.com/UJGC1f0.png)
