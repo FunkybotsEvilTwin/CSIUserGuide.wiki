@@ -650,9 +650,10 @@ With this approach, neither button is performing both tasks, avoiding the confli
 ### Step 1. Create the **Send Button Layer** in TouchOSC
 
 - Create your first button.
+- Name it
 - Go to the **OSC > Messages** section.
 - Configure it to **Send** only.
-- Ensure that **Release** is **not** enabled.
+- Ensure that **Receive** is **not** enabled.
 - This button should be set to **Interactive**, since this is the layer you will press.
 
 ![TouchOSC Button Layer 1](https://i.imgur.com/5hJuhrB.png)
@@ -662,7 +663,7 @@ With this approach, neither button is performing both tasks, avoiding the confli
 ### Step 2. Create the **Feedback Button Layer** in TouchOSC
 
 - Duplicate the original button.
-- Rename this one to clarify that it's for **feedback only**.
+- Use the same widget name and OSC address as the prior button
 - In the properties panel:
   - **Uncheck "Interactive"** — this layer is passive and not touchable.
   - Under **OSC > Messages**, **uncheck both Press and Release**.
