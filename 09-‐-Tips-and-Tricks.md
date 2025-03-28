@@ -635,6 +635,8 @@ PageName=Home PageFollowsMCP=No SynchPages=Yes ScrollLink=Yes ScrollSynch=Yes
 
 By following these steps, you can create a seamless **hybrid MIDI + OSC control setup**, combining the best of both worlds.
 
+---
+
 ## How To Create TouchOSC Buttons With Feedback
 
 The latest major version of TouchOSC removed the **"Local Feedback"** option that previously allowed buttons to cleanly receive external feedback from CSI. Without this option, TouchOSC buttons that both send and receive messages may behave erratically or inconsistently.
