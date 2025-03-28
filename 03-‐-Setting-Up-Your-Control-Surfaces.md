@@ -57,7 +57,7 @@ When you add or edit an OSC surface, the window below appears.
 - **Remote Device IP** - IP address for your OSC device (e.g., phone, tablet, or local PC running TouchOSC).
 - **CSI Receives on Port** - Port number CSI listens to for OSC messages. Must match the sending port of the OSC device.
 - **CSI Sends on Port** - Port number CSI sends OSC messages to. Must match the receiving port of the OSC device.
-- **Maximum Packets** - Default: 0. Adjust to troubleshoot dropped OSC messages (e.g., 10, 80, 200).
+- **Maximum Packets** - Default: 0. If experiencing dropped OSC messages, experiment with different values here (e.g., 10, 80, 200).
 
 > **Note:** Setting up or changing an OSC device requires a full restart of Reaper. The "Refresh all surfaces" action does not refresh OSC setup changes.
 
