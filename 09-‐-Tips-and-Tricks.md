@@ -651,10 +651,10 @@ With this approach, neither button is performing both tasks, avoiding the confli
 
 - Create your first button.
 - Name it
-- Go to the **OSC > Messages** section.
-- Configure it to **Send** only.
-- Ensure that **Receive** is **not** enabled.
-- This button should be set to **Interactive**, since this is the layer you will press.
+- Go to the **OSC > Messages** section
+- Configure it to **Send** only
+- Ensure that **Receive** is **not** enabled
+- This button should be set to **Interactive**, since this is the layer you will press
 
 ![TouchOSC Button Layer 1](https://i.imgur.com/5hJuhrB.png)
 
@@ -662,12 +662,12 @@ With this approach, neither button is performing both tasks, avoiding the confli
 
 ### Step 2. Create the **Feedback Button Layer** in TouchOSC
 
-- Duplicate the original button.
+- Duplicate the original button
 - Use the same widget name and OSC address as the prior button
 - In the properties panel:
-  - **Uncheck "Interactive"** — this layer is passive and not touchable.
-  - Under **OSC > Messages**, **uncheck both Press and Release**.
-  - Also make sure the **Send** checkbox is **not** selected — this button only receives.
+  - **Uncheck "Interactive"** — this layer is passive and not touchable
+  - Under **OSC > Messages**, **uncheck both Press and Release**
+  - Also make sure the **Send** checkbox is **not** selected — this button only receives
 
 This button will receive external state changes from CSI and visually reflect them.
 
@@ -677,9 +677,11 @@ This button will receive external state changes from CSI and visually reflect th
 
 ### Step 3. (Optional) Add a Display Layer
 
-If you’d like the button to include a text label (such as the name of the action), you can add a **Label** element layered over the button.
+If you’d like the button to include a text label (such as the name or value of the action), you can add a **Label** element layered over the button.
 
-- Use the settings shown below for a clean and centered text display.
-- Set the text to update based on the widget’s OSC address if desired.
+- Ensure **Visible** is checked
+- Ensure **Interactive** is **not** checked
+- Don't check the **Background** box, we want the feedback to be visible from the Receive-only layer in step 2
+- Under **OSC > Messages**, make sure **Receive** is checked (**Send** isn't totally necessary but doesn't hurt)
 
 ![Button Display Layer](https://i.imgur.com/UJGC1f0.png)
