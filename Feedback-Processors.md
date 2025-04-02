@@ -44,8 +44,8 @@ At some point in the future, the track becomes unmuted (either by pressing the b
 * [[FB_MCUDisplayLower|Feedback-Processors#FB_MCUDisplayLower]] 
 * [[FB_MCUXTDisplayUpper|Feedback-Processors#FB_MCUXTDisplayUpper]] 
 * [[FB_MCUXTDisplayLower|Feedback-Processors#FB_MCUXTDisplayLower]] 
-* [[FB_MCUC4DisplayUpper|Feedback-Processors#FB_MCUC4DisplayUpper]] 
-* [[FB_MCUC4DisplayLower|Feedback-Processors#FB_MCUC4DisplayLower]]
+* [[FB_C4DisplayUpper|Feedback-Processors#FB_C4DisplayUpper]] 
+* [[FB_C4DisplayLower|Feedback-Processors#FB_C4DisplayLower]]
 * [[FB_MCUAssigmentDisplay|Feedback-Processors#FB_MCUAssigmentDisplay]]
 * [[FB_MCUTimeDisplay|Feedback-Processors#FB_MCUTimeDisplay]] 
 * [[FB_MCUVUMeter|Feedback-Processors#FB_MCUVUMeter]] 
@@ -327,75 +327,75 @@ Widget DisplayLower8
 WidgetEnd
 ```
 
-## FB_MCUC4DisplayUpper
+## FB_C4DisplayUpper
 Similar to [[FB_MCUDisplayUpper|Feedback-Processors#FB_MCUDisplayUpper]], except covers the upper displays of the MCU C4 surface.
 ```
 Widget DisplayUpper1
-	FB_MCUC4DisplayUpper 0
+	FB_C4DisplayUpper 0
 WidgetEnd
 
 Widget DisplayUpper2
-	FB_MCUC4DisplayUpper 1
+	FB_C4DisplayUpper 1
 WidgetEnd
 
 Widget DisplayUpper3
-	FB_MCUC4DisplayUpper 2
+	FB_C4DisplayUpper 2
 WidgetEnd
 
 Widget DisplayUpper4
-	FB_MCUC4DisplayUpper 3
+	FB_C4DisplayUpper 3
 WidgetEnd
 
 Widget DisplayUpper5
-	FB_MCUC4DisplayUpper 4
+	FB_C4DisplayUpper 4
 WidgetEnd
 
 Widget DisplayUpper6
-	FB_MCUC4DisplayUpper 5
+	FB_C4DisplayUpper 5
 WidgetEnd
 
 Widget DisplayUpper7
-	FB_MCUC4DisplayUpper 6
+	FB_C4DisplayUpper 6
 WidgetEnd
 
 Widget DisplayUpper8
-	FB_MCUC4DisplayUpper 7
+	FB_C4DisplayUpper 7
 WidgetEnd
 ```
 
-## FB_MCUC4DisplayLower
+## FB_C4DisplayLower
 Similar to [[FB_MCUDisplayUpper|Feedback-Processors#FB_MCUDisplayUpper]], except covers the lower displays of the MCU C4 surface.
 ```
 Widget DisplayLower1
-	FB_MCUC4DisplayLower 0
+	FB_C4DisplayLower 0
 WidgetEnd
 
 Widget DisplayLower2
-	FB_MCUC4DisplayLower 1
+	FB_C4DisplayLower 1
 WidgetEnd
 
 Widget DisplayLower3
-	FB_MCUC4DisplayLower 2
+	FB_C4DisplayLower 2
 WidgetEnd
 
 Widget DisplayLower4
-	FB_MCUC4DisplayLower 3
+	FB_C4DisplayLower 3
 WidgetEnd
 
 Widget DisplayLower5
-	FB_MCUC4DisplayLower 4
+	FB_C4DisplayLower 4
 WidgetEnd
 
 Widget DisplayLower6
-	FB_MCUC4DisplayLower 5
+	FB_C4DisplayLower 5
 WidgetEnd
 
 Widget DisplayLower7
-	FB_MCUC4DisplayLower 6
+	FB_C4DisplayLower 6
 WidgetEnd
 
 Widget DisplayLower8
-	FB_MCUC4DisplayLower 7
+	FB_C4DisplayLower 7
 WidgetEnd
 ```
 
