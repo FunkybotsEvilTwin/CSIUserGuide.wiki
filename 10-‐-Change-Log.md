@@ -1,10 +1,57 @@
-# CSI Change Log
+# CSI v7 Change Log
 
-This page documents the changes, updates, and improvements made to **Control Surface Integrator (CSI)** over time. Future releases will be added to this list as new versions are published.
+This page documents the changes, updates, and improvements made to **Control Surface Integrator (CSI)** over time. Future releases will be added to this list as new versions are published
 
 ---
 
-## **CSI v7 RC Version – 1/31/2025**
+## **Update: April 19, 2025**
+
+### Linux Build  
+Thanks to Higgins, CSI now offers official support for Linux! A Linux-compatible build is now available for users running REAPER on Linux.
+
+### New `SetHoldDelay` Property Replaces `SetHoldTime` and `Hold+` Modifier  
+Roy contributed a new `SetHoldDelay` property that replaces the older `Hold+` modifier and `SetHoldTime` action.  
+This property allows you to define hold durations per assignment, enabling more flexible behavior.
+
+**Old (legacy) format:**  
+```
+Select|                     TrackUniqueSelect  
+Hold+Select|                TrackToggleFolderSpill Feedback=No  
+```
+
+**New format using SetHoldDelay:**
+```  
+Select|                     TrackUniqueSelect  
+Select|                     TrackToggleFolderSpill SetHoldDelay=1000 Feedback=No  
+```
+
+### New `HoldRepeatInterval` Property for Repeating Actions When Held  
+Roy also added `HoldRepeatInterval`, which triggers an action repeatedly while a button is held. The interval is defined in milliseconds.
+
+**Example:** 
+``` 
+F1  Reaper  _XENAKIOS_NUDGSELTKVOLUP   HoldRepeatInterval=100   // Nudge track volume up  
+F2  Reaper  _XENAKIOS_NUDGSELTKVOLDOWN HoldRepeatInterval=100   // Nudge track volume down  
+```
+**Note:** Minimum (i.e. fastest) repeat interval is 30 ms.
+
+### Improved X-Touch Color Code  
+Higgins and Roy improved the internal logic for X-Touch LED color handling. This provides more accurate color mapping to match REAPER’s native track color scheme.  
+No zone changes are required.
+
+### Return of Intel Mac Support  
+Intel Mac support has been restored. Higgins resolved a compiler issue that had previously prevented Intel-compatible builds. CSI now works on both Apple Silicon and Intel Macs.
+
+### MIDI Fighter Twister LEDs No Longer Turn Off on Launch  
+The MIDI Fighter Twister no longer turns off its LED rings when CSI is initialized. This gives users more flexibility in retaining LED states on startup.  
+You can still manually turn off LEDs using `SendMIDIMessage` if desired.
+
+### Minor Cosmetic Changes to OSC Setup Window  
+Fixed minor UI glitches including some cut-off text in the OSC configuration window.
+
+---
+
+## Original Release: CSI v7
 
 ### **Surface.txt Files Replace .mst/.ost Files**
 - Older `.mst` and `.ost` files are now replaced with **surface.txt** files.
