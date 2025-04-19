@@ -16,6 +16,8 @@ Widget Properties can be surface-specific, meaning some properties only apply to
 1. [General Widget Properties](#general-widget-properties)
    - [Feedback](#feedback)
    - [RingStyle](#ringstyle)
+   - [SetHoldDelay](#setholddelay)
+   - [HoldRepeatInterval](#holdrepeatinterval)
 2. [SCE24 Properties](#sce24-properties)
    - [SCE24 LED Button Properties](#sce24-led-button-properties)
    - [SCE24 OLED Button Properties](#sce24-oled-button-properties)
@@ -96,6 +98,27 @@ The `RingStyle` property defines the visual feedback behavior of "encoder rings"
     Toggle+Rotary|              TrackPanWidth RingStyle=BoostCut
     Toggle+DisplayLower| 	TrackPanWidthDisplay
 ```
+
+## SetHoldDelay
+`SetHoldDelay` replaces the legacy `Hold` modifier and `SetHoldTime` action. This property allows you to define hold durations per assignment, enabling more flexible behavior. When using `SetHoldDelay`, the first action will fire on button press, and the second action will trigger after the specified delay (in milliseconds).
+
+**Important:** For `SetHoldDelay` to function properly, your surface must send both press and release messages for the button. Additionally, you must use `Feedback=No` on the delayed action to avoid button flicker or feedback glitches.
+
+Example: Pressing and holding the Select button will immediately trigger `TrackUniqueSelect`, and after 1 second (1000 ms), `TrackToggleFolderSpill` will fire.
+
+Zone Folder  
+    Select|                     TrackUniqueSelect  
+    Select|                     TrackToggleFolderSpill SetHoldDelay=1000 Feedback=No  
+
+## HoldRepeatInterval
+`HoldRepeatInterval` allows an action to repeat continuously while a button is held, based on a specified interval in milliseconds.
+
+Example: Holding the F1 button will repeatedly nudge the volume up every 100ms, while F2 nudges it down.
+
+    F1  Reaper  _XENAKIOS_NUDGSELTKVOLUP   HoldRepeatInterval=100  
+    F2  Reaper  _XENAKIOS_NUDGSELTKVOLDOWN HoldRepeatInterval=100  
+
+**Note:** The minimum (fastest) interval is 30 ms. Use higher values (e.g. 100–200 ms) for more controlled repetition depending on your surface responsiveness.
 
 ---
 
