@@ -6,7 +6,7 @@ This started out as a wiki project by Malcolm Groves, but [Funkybot](https://for
  
 If you find something out of date, either comment to let us know. Comments, corrections, and additions are very welcome. Please provide feedback via the [CSI Thread](https://forum.cockos.com/showthread.php?t=183143) in the Reaper forums.
 
-PC (64 bit) and Mac systems(Catalina or later, including Apple Silicon) are supported.
+PC (64 bit), Mac (Catalina or later, including Apple Silicon), and Linux are supported.
 
 
 * [[01 - CSI Overview|01-‐-CSI-Overview]]
