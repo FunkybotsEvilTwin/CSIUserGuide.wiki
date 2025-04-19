@@ -7,7 +7,7 @@ The full list of available modifiers is:
 * [[Alt|Modifiers#global-modifiers]]
 * [[Touch|Modifiers#touch]]
 * [[InvertFB|Modifiers#invertfb]]
-* [[Hold|Modifiers#hold]]
+* [[Hold|Modifiers#hold]] (Deprecated)
 * [[Flip|Modifiers#flip]]
 * [[Marker|Modifiers#marker]]
 * [[Nudge|Modifiers#nudge]]
@@ -168,13 +168,17 @@ Zone Home
     InvertFB+F8                 Reaper _S&M_FXBYP8          // SWS/S&M: Toggle FX 8 bypass for selected tracks
 ```
 
-## Hold
-A one-second hold of a button will result in a different action. For instance, pressing the "Click" button toggles the metronome, but holding the Click button opens the metronome settings. **Important:** for the Hold modifier to work, your button/widget must transmit release messages (otherwise, CSI will not be able to decipher between a hold and a button press). Additionally, the Feedback=No property is required for hold actions to prevent glitches/flickering with button feedback due to a conflict in the feedback behavior.
+## Hold (Deprecated)
 
-```` 
-    Stop                        Stop
+This modifier has been replaced with `SetHoldDelay` (see [[SetHoldDelay|Widget-Properties#setholddelay]]). This is being kept for legacy reference only.
+
+A one-second hold of a button will result in a different action. For instance, pressing the "Click" button toggles the metronome, but holding the Click button opens the metronome settings.
+
+**Important:** For the Hold modifier to work, your button or widget must transmit release messages. Without them, CSI cannot distinguish between a press and a hold. Additionally, you must use `Feedback=No` on the Hold action to prevent glitches or flickering caused by conflicting feedback states.
+```
+    Stop                        Stop  
     Hold+Stop                   Reaper 40042 Feedback=No    // Go to start of project
-````    
+```
 
 ## Flip
 The Flip modifier was designed for MCU-style surfaces with a "Flip" button that is meant to put TrackPan on faders for easier pan adjustment. See the example below for most common use-case.
