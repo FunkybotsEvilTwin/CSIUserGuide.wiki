@@ -17,7 +17,7 @@ The **Control Surface Integrator (CSI)** is a powerful Reaper plugin designed to
 - Highly customizable (text-based surface files are easy to learn and modify)
 - Offers color support on devices such as X-Touch, FaderPort8/16, MIDI Fighter Twister, and OSC surfaces
 - Allows creation of custom encoder response curves
-- Supports both Mac and PC (no Linux support)
+- Supports Mac, PC, and Linux
 - Open-source project (contributions welcomed)
 
 ---
