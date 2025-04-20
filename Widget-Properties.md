@@ -16,7 +16,7 @@ Widget Properties can be surface-specific, meaning some properties only apply to
 1. [General Widget Properties](#general-widget-properties)
    - [Feedback](#feedback)
    - [RingStyle](#ringstyle)
-   - [SetHoldDelay](#setholddelay)
+   - [HoldDelay](#holddelay)
    - [HoldRepeatInterval](#holdrepeatinterval)
 2. [SCE24 Properties](#sce24-properties)
    - [SCE24 LED Button Properties](#sce24-led-button-properties)
@@ -75,12 +75,12 @@ If you want feedback on the last action only, disable feedback for the earlier a
     SomeButton YetAnotherAction
 ```
 
-### Example 5: Hold-Modified Actions
+### Example 5: HoldDelay Actions
 
-As a general rule of thumb, feedback should also be disabled for **Hold-modified** actions as shown in the below example:
+As a general rule of thumb, feedback should also be disabled for **HoldDelay** actions as shown in the below example:
 ```
     Stop                        Stop
-    Hold+Stop                   Reaper 40042 Feedback=No    // Go to start of project
+    Stop                        Reaper 40042 HoldDelay=1000 Feedback=No    // Go to start of project
 ```
 
 ## RingStyle
@@ -99,16 +99,16 @@ The `RingStyle` property defines the visual feedback behavior of "encoder rings"
     Toggle+DisplayLower| 	TrackPanWidthDisplay
 ```
 
-## SetHoldDelay
-`SetHoldDelay` replaces the legacy `Hold` modifier and `SetHoldTime` action. This property allows you to define hold durations per assignment, enabling more flexible behavior. When using `SetHoldDelay`, the first action will fire on button press, and the second action will trigger after the specified delay (in milliseconds).
+## HoldDelay
+`HoldDelay` replaces the legacy `Hold` modifier and `SetHoldTime` action. This property allows you to define hold durations per assignment, enabling more flexible behavior. When using `HoldDelay`, the first action will fire on button press, and the second action will trigger after the specified delay (in milliseconds).
 
-**Important:** For `SetHoldDelay` to function properly, your surface must send both press and release messages for the button. Additionally, you must use `Feedback=No` on the delayed action to avoid button flicker or feedback glitches.
+**Important:** For `HoldDelay` to function properly, your surface must send both press and release messages for the button. Additionally, you must use `Feedback=No` on the delayed action to avoid button flicker or feedback glitches.
 
 Example: Pressing and holding the Select button will immediately trigger `TrackUniqueSelect`, and after 1 second (1000 ms), `TrackToggleFolderSpill` will fire.
 
 Zone Folder  
     Select|                     TrackUniqueSelect  
-    Select|                     TrackToggleFolderSpill SetHoldDelay=1000 Feedback=No  
+    Select|                     TrackToggleFolderSpill HoldDelay=1000 Feedback=No  
 
 ## HoldRepeatInterval
 `HoldRepeatInterval` allows an action to repeat continuously while a button is held, based on a specified interval in milliseconds.
