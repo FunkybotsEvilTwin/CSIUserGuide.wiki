@@ -105,10 +105,11 @@ The `RingStyle` property defines the visual feedback behavior of "encoder rings"
 **Important:** For `HoldDelay` to function properly, your surface must send both press and release messages for the button. Additionally, you must use `Feedback=No` on the delayed action to avoid button flicker or feedback glitches.
 
 Example: Pressing and holding the Select button will immediately trigger `TrackUniqueSelect`, and after 1 second (1000 ms), `TrackToggleFolderSpill` will fire.
-
+```
 Zone Folder  
     Select|                     TrackUniqueSelect  
     Select|                     TrackToggleFolderSpill HoldDelay=1000 Feedback=No  
+```
 
 ## HoldRepeatInterval
 `HoldRepeatInterval` allows an action to repeat continuously while a button is held, based on a specified interval in milliseconds.
