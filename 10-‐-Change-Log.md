@@ -9,8 +9,8 @@ This page documents the changes, updates, and improvements made to **Control Sur
 ### Linux Build  
 Thanks to Higgins, CSI now offers official support for Linux! A Linux-compatible build is now available for users running REAPER on Linux.
 
-### New `SetHoldDelay` Property Replaces `SetHoldTime` and `Hold+` Modifier  
-Roy contributed a new `SetHoldDelay` property that replaces the older `Hold+` modifier and `SetHoldTime` action.  
+### New `HoldDelay` Property Replaces `SetHoldTime` and `Hold+` Modifier  
+Roy contributed a new `HoldDelay` property that replaces the older `Hold+` modifier and `SetHoldTime` action.  
 This property allows you to define hold durations per assignment, enabling more flexible behavior.
 
 **Old (legacy) format:**  
@@ -22,7 +22,7 @@ Hold+Select|                TrackToggleFolderSpill Feedback=No
 **New format using SetHoldDelay:**
 ```  
 Select|                     TrackUniqueSelect  
-Select|                     TrackToggleFolderSpill SetHoldDelay=1000 Feedback=No  
+Select|                     TrackToggleFolderSpill HoldDelay=1000 Feedback=No  
 ```
 
 ### New `HoldRepeatInterval` Property for Repeating Actions When Held  
