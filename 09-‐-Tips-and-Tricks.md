@@ -18,6 +18,8 @@ If you have additional tips to share, feel free to contribute in the [CSI thread
 * [Jog and Scrub Behavior](#jog-and-scrub-behavior)  
 * [Using an OSC Device as a Virtual Display for Your MIDI Controller](#using-an-osc-device-as-a-virtual-display-for-your-midi-controller)  
 * [How To Create TouchOSC Buttons With Feedback](#how-to-create-touchosc-buttons-with-feedback)
+* [Overriding Control Surface Button Feedback With MIDI](#overriding-control-surface-button-feedback-with-midi)
+* [Solo the Entire SelectedTracks Zone Using a Shortcut](#solo-the-entire-selectedtracks-zone-using-a-shortcut)
 
 ---
 
@@ -687,3 +689,41 @@ If you’d like the button to include a text label (such as the name or value of
 - Under **OSC > Messages**, make sure **Receive** is checked (**Send** isn't totally necessary but doesn't hurt)
 
 ![Button Display Layer](https://i.imgur.com/UJGC1f0.png)
+
+## Overriding Control Surface Button Feedback With MIDI
+
+This tip comes from Cragster! Some control surfaces have illuminated buttons that do not properly respond to CSI’s feedback system. In certain cases, you can override this behavior by using CSI’s `SendMIDIMessage` action to manually control the LED feedback.
+
+In the example below, a button is used to enter the `Folder` zone, and the light is manually turned on using `SendMIDIMessage`. When exiting the `Folder` zone using a Shift modifier, another MIDI message turns the light off.
+```
+Zone Home
+    Button SendMIDIMessage "0x90 0x47 0x7f" 
+    Button GoZone Folder
+    Shift+Button SendMIDIMessage "0x90 0x47 0x00"
+    Shift+Button GoZone Folder
+```
+
+The result:  
+- Pressing the button enters the Folder zone and turns the light **on**.  
+- Pressing Shift + the button exits the Folder zone and turns the light **off**.  
+
+This gives you control over the surface feedback using explicit MIDI commands, allowing better sync between visual state and function even on controls that don’t natively support receiving external feedback from CSI.
+
+## Solo the Entire SelectedTracks Zone Using a Shortcut
+
+This tip comes from LDT2. You can create a surface assignment that will toggle Solo or Mute **for all selected tracks** using native Reaper actions. This setup is especially useful in the `SelectedTracks` zone when you want to affect the entire group of selected tracks at once.
+
+In the example below, we bind `Shift+Solo1` and `Shift+Mute1` to the appropriate Reaper actions. These will toggle solo or mute for **all selected tracks** from channel 1 on the surface. Meanwhile, regular solo and mute functions still work per-channel.
+
+This lets you quickly solo or mute the entire zone while retaining the ability to solo or mute individual channels as normal.
+```
+Zone SelectedTracks
+
+    Solo|                    TrackSolo
+    Shift+Solo1              Reaper 7                           // Toggle solo for selected tracks
+    Option+Solo|             ClearAllSolo
+
+    Mute|                    TrackMute
+    Shift+Mute1              Reaper 6                           // Toggle mute for selected tracks
+    Option+Mute|             Reaper 40339 Feedback=No           // Unmute all tracks
+```
