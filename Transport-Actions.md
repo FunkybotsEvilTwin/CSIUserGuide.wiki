@@ -92,18 +92,15 @@ ZoneEnd
 ```
 
 ## MoveEditCursor
-The `MoveEditCursor` action allows you to move the edit cursor position by either a "bar" or a "marker." Specify the target (bar or marker) as a parameter value after the CSI action name, as shown in the example below:
-
+The `MoveEditCursor` is a two-way action (i.e. you don't need to add the Increase+/Decrease+ modifiers when using an encoder) which allows you to move the edit cursor position by either a "bar" or a "marker." Specify the target (bar or marker) as a parameter value after the CSI action name, as shown in the example below:
 
 ```
 Zone Home
 
 //  JogWheel
 
-    Decrease+JogWheel           MoveEditCursor Bar          
-    Increase+JogWheel           MoveEditCustor Bar                                                 
+    JogWheel           MoveEditCursor Bar                                                         
 
-    Marker+Decrease+JogWheel    MoveEditCursor Marker       
-    Marker+Increase+JogWheel    MoveEditCusror Marker       
+    Marker+JogWheel    MoveEditCursor Marker       
     
 ```
