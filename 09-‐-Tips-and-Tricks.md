@@ -109,7 +109,7 @@ These suggestions come from Reaper forum user M4TU. If you want Exclusive Solo f
 
 ```
 Zone "Track"
-    Shift+Solo|     ClearAllSolo
+    Shift+Solo|     Reaper 40340   // Track: Unsolo all tracks
     Shift+Solo|     TrackSolo
 ZoneEnd
 ```
