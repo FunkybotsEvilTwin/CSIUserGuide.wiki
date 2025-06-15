@@ -88,7 +88,19 @@ In CSI, a Page is the highest hierarchy level, with each Page containing one or 
 - **CSI Follows Track Manager Show/Hide** - Set CSI to follow Reaper's Mixer Control Panel (MCP) or Track Control Panel (TCP) track visibility.
 - **Bank with Other Pages** - Enable to apply banking across all Pages.
 - **Ensure Selected Track Visible in Both CSI and Reaper** - Ensures track visibility synchronization between CSI and Reaper.
-- **Surface and Reaper Mixer Scroll Together** - Synchronizes scrolling between CSI and Reaper.
+- **Surface and Reaper Mixer Scroll Together** - Synchronizes scrolling between CSI and Reaper. 
+
+
+> 💡 **Tip: Avoiding Banking Offset Issues with Surface/Reaper Scroll Sync**
+>
+> When using the `Surface and Reaper Mixer Scroll Together` setting, users may encounter an issue where the surface "hits an imaginary wall" and won’t bank all the way to the last track if the on-screen Reaper mixer is scrolled to the right.
+>
+> A reliable workaround is to combine the following:
+>
+> - Enable both `Surface and Reaper Mixer Scroll Together` **and** `Ensure Selected Track Visible in Both CSI and Reaper`
+> - In your `Home` zone, use **both** `Bank Track` and `Bank SelectedTrack` actions (e.g., for left/right navigation)
+>
+> This ensures that selected track banking drives visibility and prevents the premature offset limit. The selected track becomes the anchor point for both CSI and Reaper scroll positions.
 
 ---
 
