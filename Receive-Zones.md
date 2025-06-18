@@ -9,9 +9,9 @@ There are two types of Receive Zones in CSI:
 * SelectedTrackReceive 
 * TrackReceive
 
-**SelectedTrackReceive** is best used when you have a surface with multiple channels and you want to map out the Receives on the selected track, across those various channels. Example: you have an 8 channel MCU type device. If you have more than 8 Receives on the selected track, you would use the SelectedTrackReceiveBank action to bank to the additional Receives. 
+**SelectedTrackReceive** is best used when you have a surface with multiple channels and you want to map out the Receives on the selected track, across those various channels. Example: you have an 8 channel MCU type device. If you have more than 8 Receives on the selected track, you would use the `Bank SelectedTrackReceive` action to bank to the additional Receives. 
 
-**TrackReceive** is best used when you have a multiple channel surface, but you only want to see Receives for the channel that corresponds that specific track. Example: you have an 8-channel MCU type device. Using the TrackReceive will show you Receive Slot #1 for channels 1-8. If you want to see the Receive loaded in Receive Slot #2, you will use TrackReceiveBank action to navigate to the next slot, at which point, you'll be looking at Receive Slot #2 for channels 1-8. You setup the number of tracks in the CSI device preferences.
+**TrackReceive** is best used when you have a multiple channel surface, but you only want to see Receives for the channel that corresponds that specific track. Example: you have an 8-channel MCU type device. Using the TrackReceive will show you Receive Slot #1 for channels 1-8. If you want to see the Receive loaded in Receive Slot #2, you will use `Bank TrackReceive` action to navigate to the next slot, at which point, you'll be looking at Receive Slot #2 for channels 1-8. You setup the number of tracks in the CSI device preferences.
 
 
 ## Receive Mapping and Unmapping Actions
@@ -56,8 +56,8 @@ Zone SelectedTrackReceive
         Mute|                       TrackReceiveMute
         Rotary|                     TrackReceivePan        
         Fader|                      TrackReceiveVolume
-        Left                        SelectedTrackReceiveBank -8
-        Right                       SelectedTrackReceiveBank 8
+        Left                        Bank SelectedTrackReceive -8
+        Right                       Bank SelectedTrackReceive 8
 ZoneEnd
 ```
 
@@ -75,8 +75,8 @@ Zone TrackReceive
         Mute|                       TrackReceiveMute
         Rotary|                     TrackReceivePan
         Fader|                      TrackReceiveVolume
-        Up                          TrackReceiveBank -1
-        Down                        TrackReceiveBank 1
+        Up                          Bank TrackReceive -1
+        Down                        Bank TrackReceive 1
 ZoneEnd
 ```
 
