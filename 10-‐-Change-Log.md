@@ -3,6 +3,7 @@
 This page documents the changes, updates, and improvements made to **Control Surface Integrator (CSI)** over time. Future releases will be added to this list as new versions are published
 
 ---
+
 ## **Update: June 25, 2025**
 
 ### Improvement: MCU/X-Touch Meters
@@ -85,8 +86,6 @@ Gaabora's added zone debugging code. If there are any typos in your zone files, 
 Do not ignore these, but rather, locate the error and correct it. Contributor: gaabora
 ![image](https://github.com/user-attachments/assets/8e24c596-b29d-492f-a629-eddfdf3dac02)
 
----
-
 ### HoldDelay and HoldRepeatInterval Properties Now Work Together
 You can now combine the `HoldDelay` Property with `HoldRepeatInterval` interval property. Using both together will ensure that the HoldRepeatInterval waits for the HolDelay length before repeating the action. Contributor: gaabora
 
@@ -95,17 +94,11 @@ You can now combine the `HoldDelay` Property with `HoldRepeatInterval` interval 
 ### Fixes for legacy Hold Modifier and SetHoldTime
 The Hold modifier was reintroduced, along with fixes for SetHoldTime. This is in addition to the HoldDelay property. Contributor: gaabora
 
----
-
 ### Fix for SetLatchTime
 SetLatchTime also received fixes. Contributor: gaabora
 
----
-
 ### Zone Deactivation Fix
 This fixes an issue where deactivation was running on all zones, not just the active ones. Contributor: gaabora
-
----
 
 ### Fix for Reaper Crashes With Some Actions
 The following actions should no longer crash Reaper. Instead, CSI should essentially silently reload itself after running these actions. Contributor: gaabora
@@ -116,8 +109,6 @@ Reaper 40025	// Open project
 Reaper 40860    // Close current project tab
 Reaper 46000    // Insert track from template
 ```
-
----
 
 ### New Actions: TrackSendStereoMonoDisplay and TrackReceiveStereoMonoDisplay
 Welcome ZeeByeZon as a first-time contributor! These new actions will show stereo/mono state for sends/receives. Contributor: ZeeByeZon 
@@ -133,8 +124,6 @@ Zone SelectedTrackReceive
     Shift+DisplayLower|     TrackReceiveStereoMonoDisplay   
 ```
 
----
-
 ### New Action: TrackRecordArmDisplay 
 And another display action from a first-time contributor, profittlich! This one will show the text "ARM" for any Record Armed tracks, or blank if not armed. Why do we need this when TrackRecordArm already displays the arm state? Some surfaces like the Faderport8/16 don't have dedicated Arm buttons with feedback, so this allows the information to at least be displayed as text. Contributor: profittlich
 ```
@@ -148,12 +137,8 @@ Zone Track
   Shift+ScribbleLine4_|    TrackRecordArmDisplay 
 ```
 
----
-
 ### CLAP, AU, JSFXParam Format Mapping Improvements!
 Migrated the TrackFX_Param API calls to the ParamNormalized calls. This should improve, or entirely resolve, issues when mapping stepped CLAP, AU, and JSFXparams. This should also resolve the issue with JSFXParams with negative values failing. Contributor: Funkybot
-
----
 
 ### New Feature: Free Form Text in FX Learn
 The Advanced Param Edit window has received a new Free Form Text box. This is useful for adding comments, color instructions, and/or properties (e.g. Feedback=No) to your FX Zones while learning. Contributor: Funkybot
