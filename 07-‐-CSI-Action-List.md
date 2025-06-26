@@ -187,7 +187,7 @@
 * [[Increase|Modifiers#increase-decrease]]
 * [[Decrease|Modifiers#increase-decrease]]
 * [[ClearModifiers|Modifiers#clearmodifiers]]
-* [[DoublePress|DoublePress]]
+* [[DoublePress|Modifiers#doublepress]]
 
 ## Reaper Actions
 If you want to trigger Reaper actions from CSI, use the syntax shown below:
