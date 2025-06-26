@@ -83,19 +83,19 @@ ZoneEnd
 # Receive Actions
 The available Receive zone actions are shown below.
 
-* [[TrackReceiveNameDisplay|Receive-Zones#TrackReceiveNameDisplay]]
-* [[TrackReceiveVolume|Receive-Zones#trackReceivevolume-trackReceivevolumedisplay]]
-* [[TrackReceiveVolumeDisplay|Receive-Zones##trackReceivevolume-trackReceivevolumedisplay]]
-* [[TrackReceivePan|Receive-Zones#trackReceivepan-trackReceivepandisplay]]
-* [[TrackReceivePanDisplay|Receive-Zones#trackReceivepan-trackReceivepandisplay]]
-* [[TrackReceivePrePost|Receive-Zones#trackReceiveprepost-trackReceiveprepostdisplay]]
-* [[TrackReceivePrePostDisplay|Receive-Zones#trackReceiveprepost-trackReceiveprepostdisplay]]
-* [[TrackReceiveMute|Receive-Zones#trackReceivemute]]
+* [[TrackReceiveNameDisplay|Receive-Zones#trackreceivenamedisplay]]
+* [[TrackReceiveVolume|Receive-Zones#trackreceivevolume-trackreceivevolumedisplay]]
+* [[TrackReceiveVolumeDisplay|Receive-Zones#trackreceivevolume-trackreceivevolumedisplay]]
+* [[TrackReceivePan|Receive-Zones#trackreceivepan-trackreceivepandisplay]]
+* [[TrackReceivePanDisplay|Receive-Zones#trackreceivepan-trackreceivepandisplay]]
+* [[TrackReceivePrePost|Receive-Zones#trackreceiveprepost-trackreceiveprepostdisplay]]
+* [[TrackReceivePrePostDisplay|Receive-Zones#trackreceiveprepost-trackreceiveprepostdisplay]]
+* [[TrackReceiveMute|Receive-Zones#trackreceivemute]]
 * [[TrackReceiveStereoMonoToggle|Receive-Zones#trackreceivestereomonotoggle]]
 * [[TrackReceiveStereoMonoDisplay|Receive-Zones#trackreceivestereomonodisplay]]
-* [[TrackReceiveInvertPolarity|Receive-Zones#trackReceiveinvertpolarity]]
-* [[TrackReceiveVolumeDB|Receive-Zones#trackReceivevolumedb-trackReceivepanpercent]]
-* [[TrackReceivePanPercent|Receive-Zones#trackReceivevolumedb-trackReceivepanpercent]]
+* [[TrackReceiveInvertPolarity|Receive-Zones#trackreceiveinvertpolarity]]
+* [[TrackReceiveVolumeDB|Receive-Zones#trackreceivevolumedb-trackreceivepanpercent]]
+* [[TrackReceivePanPercent|Receive-Zones#trackreceivevolumedb-trackreceivepanpercent]]
 
 ## TrackReceiveNameDisplay
 Use the TrackReceiveNameDisplay action in a "TrackReceive" or "SelectedTrackReceive" zone to display the name of the Receive channel.
