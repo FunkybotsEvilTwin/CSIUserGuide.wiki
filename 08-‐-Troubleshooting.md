@@ -2,6 +2,7 @@
 This troubleshooting guide provides solutions to common issues encountered when using the Control Surface Integrator (CSI) with Reaper. Whether you're setting up for the first time or encountering unexpected behavior, the following steps can help resolve your problem efficiently.
 
 ## Table of Contents
+ * [Debug Window:I'm Getting Errors When I Launch Reaper](#debug-window-im-getting-errors-when-i-launch-reaper)
  * [CSI Doesn't Appear in the Dropdown in Reaper's Preferences -> Control/OSC/Web](#csi-doesnt-appear-in-the-dropdown-in-reapers-preferences--controloscweb)
  * [I Can't Find Surface Files for My MIDI Device](#i-cant-find-surface-files-for-my-midi-device)
  * [My Device Is Set Up in CSI But Isn't Being Recognized](#my-device-is-set-up-in-csi-but-isnt-being-recognized)
@@ -14,6 +15,59 @@ This troubleshooting guide provides solutions to common issues encountered when 
  * [Report a Potential Bug](#report-a-potential-bug)
  * [Other Troubleshooting Tips](#other-troubleshooting-tips)
  * [Something I Saw on This Wiki Isn't Accurate or Isn't Working](#something-i-saw-on-this-wiki-isnt-accurate-or-isnt-working)
+
+---
+
+## Debug Window: I'm Getting Errors When I Launch Reaper
+When launching Reaper, CSI will scan all your zone files looking for syntax errors. The new Debug code will display a ReaConsole window whenever the parser hits an action that is not supported within CSI, an incorrectly formatted line, or when you may have typos.
+
+In the below example, the ReaConsole window is telling me there's no action named MoveEditCurstor. Looking closely at the spelling, you may notice a typo in the word cursor. To resolve the issue, you'd search your zone files for MoveEditCurstor and correct the spelling. 
+![Snag_38f12](https://github.com/user-attachments/assets/ca02a099-0ce6-4d5e-a46b-3682662cb297)
+
+Repeat these steps for any syntax errors flagged on launch or when activating FX zones. You do **not** want to ignore these errors
+
+
+### CSI Debug Levels
+
+CSI uses several Debug Levels to control the amount and type of diagnostic information that is logged or shown to the user during operation. This allows advanced users and developers to control the "verbosity" of CSI's internal logging for troubleshooting or development purposes.
+
+CSI defines the following debug levels (from least to most verbose):
+
+- **Debug Level 0: Error [Default]**  
+  *Only logs critical errors.*  
+  Use this level for normal use or when you want to see only serious problems that may affect CSI’s function.
+
+- **Debug Level 1: Warning**  
+  *Logs errors and warnings.*  
+  Shows not only critical errors, but also potential issues or misconfigurations that might not stop CSI from working, but may cause incorrect or unexpected behavior.
+
+- **Debug Level 2: Notice **  
+  *Logs errors, warnings, and important notices about major operations.*  
+  Adds general operational messages (e.g., when a reload occurs), useful for understanding high-level events without too much detail.
+
+- **Debug Level 3: Info**  
+  *Logs all the above, plus informational messages about routine actions, state changes, and assignments.*  
+  This level shows detailed information about actions CSI is performing, including parameter changes, feedback state, and more. Good for deep troubleshooting.
+
+- **Debug Level 4: Debug**  
+  *Enables the most detailed debug output, including all previous levels and additional messages intended for in-depth development and debugging.*  
+  Use this level to see everything, including low-level logic (like modifier lock/unlock states), and granular tracking of internal state changes.
+
+### How to Set the Debug Level
+
+- The Debug Level can be set in the **Advanced Setup** dialog
+- CSI defaults to `DEBUG_LEVEL_ERROR` (0).
+- You can increase the Debug Level to get more diagnostic output, or lower it to reduce log noise.
+
+### Practical Use Cases
+
+- **Level 0 (Error):** Normal day-to-day use, minimal output.
+- **Level 1 (Warning):** Want to catch possible misconfigurations without being overwhelmed.
+- **Level 2 (Notice):** See major actions, such as plugin reloads.
+- **Level 3 (Info):** Debugging issues with assignments, surface actions, or parameter feedback.
+- **Level 4 (Debug):** Developing CSI or tracking down difficult bugs; see internal modifier and surface state changes.
+
+**Tip:** Higher levels will print more to the console/log, which may be useful during troubleshooting but could impact performance if left enabled during regular use.
 
 ---
 
