@@ -223,7 +223,8 @@ The following CSI actions are available for controlling Reaper's track controls.
 * [[TrackRangeSelect|Track-Zones#trackrangeselect]]
 * [[TrackSolo|Track-Zones#tracksolo]]
 * [[TrackMute|Track-Zones#trackmute]]
-* [[TrackRecordArm|Track-Zones#trackrecordarm]]
+* [[TrackRecordArm|Track-Zones#trackrecordarm-trackrecordarmdisplay]]
+* [[TrackRecordArmDisplay|Track-Zones#trackrecordarm-trackrecordarmdisplay]]
 * [[TrackInvertPolarity|Track-Zones#trackinvertpolarity-trackinvertpolaritydisplay]]
 * [[TrackInvertPolarityDisplay|Track-Zones#trackinvertpolarity-trackinvertpolaritydisplay]]
 * [[CycleTrackInputMonitor|Track-Zones#cycletrackinputmonitor-trackinputmonitordisplay]]
@@ -376,23 +377,24 @@ ZoneEnd
 ```
 
 ## TrackMute
-TrackSolo will toggle the Solo state of the track. This action provides feedback of the mute state to the surface.
+`TrackSolo` will toggle the Solo state of the track. This action provides feedback of the mute state to the surface.
 ```
 Zone Track
      Mute|     TrackMute
 ZoneEnd
 ```
 
-## TrackRecordArm
-Use TrackRecordArm to toggle the "Armed" state of the track. This action provides feedback to the surface.
+## TrackRecordArm, TrackRecordArmDisplay
+Use `TrackRecordArm` to toggle the "Armed" state of the track. This action provides feedback to the surface but there is also the `TrackRecordArmDisplay` display action in case your surface does not have dedicated TrackRecordArm buttons with feedback.
 ```
 Zone Track
-     RecordArm|     TrackRecordArm
+     Alt+DisplayLower|    TrackRecordArmDisplay
+     RecordArm|            TrackRecordArm
 ZoneEnd
 ```
 
 ## TrackInvertPolarity, TrackInvertPolarityDisplay
-TrackInvertPolarity will invert the polarity of the track. This action provides feedback to the surface. In this example, because most surfaces do not have a dedicated button for this, I'm using the Control modifier combined with the RecordArm button to fire the action. There's also a corresponding TrackInvertPolarityDisplay action.
+`TrackInvertPolarity` will invert the polarity of the track. This action provides feedback to the surface. In this example, because most surfaces do not have a dedicated button for this, I'm using the Control modifier combined with the RecordArm button to fire the action. There's also a corresponding TrackInvertPolarityDisplay action.
 ```
 Zone Track
     Control+RecordArm|       TrackInvertPolarity         
