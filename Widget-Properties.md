@@ -18,6 +18,7 @@ Widget Properties can be surface-specific, meaning some properties only apply to
    - [RingStyle](#ringstyle)
    - [HoldDelay](#holddelay)
    - [HoldRepeatInterval](#holdrepeatinterval)
+   - [RunCount](#runcount)
 2. [SCE24 Properties](#sce24-properties)
    - [SCE24 LED Button Properties](#sce24-led-button-properties)
    - [SCE24 OLED Button Properties](#sce24-oled-button-properties)
@@ -120,6 +121,34 @@ Example: Holding the F1 button will repeatedly nudge the volume up every 100ms, 
     F2  Reaper  _XENAKIOS_NUDGSELTKVOLDOWN HoldRepeatInterval=100  
 
 **Note:** The minimum (fastest) interval is 30 ms. Use higher values (e.g. 100–200 ms) for more controlled repetition depending on your surface responsiveness.
+
+## RunCount
+Instead of duplicating a line multiple times in zone files to run an action repeatedly, you can now use the new RunCount property to specify how many times an action should run.  
+
+Example:
+```
+Zone Home  
+
+    Shift+Up                    Reaper 41327 RunCount=5     // Increase selected track height a little (run 5 times)  
+    Shift+Down                  Reaper 41328 RunCount=5     // Decrease selected track height a little (run 5 times)  
+```
+
+Previously, this would have required five separate lines for each press:
+```
+Zone Home  
+
+    Shift+Up                    Reaper 41327  
+    Shift+Up                    Reaper 41327  
+    Shift+Up                    Reaper 41327  
+    Shift+Up                    Reaper 41327  
+    Shift+Up                    Reaper 41327  
+
+    Shift+Down                  Reaper 41328  
+    Shift+Down                  Reaper 41328  
+    Shift+Down                  Reaper 41328  
+    Shift+Down                  Reaper 41328  
+    Shift+Down                  Reaper 41328  
+```
 
 ---
 
