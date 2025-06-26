@@ -41,7 +41,7 @@ CSI defines the following debug levels (from least to most verbose):
   *Logs errors and warnings.*  
   Shows not only critical errors, but also potential issues or misconfigurations that might not stop CSI from working, but may cause incorrect or unexpected behavior.
 
-- **Debug Level 2: Notice **  
+- **Debug Level 2: Notice**  
   *Logs errors, warnings, and important notices about major operations.*  
   Adds general operational messages (e.g., when a reload occurs), useful for understanding high-level events without too much detail.
 
