@@ -92,7 +92,7 @@ ZoneEnd
 ```
 
 ## MoveEditCursor
-The `MoveEditCursor` is a two-way action (i.e. you don't need to add the Increase+/Decrease+ modifiers when using an encoder) which allows you to move the edit cursor position by either a "bar" or a "marker." Specify the target (bar or marker) as a parameter value after the CSI action name, as shown in the example below:
+The `MoveEditCursor` is a two-way action (i.e. you don't need to add the Increase+/Decrease+ modifiers when using an encoder) which allows you to move the edit cursor position by either a `bar`, `beat`, or a `marker`. Specify the target as a parameter value after the CSI action name, as shown in the example below:
 
 ```
 Zone Home
@@ -100,6 +100,8 @@ Zone Home
 //  JogWheel
 
     JogWheel           MoveEditCursor Bar                                                         
+
+    Shift+JogWheel     MoveEditCursor Beat
 
     Marker+JogWheel    MoveEditCursor Marker       
     
