@@ -15,7 +15,7 @@
 * [[ToggleRestrictTextLength|Other Actions#togglerestricttextlength]]  
 * [[ToggleUseLocalModifiers|Other Actions#toggleuselocalmodifiers]]  
 * [[ToggleUseLocalFXSlot|Other Actions#toggleuselocalfxslot]]  
-* [[SetHoldTime|Other Actions#setholdtime]] (Deprecated)
+* [[SetHoldTime|Other Actions#setholdtime]]
 * [[SetLatchTime|Other Actions#setlatchtime]]  
 * [[CSINameDisplay|Other Actions#csinamedisplay-csiversiondisplay]]  
 * [[CSIVersionDisplay|Other Actions#csinamedisplay-csiversiondisplay]]  
@@ -478,7 +478,7 @@ Zome Home
 
 ```
 
-## SetHoldTime (Deprecated)
+## SetHoldTime
 This action has been replaced with `SetHoldDelay` (see [[SetHoldDelay|Widget-Properties#setholddelay]]). This wiki entry being kept for legacy purposes only.
 
 The SetHoldTime action can be used to adjust how long it takes for an action to trigger when using the Hold modifier. You can define this on a per-surface basis, and OnInitialization as part of your home zone. Or even modify it on a per-zone basis if you ever need it to vary. The time is set in milliseconds.
