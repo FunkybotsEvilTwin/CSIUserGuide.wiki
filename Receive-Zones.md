@@ -92,6 +92,7 @@ The available Receive zone actions are shown below.
 * [[TrackReceivePrePostDisplay|Receive-Zones#trackReceiveprepost-trackReceiveprepostdisplay]]
 * [[TrackReceiveMute|Receive-Zones#trackReceivemute]]
 * [[TrackReceiveStereoMonoToggle|Receive-Zones#trackReceivestereomonotoggle]]
+* [[TrackReceiveStereoMonoDisplay|Receive-Zones#trackreceivestereomonodisplay]]
 * [[TrackReceiveInvertPolarity|Receive-Zones#trackReceiveinvertpolarity]]
 * [[TrackReceiveVolumeDB|Receive-Zones#trackReceivevolumedb-trackReceivepanpercent]]
 * [[TrackReceivePanPercent|Receive-Zones#trackReceivevolumedb-trackReceivepanpercent]]
@@ -139,10 +140,11 @@ Zone TrackReceive
 
 ```
 
-## TrackReceiveStereoMonoToggle
-Use the TrackReceiveStereoMonoToggle action in a "TrackReceive" or "SelectedTrackReceive" zone to toggle between a stereo (default) and mono Receive.
+## TrackReceiveStereoMonoToggle, TrackReceiveStereoMonoDisplay
+Use the `TrackReceiveStereoMonoToggle` action in a "TrackReceive" or "SelectedTrackReceive" zone to toggle between a stereo (default) and mono Receive. The `TrackReceiveStereoMonoDisplay` action allows you to see the value (Mono or Stereo) on a display.
 ```
 Zone TrackReceive
+        Shift+DisplayLower|         TrackReceiveStereoMonoDisplay
     	Shift+Mute|                 TrackReceiveStereoMonoToggle
 
 ```
