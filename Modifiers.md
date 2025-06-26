@@ -19,6 +19,7 @@ The full list of available modifiers is:
 * [[Increase|Modifiers#increase-decrease]]
 * [[Decrease|Modifiers#increase-decrease]]
 * [[ClearModifiers|Modifiers#clearmodifiers]]
+* [[DoublePress|Modifiers#doublepress]]
 
 
 ## Global Modifiers
@@ -281,7 +282,21 @@ ZoneEnd
 ```
 
 ## ClearModifiers
-ClearModifiers is useful for having a single action that will clear/unlatch any and all modifiers currently active in CSI.
+`ClearModifiers` is useful for having a single action that will clear/unlatch any and all modifiers currently active in CSI.
 ```
     Shift+Cancel            ClearModifiers
+```
+
+## DoublePress
+`DoublePress` allows any button to respond to a double-press. The default double-press window is 400ms, but you can change this using the SetDoublePressTime action.  
+
+When using DoublePress, the first action always fires immediately on press, and the second action fires if the button is pressed again within the double-press window.  
+
+Example usage:
+```
+Zone Home  
+    OnInitialization            SetDoublePressTime 500      // if you want to change from 400ms default  
+
+    Stop                        Stop  
+    DoublePress+Stop            Reaper 40042 Feedback=No    // Go to start of project
 ```
