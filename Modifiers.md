@@ -7,7 +7,7 @@ The full list of available modifiers is:
 * [[Alt|Modifiers#global-modifiers]]
 * [[Touch|Modifiers#touch]]
 * [[InvertFB|Modifiers#invertfb]]
-* [[Hold|Modifiers#hold]] (Deprecated)
+* [[Hold|Modifiers#hold]]
 * [[Flip|Modifiers#flip]]
 * [[Marker|Modifiers#marker]]
 * [[Nudge|Modifiers#nudge]]
@@ -169,14 +169,15 @@ Zone Home
     InvertFB+F8                 Reaper _S&M_FXBYP8          // SWS/S&M: Toggle FX 8 bypass for selected tracks
 ```
 
-## Hold (Deprecated)
+## Hold
 
-This modifier has been replaced with `SetHoldDelay` (see [[SetHoldDelay|Widget-Properties#setholddelay]]). This is being kept for legacy reference only.
+The `Hold` modifier in CSI lets you trigger a second action by holding down a button for a set period of time. Once a Hold modifier is assigned, by default, holding a button for one second will activate the Hold action, which can be different from the normal (short press) action. For example, pressing the "Click" button toggles the metronome, while holding the "Click" button opens the metronome settings. You can change the default hold duration using the [[SetHoldTime|Other-Actions#setholdtime]] action.
 
-A one-second hold of a button will result in a different action. For instance, pressing the "Click" button toggles the metronome, but holding the Click button opens the metronome settings.
-
-**Important:** For the Hold modifier to work, your button or widget must transmit release messages. Without them, CSI cannot distinguish between a press and a hold. Additionally, you must use `Feedback=No` on the Hold action to prevent glitches or flickering caused by conflicting feedback states.
+**Important:**  
+For Hold actions to work, your button or widget must send both press and release messages. Without release messages, CSI cannot detect a hold.  
+Also, you must use `Feedback=No` on the Hold action to avoid glitches or flickering caused by conflicting feedback.
 ```
+Example:
     Stop                        Stop  
     Hold+Stop                   Reaper 40042 Feedback=No    // Go to start of project
 ```
