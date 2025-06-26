@@ -88,13 +88,14 @@ The available send zone actions are shown below.
 * [[TrackSendPrePost|Send-Zones#tracksendprepost-tracksendprepostdisplay]]
 * [[TrackSendPrePostDisplay|Send-Zones#tracksendprepost-tracksendprepostdisplay]]
 * [[TrackSendMute|Send-Zones#tracksendmute]]
-* [[TrackSendStereoMonoToggle|Send-Zones#tracksendstereomonotoggle]]
+* [[TrackSendStereoMonoToggle|Send-Zones#tracksendstereomonotoggle-tracksendstereomonodisplay]]
+* [[TrackSendStereoMonoDisplay|Send-Zones#tracksendstereomonotoggle-tracksendstereomonodisplay]]
 * [[TrackSendInvertPolarity|Send-Zones#tracksendinvertpolarity]]
 * [[TrackSendVolumeDB|Send-Zones#tracksendvolumedb-tracksendpanpercent]]
 * [[TrackSendPanPercent|Send-Zones#tracksendvolumedb-tracksendpanpercent]]
 
 ## TrackSendNameDisplay
-Use the TrackSendNameDisplay action in a "TrackSend" or "SelectedTrackSend" zone to display the name of the send.
+Use the `TrackSendNameDisplay` action in a "TrackSend" or "SelectedTrackSend" zone to display the name of the send.
 ```
 Zone TrackSend
 	DisplayLower|     TrackSendNameDisplay
@@ -102,7 +103,7 @@ Zone TrackSend
 ```
 
 ## TrackSendVolume, TrackSendVolumeDisplay
-Use the TrackSendVolume action in a "TrackSend" or "SelectedTrackSend" zone to control the Send level. TrackSendVolumeDisplay can be used in a display widget to show the volume level.
+Use the `TrackSendVolume` action in a "TrackSend" or "SelectedTrackSend" zone to control the Send level. `TrackSendVolumeDisplay` can be used in a display widget to show the volume level.
 ```
 Zone TrackSend
     	Touch+DisplayLower|   TrackSendVolumeDisplay
@@ -111,7 +112,7 @@ Zone TrackSend
 ```
 
 ## TrackSendPan, TrackSendPanDisplay
-Use the TrackSendPan action in a "TrackSend" or "SelectedTrackSend" zone to control the Send panning. TrackSendPanDisplay can be used in a display widget to show the pan position.
+Use the `TrackSendPan` action in a "TrackSend" or "SelectedTrackSend" zone to control the Send panning. `TrackSendPanDisplay` can be used in a display widget to show the pan position.
 ```
 Zone TrackSend
     	DisplayLower|               TrackSendPanDisplay
@@ -120,7 +121,7 @@ Zone TrackSend
 ```
 
 ## TrackSendPrePost, TrackSendPrePostDisplay
-Use the TrackSendPrePost action in a "TrackSend" or "SelectedTrackSend" zone to cycle through whether the send is 1) Post-Fader (Post-Pan), 2) Pre-Fader (Post-FX), or 3) Pre-FX. TrackSendPrePostDisplay can be used in a display widget to show the current value.
+Use the `TrackSendPrePost` action in a "TrackSend" or "SelectedTrackSend" zone to cycle through whether the send is 1) Post-Fader (Post-Pan), 2) Pre-Fader (Post-FX), or 3) Pre-FX. `TrackSendPrePostDisplay` can be used in a display widget to show the current value.
 ```
 Zone TrackSend
     	Shift+DisplayLower|         TrackSendPrePostDisplay
@@ -129,23 +130,24 @@ Zone TrackSend
 ```
 
 ## TrackSendMute
-Use the TrackSendMute action in a "TrackSend" or "SelectedTrackSend" zone to toggle muting the send.
+Use the `TrackSendMute` action in a "TrackSend" or "SelectedTrackSend" zone to toggle muting the send.
 ```
 Zone TrackSend
     	Mute|                       TrackSendMute
 
 ```
 
-## TrackSendStereoMonoToggle
-Use the TrackSendStereoMonoToggle action in a "TrackSend" or "SelectedTrackSend" zone to toggle between a stereo (default) and mono send.
+## TrackSendStereoMonoToggle, TrackSendStereoMonoDisplay
+Use the `TrackSendStereoMonoToggle` action in a "TrackSend" or "SelectedTrackSend" zone to toggle between a stereo (default) and mono send. Use `TrackSendStereoMonoDisplay` to see the value on a display.
 ```
 Zone TrackSend
+        Shift+DisplayLower|         TrackSendStereMonoDisplay
     	Shift+Mute|                 TrackSendStereoMonoToggle
 
 ```
 
 ## TrackSendInvertPolarity
-Use the TrackSendInvertPolarity action in a "TrackSend" or "SelectedTrackSend" zone to invert the polarity of the send.
+Use the `TrackSendInvertPolarity` action in a "TrackSend" or "SelectedTrackSend" zone to invert the polarity of the send.
 ```
 Zone TrackSend
     	Alt+Mute|                   TrackSendInvertPolarity
@@ -153,7 +155,7 @@ Zone TrackSend
 ```
 
 ## TrackSendVolumeDB, TrackSendPanPercent
-TrackSendVolumeDB exists in case someone wanted to develop an OSC surface that used literal DB values for the fader postion. TrackSendPanPercent works similarly, only expecting literal percentage values.
+`TrackSendVolumeDB` exists in case someone wanted to develop an OSC surface that used literal DB values for the fader postion. TrackSendPanPercent works similarly, only expecting literal percentage values.
 ```
 Zone SelectedTrackSend
     Fader|               TrackSendVolumeDB
