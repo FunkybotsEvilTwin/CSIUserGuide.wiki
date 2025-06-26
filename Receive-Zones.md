@@ -91,7 +91,7 @@ The available Receive zone actions are shown below.
 * [[TrackReceivePrePost|Receive-Zones#trackReceiveprepost-trackReceiveprepostdisplay]]
 * [[TrackReceivePrePostDisplay|Receive-Zones#trackReceiveprepost-trackReceiveprepostdisplay]]
 * [[TrackReceiveMute|Receive-Zones#trackReceivemute]]
-* [[TrackReceiveStereoMonoToggle|Receive-Zones#trackReceivestereomonotoggle]]
+* [[TrackReceiveStereoMonoToggle|Receive-Zones#trackreceivestereomonotoggle]]
 * [[TrackReceiveStereoMonoDisplay|Receive-Zones#trackreceivestereomonodisplay]]
 * [[TrackReceiveInvertPolarity|Receive-Zones#trackReceiveinvertpolarity]]
 * [[TrackReceiveVolumeDB|Receive-Zones#trackReceivevolumedb-trackReceivepanpercent]]
