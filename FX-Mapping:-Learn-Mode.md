@@ -162,7 +162,7 @@ ZoneEnd
 
 After the `ZoneEnd` in the `FXWidgetLayout`, you must define the widgets you want to make available for Learn from your `Surface.txt` file. 
 
-- **`#WidgetType`**: Used to add surface controls to Learn. At the moment, this will only work with widgets that look like they belong to a channel and in a number. Examples: Fader spills out to Fader1, Fader2, etc. So any channel controls like Fader, Rotary, Select, RecordArm, etc. will work. But the `Track` button will not.
+- **`#WidgetType`**: Used to add surface controls to Learn. Currently, this only works with widgets that look like channel controls and end in a number. For example, `#WidgetType Fader` expands internally to Fader1, Fader2, etc. This means channel-style controls such as Fader, Rotary, Select, RecordArm, Solo, and Mute will work. Non-channel buttons like `Track` or `Pan` on an MCU are not eligible for Learn at this time.
 - **`#DisplayRow`**: Adds displays, which can be reassigned in the Edit window.
 - **`#RingStyle`**: Defines the available options for LED encoder rings.
 - **`#SupportsColor`**: Indicates if the surface has color support.
