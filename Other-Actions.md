@@ -205,7 +205,7 @@ On the X-Touch, you can also set all 8 colors to any arbitrary value you'd like,
       OnZoneActivation     SetXTouchDisplayColors "Red Red Magenta Blue Yellow Green Cyan Red"
 ```
 
-**Important Note:** The X-Touch firmware only supports 8 track colors. These are not full RGB screens. CSI will translate the colors in Reaper to the nearest approximation of the colors supported on the X-Touch, which are...
+**Important Note:** The X-Touch firmware only supports 8 track colors. When the XTouch is operating via MIDI/USB, these are not full RGB screens. CSI will translate the colors in Reaper to the nearest approximation of the colors supported on the X-Touch, which are...
 ```
 Black
 White
