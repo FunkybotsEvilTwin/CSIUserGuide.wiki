@@ -217,6 +217,13 @@ Magenta
 Yellow
 ```
 
+Similarly, if you have an XTouch and want a `Track` style zone (Tracks, VCAs, Folders, SelectedTracks) to follow the track color automatically, you would put the word Track in curly brackets in whatever is assigned to the DisplayUpper widget.
+```
+Zone Track
+
+    DisplayUpper|            TrackNameDisplay { Track }
+``` 
+
 ## Speak
 [OSARA](https://osara.reaperaccessibility.com/) is described as "a Reaper extension that aims to make Reaper accessible to screen reader users." CSI has added preliminary support for OSARA with the goal of improving CSI with these screen readers. A new "Speak" action was added that can be triggered in various scenarios. See the example below which would speak the phrase "UAD Fairchild 660 Compressor" when the FX.zon was activated.
 ```
