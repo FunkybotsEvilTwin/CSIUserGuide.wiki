@@ -51,9 +51,9 @@ If you'd like to cancel at any point and start over without saving, simply close
 If want to edit the Plugin name, as it will appear on your surface, click the `Alias` button.
 
 ---
->⚠️⚠️⚠️ **Note:** When using **modifiers** (e.g., Shift, Option, Control, Alt) in **FX Learn Mode**, you **must** keep the modifier button **held down** after initially moving the widget.  
+>⚠️⚠️⚠️ **Important Note:** When using **modifiers** (e.g., Shift, Option, Control, Alt) in **FX Learn Mode**, you **must** keep the modifier button **held down** after initially moving the widget. Releasing the modifier state before you press `Link` will cause the modifier **not** to be written to the zone properly.
 >  
-> **Tip:** The recommended approach is to **quickly tap** the modifier button first—this **latches its state**—before moving the widget you want to assign. This ensures the modifier is properly detected and applied during the learning process.
+> The recommended approach is to **quickly tap** the modifier button first—this **latches its state**—before moving the widget you want to assign. This ensures the modifier is properly detected and applied during the learning process.
 ---
 
 ![CSI Learn Mode Alias Button screen print](https://i.imgur.com/qpOWm5R.png)
