@@ -53,7 +53,7 @@ If want to edit the Plugin name, as it will appear on your surface, click the `A
 ---
 >⚠️⚠️⚠️ **Note:** When using **FX Learn Mode** to assign parameters to **modifiers** (e.g., Shift, Option, Control, Alt), you **must** keep the modifier button **held down** after initially moving the widget.  
 >  
-> **Tip:** The recommended approach is to **quickly tap** the modifier button first—this **latches its state**—before moving the widget you want to assign. This ensures the modifier is properly detected and applied during the learning process.⚠️⚠️⚠️
+> **Tip:** The recommended approach is to **quickly tap** the modifier button first—this **latches its state**—before moving the widget you want to assign. This ensures the modifier is properly detected and applied during the learning process.
 ---
 
 ![CSI Learn Mode Alias Button screen print](https://i.imgur.com/qpOWm5R.png)
