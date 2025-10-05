@@ -51,9 +51,9 @@ If you'd like to cancel at any point and start over without saving, simply close
 If want to edit the Plugin name, as it will appear on your surface, click the `Alias` button.
 
 ---
-> **Note:** When using **FX Learn Mode** to assign parameters to **modifiers** (e.g., Shift, Option, Control, Alt), you **must** keep the modifier button **held down** after initially moving the widget.  
+>⚠️⚠️⚠️ **Note:** When using **FX Learn Mode** to assign parameters to **modifiers** (e.g., Shift, Option, Control, Alt), you **must** keep the modifier button **held down** after initially moving the widget.  
 >  
-> **Tip 1:** The recommended approach is to **quickly tap** the modifier button first—this **latches its state**—before moving the widget you want to assign. This ensures the modifier is properly detected and applied during the learning process.
+> **Tip:** The recommended approach is to **quickly tap** the modifier button first—this **latches its state**—before moving the widget you want to assign. This ensures the modifier is properly detected and applied during the learning process.⚠️⚠️⚠️
 ---
 
 ![CSI Learn Mode Alias Button screen print](https://i.imgur.com/qpOWm5R.png)
@@ -71,9 +71,9 @@ Once you've established a link between a Widget and a FXParam, the `Edit` button
  * **Done (button):** Press Done to close the modal window when finished making changes.
 
 ---
-> **Tip 2:** On a surface with displays, if you are assigning two widgets from the same channel/cell, such as RotaryPush1 and Rotary1, CSI's Learn Mode will assign the second-mapped widget the displays. You can use the Edit window above to modify these display assignments. 
+> **Tip:** On a surface with displays, if you are assigning two widgets from the same channel/cell, such as RotaryPush1 and Rotary1, CSI's Learn Mode will assign the second-mapped widget the displays. You can use the Edit window above to modify these display assignments. 
 
-> **Tip 3:** If you need to clear a Display, click on the Display dropdown and select the blank option. Afterwards, you can reassign that display as needed or not at all. 
+> **Another Tip:** If you need to clear a Display, click on the Display dropdown and select the blank option. Afterwards, you can reassign that display as needed or not at all. 
 ---
 
 ### Color and Font Options
