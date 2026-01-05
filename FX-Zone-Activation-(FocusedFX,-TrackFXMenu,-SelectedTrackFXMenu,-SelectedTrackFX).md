@@ -46,7 +46,7 @@ Zone Home
 
 ## TrackFXMenu
 
-TrackFXMenu is best for multi-channel control surfaces, allowing you to view one FX slot per channel. For example, on an 8-channel device, TrackFXMenu shows FX Slot 1 for channels 1–8. Use `TrackFXMenuBank` to navigate FX slots.
+TrackFXMenu is best for multi-channel control surfaces, allowing you to view one FX slot per channel. For example, on an 8-channel device, TrackFXMenu shows FX Slot 1 for channels 1–8. Use `Bank TrackFXMenu` to navigate FX slots.
 
 Create a dedicated `TrackFXMenu.zon` in your surface folder. The zone name must be named `TrackFXMenu`:  
 ```
@@ -55,8 +55,8 @@ Zone "TrackFXMenu"
     Rotary|               NoAction
     RotaryPush|           GoFXSlot
     Mute|                 ToggleFXBypass
-    Up                    TrackFXMenuBank -1
-    Down                  TrackFXMenuBank 1
+    Up                    Bank TrackFXMenu -1
+    Down                  Bank TrackFXMenu 1
 
     RecordArm|            NoAction
     Solo|                 NoAction
@@ -123,8 +123,8 @@ Zone "SelectedTrackFXMenu"
      RotaryPush|      GoFXSlot
      RotaryPush|      Reaper "_S&M_FLOATFX|"          // Floats the FX window, use "_S&M_SHOWFXCHAIN|" insteead if you prefer the FX chain window
      Mute|            ToggleFXBypass
-     Left             SelectedTrackFXMenuBank -1
-     Right            SelectedTrackFXMenuBank 1
+     Left             Bank SelectedTrackFXMenu -1
+     Right            Bank SelectedTrackFXMenu 1
 
      RecordArm|       NoAction
      Solo|            NoAction
